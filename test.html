@@ -249,10 +249,8 @@ body.night #deko .kugel circle.k{filter:brightness(1.15)}
 body.bau #baustelle{display:block}
 body.bau .door{pointer-events:none}
 
-#titel{position:absolute;top:1.1%;left:50%;transform:translateX(-50%);z-index:25;pointer-events:none;white-space:nowrap;
-  background:linear-gradient(#d63a33,#a8221d);color:#fff8e6;font-weight:700;font-size:2.1cqw;padding:.35cqw 2.2cqw;border-radius:.6cqw;
-  border:.25cqw solid #f2c14e;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.3);text-shadow:0 .15cqw .2cqw rgba(0,0,0,.35);letter-spacing:.05em}
-#task.show~#titel,body.painting #titel{display:none}
+#fassadenSchild{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
+#task.show~#fassadenSchild{display:none}
 #startScreen{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(20,40,80,.35);cursor:pointer}
 #startScreen.hide{display:none}
 #startScreen .go{background:var(--red);color:#fff;border:.4cqw solid #fff;border-radius:3cqw;padding:1.6cqw 4cqw;font-size:4cqw;font-weight:700;box-shadow:0 .6cqw 1.5cqw rgba(0,0,0,.35);animation:pulse 1.4s ease-in-out infinite}
@@ -525,7 +523,19 @@ body.test #testBanner{display:none}
   </div>
 
   <div id="startScreen"><button class="go" type="button">🎄 Los geht's, Laura!</button><div class="sub" id="startSub">Ole wartet schon im Wichtelhaus</div></div>
-  <div id="titel">⭐ Oles Adventskalender ⭐</div>
+<svg id="fassadenSchild" viewBox="0 0 1536 1024" preserveAspectRatio="none">
+  <defs><linearGradient id="holz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d09a60"/><stop offset=".5" stop-color="#b8804a"/><stop offset="1" stop-color="#9c6634"/></linearGradient></defs>
+  <g stroke="#6b4a2b" stroke-width="3"><line x1="520" y1="212" x2="535" y2="244"/><line x1="1000" y1="212" x2="985" y2="244"/></g>
+  <circle cx="520" cy="212" r="5" fill="#c9a43c"/><circle cx="1000" cy="212" r="5" fill="#c9a43c"/>
+  <path d="M466,248 Q466,234 482,234 L1038,234 Q1054,234 1054,248 L1060,302 Q1060,318 1044,318 L476,318 Q460,318 460,302 Z" fill="url(#holz)" stroke="#6b4220" stroke-width="5"/>
+  <path d="M476,244 L1044,244 L1050,306 L470,306 Z" fill="none" stroke="rgba(255,235,200,.35)" stroke-width="2" stroke-dasharray="10 7"/>
+  <g stroke="rgba(90,50,20,.22)" stroke-width="2" fill="none"><path d="M500,256 Q640,250 760,258 T1020,254"/><path d="M496,296 Q660,290 780,298 T1026,292"/></g>
+  <path d="M497,270 c-7,-9 -19,-3 -12,7 l12,12 l12,-12 c7,-10 -5,-16 -12,-7z" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><path d="M1023,270 c-7,-9 -19,-3 -12,7 l12,12 l12,-12 c7,-10 -5,-16 -12,-7z" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/>
+  <text x="760" y="292" text-anchor="middle" font-size="42" font-weight="700" font-family="Andika,'Trebuchet MS',sans-serif" fill="#a8221d" stroke="#fff6e0" stroke-width="6" paint-order="stroke" letter-spacing="1">Oles Adventskalender</text>
+  <g><ellipse cx="470" cy="232" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 470 232)"/><ellipse cx="490" cy="237" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 490 237)"/><ellipse cx="509" cy="238" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 509 238)"/><ellipse cx="528" cy="235" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 528 235)"/><ellipse cx="548" cy="229" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 548 229)"/><ellipse cx="568" cy="226" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 568 226)"/><ellipse cx="587" cy="227" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 587 227)"/><ellipse cx="606" cy="232" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 606 232)"/><ellipse cx="626" cy="237" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 626 237)"/><ellipse cx="646" cy="238" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 646 238)"/><ellipse cx="665" cy="234" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 665 234)"/><ellipse cx="684" cy="229" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 684 229)"/><ellipse cx="704" cy="226" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 704 226)"/><ellipse cx="724" cy="227" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 724 227)"/><ellipse cx="743" cy="232" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 743 232)"/><ellipse cx="762" cy="237" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 762 237)"/><ellipse cx="782" cy="238" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 782 238)"/><ellipse cx="802" cy="234" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 802 234)"/><ellipse cx="821" cy="229" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 821 229)"/><ellipse cx="840" cy="226" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 840 226)"/><ellipse cx="860" cy="227" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 860 227)"/><ellipse cx="880" cy="232" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 880 232)"/><ellipse cx="899" cy="237" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 899 237)"/><ellipse cx="918" cy="238" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 918 238)"/><ellipse cx="938" cy="234" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 938 234)"/><ellipse cx="958" cy="229" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 958 229)"/><ellipse cx="977" cy="226" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 977 226)"/><ellipse cx="996" cy="228" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 996 228)"/><ellipse cx="1016" cy="232" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 1016 232)"/><ellipse cx="1036" cy="237" rx="16" ry="8" fill="#2e7d4f" transform="rotate(-25 1036 237)"/><ellipse cx="1055" cy="238" rx="16" ry="8" fill="#3f9a55" transform="rotate(25 1055 238)"/></g><g><circle cx="490" cy="233" r="6" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><circle cx="534" cy="241" r="6" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><circle cx="578" cy="233" r="6" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><circle cx="622" cy="241" r="6" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><circle cx="666" cy="233" r="6" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><circle cx="710" cy="241" r="6" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><circle cx="842" cy="233" r="6" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><circle cx="886" cy="241" r="6" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><circle cx="930" cy="233" r="6" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><circle cx="974" cy="241" r="6" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><circle cx="1018" cy="233" r="6" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/><circle cx="1062" cy="241" r="6" fill="#d62828" stroke="#8a1414" stroke-width="1.5"/></g>
+  <g transform="translate(760 232)"><path d="M0,0 C-30,-26 -46,4 -6,4 Z" fill="#d62828" stroke="#8a1414" stroke-width="2"/><path d="M0,0 C30,-26 46,4 6,4 Z" fill="#d62828" stroke="#8a1414" stroke-width="2"/>
+   <path d="M-4,4 L-16,30 L-6,26 L0,34 L2,6 Z" fill="#c81e1e"/><path d="M4,4 L16,30 L6,26 L0,34 L-2,6 Z" fill="#b01818"/><circle r="7" fill="#e03030" stroke="#8a1414" stroke-width="2"/></g>
+</svg>
   <div id="testBanner"></div>
   <button id="fs" title="Vollbild">⛶</button>
   <button id="musicBtn" title="Musik an/aus">🎵</button>
@@ -2012,7 +2022,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261128134407';
+  var BUILD = '20261128134616';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

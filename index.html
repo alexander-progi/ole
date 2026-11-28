@@ -384,11 +384,6 @@ body.test #testBanner{display:none}
   <ellipse id="aPutz" cx="30" cy="-58" rx="16" ry="9" fill="#fdf3d0" stroke="#e8d6c0" stroke-width="1.5"/>
   <g id="aKelle"><line x1="11" y1="-27" x2="26" y2="-48" stroke="#f3c9a6" stroke-width="5" stroke-linecap="round"/><path d="M22,-50 L44,-58 L42,-48 L24,-46 Z" fill="#b8c2cc" stroke="#555" stroke-width="1.2"/></g></g>
   <g transform="translate(-30 0)"><path d="M-12,-14 L12,-14 L10,2 L-10,2 Z" fill="#8b8b8b" stroke="#555" stroke-width="1.5"/><ellipse cx="0" cy="-14" rx="12" ry="3.5" fill="#ece3d3"/></g></g>
- <!-- Krach-Wörter -->
- <g font-family="Andika,sans-serif" font-weight="900" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke">
-  <text id="aK1" x="470" y="375" font-size="40" fill="#c8302c" opacity="0">TOCK!</text>
-  <text id="aK2" x="440" y="800" font-size="36" fill="#2a6fdb" opacity="0">RITSCH!</text>
-  <text id="aK3" x="1150" y="395" font-size="38" fill="#e07a00" opacity="0">RUMMS!</text></g>
  <!-- Rentier mit Anhänger -->
  <g id="aLieferung"><g transform="translate(1120 1000)">
   <g id="aRentier">
@@ -868,7 +863,7 @@ function sinus(t,per,ph){return Math.sin((t/per+(ph||0))*Math.PI*2)}
 function bauRahmen(ts){
   if(!bauPhase){bauAnim=false;return}
   if(!document.hidden){
-    if(!BA.ok){['W7','Rolle','W8','Kelle','Putz','Wimpel','W1','Hammer','W2','W2dreh','W3','W4','W5','Saege','Spaene','W6','Fahne','Stapel','Schild','Eimer','K1','K2','K3','Lieferung','Rentier','B1','B2','B3','B4','Anh','Rad1','Rad2'].forEach(k=>BA[k]=document.getElementById('a'+k));BA.ok=true}
+    if(!BA.ok){['W7','Rolle','W8','Kelle','Putz','Wimpel','W1','Hammer','W2','W2dreh','W3','W4','W5','Saege','Spaene','W6','Fahne','Stapel','Schild','Eimer','Lieferung','Rentier','B1','B2','B3','B4','Anh','Rad1','Rad2'].forEach(k=>BA[k]=document.getElementById('a'+k));BA.ok=true}
     const t=ts/1000,set=(k,v)=>BA[k]&&BA[k].setAttribute('transform',v);
     set('Hammer',`rotate(${(30*sinus(t,.7)).toFixed(1)} 11 -27)`);
     set('W1',`translate(0 ${(-2*Math.abs(sinus(t,.7))).toFixed(1)})`);
@@ -887,9 +882,6 @@ function bauRahmen(ts){
     set('W6',`rotate(${(6*sinus(t,2.4)).toFixed(1)} 0 0)`);set('Fahne',`rotate(${(14*sinus(t,1)).toFixed(1)} 14 -30)`);
     set('Stapel',`rotate(${(3*sinus(t,1.8)).toFixed(1)} 1090 888)`);
     set('Schild',`rotate(${(2.5*sinus(t,4)).toFixed(1)} 760 690)`);
-    [['K1',1.4,0,470,375],['K2',1.4,.5,440,800],['K3',2.1,.95,1150,395]].forEach(([k,per,d,x,y])=>{const z=((t+per-d)%per)/per;
-      const op=z<.15?z/.15:z<.45?1:z<.6?1-(z-.45)/.15:0,s=z<.15?.3+.85*z/.15:z<.45?1.15-.15*(z-.15)/.3:1+.1*(z-.45)/.55;
-      if(BA[k]){BA[k].setAttribute('opacity',op.toFixed(2));BA[k].setAttribute('transform',`translate(${x} ${y}) scale(${s.toFixed(2)}) translate(${-x} ${-y})`)}});
     /* Rentier: 20 s – kommt (0–4 s), steht, fährt zurück (12–16 s) */
     const zl=((ts-bau.t0)/1000%20+20)%20,xl=zl<4?560*(1-e(zl/4)):zl<12?0:zl<16?560*e((zl-12)/4):560,faehrt=zl<4||(zl>12&&zl<16);
     set('Lieferung',`translate(${xl.toFixed(1)} 0)`);
@@ -1996,6 +1988,7 @@ if(TEST){document.body.classList.add('test');
   $('#tSolve').onclick=()=>{if(!session||session.busy)return;session.input=step().kind==='op'?step().answer:showAnswer(step());render()};
   $('#tSkip').onclick=()=>{if(!session||session.busy)return;session.idx++;updateMini(true);startTask()};}
 if(/OleApp/.test(navigator.userAgent))$('#fs').style.display='none';
+S.settings.music=true;S.settings.sound=true;save();
 buildKeypad();buildDoors();initParent();bauPruefen();
 sterneBauen();himmel();dekoZeigen();setInterval(dekoZeigen,60e3);wetterLaden();setInterval(()=>{himmel();wetterLaden()},5*60e3);setTimeout(schlitten,8000);
 if(document.body.classList.contains('bau')){$('#startScreen').classList.add('hide');setTimeout(()=>ole('confused',homeText(),2600),600)}
@@ -2018,7 +2011,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261128134119';
+  var BUILD = '20261128134407';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

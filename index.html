@@ -247,50 +247,8 @@ body.night #deko .kugel circle.k{filter:brightness(1.15)}
 /* ---------- Baustelle vor dem 1. Dezember ---------- */
 #baustelle{position:absolute;inset:0;width:100%;height:100%;z-index:6;display:none;pointer-events:none}
 body.bau #baustelle{display:block}
-body.bau #doors{visibility:hidden}
-#baustelle *{transform-box:fill-box}
-#baustelle .hammer{transform-origin:0% 100%;animation:haemmern .45s ease-in infinite alternate}
-@keyframes haemmern{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
-#baustelle .w1{transform-origin:50% 100%;animation:wipp .5s ease-in-out infinite alternate}
-@keyframes wipp{to{transform:translateY(-3px)}}
-#baustelle .w2{animation:tragen 9s linear infinite}
-@keyframes tragen{0%{transform:translateX(560px)}45%{transform:translateX(960px)}50%{transform:translateX(960px)}95%{transform:translateX(560px)}100%{transform:translateX(560px)}}
-#baustelle .w2dreh{transform-origin:50% 50%;animation:umdrehen 9s steps(1) infinite}
-@keyframes umdrehen{0%{transform:scaleX(1)}47.5%{transform:scaleX(-1)}97.5%{transform:scaleX(1)}}
-#baustelle .w3{animation:klettern 6s ease-in-out infinite}
-@keyframes klettern{0%,10%{transform:translateY(900px)}45%,60%{transform:translateY(660px)}95%,100%{transform:translateY(900px)}}
-#baustelle .eimer{animation:hochziehen 6s ease-in-out infinite}
-@keyframes hochziehen{0%,10%{transform:translateY(290px)}50%,60%{transform:translateY(-260px)}100%{transform:translateY(290px)}}
-#baustelle .w4{transform-origin:50% 100%;animation:ziehen .75s ease-in-out infinite alternate}
-@keyframes ziehen{to{transform:rotate(-8deg) translateX(-3px)}}
-#baustelle .schild{transform-origin:50% 0;animation:pendel 4s ease-in-out infinite}
+body.bau .door{pointer-events:none}
 
-#baustelle .w1{animation-duration:.35s}
-#baustelle .hammer{animation-duration:.35s!important}
-#baustelle .saege{animation:saegen .3s ease-in-out infinite alternate}
-@keyframes saegen{to{transform:translateX(14px)}}
-#baustelle .w5{transform-origin:50% 100%;animation:wipp .3s ease-in-out infinite alternate}
-#baustelle .spaene{animation:spaene .6s linear infinite}
-@keyframes spaene{0%{transform:translateY(-6px);opacity:1}100%{transform:translateY(10px) translateX(6px);opacity:0}}
-#baustelle .w6{transform-origin:50% 100%;animation:wackeln 1.2s ease-in-out infinite alternate}
-@keyframes wackeln{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-#baustelle .fahne{transform-origin:0% 100%;animation:winken .5s ease-in-out infinite alternate}
-@keyframes winken{from{transform:rotate(-15deg)}to{transform:rotate(12deg)}}
-#baustelle .stapel{transform-origin:50% 100%;animation:wackeln .9s ease-in-out infinite alternate}
-#baustelle .krach{transform-origin:50% 50%;opacity:0;animation:krach 1.4s ease-out infinite}
-#baustelle .k2{animation-delay:.5s}#baustelle .k3{animation-delay:.95s;animation-duration:2.1s}
-@keyframes krach{0%{opacity:0;transform:scale(.3) rotate(-10deg)}15%{opacity:1;transform:scale(1.15) rotate(4deg)}45%{opacity:1;transform:scale(1) rotate(0)}60%,100%{opacity:0;transform:scale(1.1)}}
-#baustelle .lieferung{animation:liefern 20s ease-in-out infinite}
-@keyframes liefern{0%{transform:translateX(560px)}20%{transform:translateX(0)}60%{transform:translateX(0)}80%,100%{transform:translateX(560px)}}
-#baustelle .rentier{transform-origin:50% 100%;animation:trab .35s ease-in-out infinite alternate}
-@keyframes trab{to{transform:translateY(-6px)}}
-#baustelle .beine .b1{transform-origin:50% 0%;animation:bein .35s ease-in-out infinite alternate}
-#baustelle .beine .b2{transform-origin:50% 0%;animation:bein .35s ease-in-out infinite alternate-reverse}
-@keyframes bein{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
-#baustelle .rad{transform-origin:50% 50%;animation:rollen 1s linear infinite}
-@keyframes rollen{to{transform:rotate(-360deg)}}
-#baustelle .anhaenger{animation:holpern .4s ease-in-out infinite alternate}
-@keyframes holpern{to{transform:translateY(-3px)}}
 #startScreen{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(20,40,80,.35);cursor:pointer}
 #startScreen.hide{display:none}
 #startScreen .go{background:var(--red);color:#fff;border:.4cqw solid #fff;border-radius:3cqw;padding:1.6cqw 4cqw;font-size:4cqw;font-weight:700;box-shadow:0 .6cqw 1.5cqw rgba(0,0,0,.35);animation:pulse 1.4s ease-in-out infinite}
@@ -367,89 +325,74 @@ body.test #testBanner{display:none}
 </svg><span class="trail"></span></div></div>
   <div id="doors"></div>
   <svg id="baustelle" viewBox="0 0 1536 1024" preserveAspectRatio="none">
- <!-- Bretter vor den Türchen -->
- <g fill="#c99a5b" stroke="#7a5228" stroke-width="3">
-  <rect x="270" y="320" width="980" height="44" rx="6" transform="rotate(-2 760 342)"/>
-  <rect x="270" y="770" width="980" height="44" rx="6" transform="rotate(2 760 792)"/>
- </g>
+ <defs>
+  <pattern id="ziegel" width="60" height="30" patternUnits="userSpaceOnUse"><rect width="60" height="30" fill="#b8573a"/><path d="M0,0 H60 M0,15 H60 M0,30 H60 M30,0 V15 M0,15 V30 M60,15 V30" stroke="#e8d6c0" stroke-width="3"/></pattern>
+  <pattern id="streifen" width="40" height="26" patternUnits="userSpaceOnUse"><rect width="40" height="26" fill="#f2c14e"/><path d="M0,26 L20,0 L40,0 L20,26Z" fill="#2b1a0c"/></pattern>
+ </defs>
+ <!-- Rohbau: noch nicht verputzte Mauer (wird jeden Tag weniger) -->
+ <rect id="rohbau" x="232" y="262" width="1068" height="300" fill="url(#ziegel)" opacity=".95"/>
+ <line id="rohbauKante" x1="232" y1="562" x2="1300" y2="562" stroke="#fdf3d0" stroke-width="8" stroke-dasharray="18 10"/>
  <!-- Gerüst -->
  <g stroke="#8a5a2b" stroke-width="12" stroke-linecap="round">
-  <line x1="255" y1="300" x2="255" y2="950"/><line x1="520" y1="300" x2="520" y2="950"/><line x1="1000" y1="300" x2="1000" y2="950"/><line x1="1270" y1="300" x2="1270" y2="950"/>
- </g>
+  <line x1="255" y1="300" x2="255" y2="950"/><line x1="520" y1="300" x2="520" y2="950"/><line x1="1000" y1="300" x2="1000" y2="950"/><line x1="1270" y1="300" x2="1270" y2="950"/></g>
  <g stroke="#a06a35" stroke-width="7" opacity=".9"><line x1="255" y1="480" x2="520" y2="660"/><line x1="1000" y1="660" x2="1270" y2="480"/></g>
- <g fill="#b98245" stroke="#6b4220" stroke-width="3">
-  <rect x="235" y="470" width="1060" height="18" rx="4"/><rect x="235" y="655" width="1060" height="18" rx="4"/><rect x="235" y="900" width="1060" height="18" rx="4"/>
- </g>
- <!-- Leiter -->
+ <g fill="#b98245" stroke="#6b4220" stroke-width="3"><rect x="235" y="470" width="1060" height="18" rx="4"/><rect x="235" y="655" width="1060" height="18" rx="4"/><rect x="235" y="900" width="1060" height="18" rx="4"/></g>
  <g stroke="#7a5228" stroke-width="7"><line x1="1135" y1="660" x2="1135" y2="905"/><line x1="1185" y1="660" x2="1185" y2="905"/>
   <line x1="1135" y1="690" x2="1185" y2="690"/><line x1="1135" y1="730" x2="1185" y2="730"/><line x1="1135" y1="770" x2="1185" y2="770"/><line x1="1135" y1="810" x2="1185" y2="810"/><line x1="1135" y1="850" x2="1185" y2="850"/><line x1="1135" y1="890" x2="1185" y2="890"/></g>
- <!-- Seilzug mit Eimer -->
- <line x1="760" y1="250" x2="760" y2="905" stroke="#6b5a40" stroke-width="3"/>
- <circle cx="760" cy="250" r="14" fill="#666" stroke="#333" stroke-width="3"/>
- <g class="eimer"><path d="M738,560 L782,560 L776,600 L744,600 Z" fill="#8fa3b8" stroke="#3b4a5a" stroke-width="3"/><path d="M740,560 Q760,535 780,560" fill="none" stroke="#3b4a5a" stroke-width="3"/></g>
- <!-- Baustellenschild -->
- <g class="schild"><rect x="575" y="700" width="370" height="150" rx="14" fill="#fdf3d0" stroke="#7a5228" stroke-width="6"/>
-  <rect x="575" y="700" width="370" height="26" rx="10" fill="url(#streifen)"/>
-  <text x="760" y="780" text-anchor="middle" font-size="44" font-weight="700" fill="#c8302c" font-family="Andika,sans-serif">Baustelle</text>
-  <text x="760" y="826" text-anchor="middle" font-size="27" font-weight="700" fill="#3b2a1a" font-family="Andika,sans-serif">Eröffnung am 1. Dezember</text></g>
- <defs><pattern id="streifen" width="40" height="26" patternUnits="userSpaceOnUse"><rect width="40" height="26" fill="#f2c14e"/><path d="M0,26 L20,0 L40,0 L20,26Z" fill="#2b1a0c"/></pattern></defs>
- <!-- Wichtel 1: hämmert oben -->
- <g transform="translate(400 470) scale(1.6)"><g class="w1"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#2a6fdb" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#c8302c" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/></g>
-  <g class="hammer"><line x1="11" y1="-27" x2="24" y2="-40" stroke="#f3c9a6" stroke-width="5" stroke-linecap="round"/><line x1="22" y1="-38" x2="30" y2="-52" stroke="#6b4220" stroke-width="3.5"/><rect x="24" y="-58" width="14" height="8" rx="2" fill="#555"/></g></g>
- <!-- Wichtel 2: trägt ein Brett hin und her -->
- <g transform="translate(0 655)"><g class="w2"><g class="w2dreh"><g transform="scale(1.6)"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#2e9d5b" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#f2c14e" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><rect x="-40" y="-44" width="80" height="8" rx="2" fill="#c99a5b" stroke="#7a5228" stroke-width="2"/></g></g></g></g>
- <!-- Wichtel 3: klettert die Leiter -->
- <g transform="translate(1160 0)"><g class="w3"><g transform="scale(1.5)"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#8e44ad" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#2a6fdb" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/></g></g></g>
- <!-- Wichtel 4: zieht am Seil -->
- <g transform="translate(830 900) scale(1.6)"><g class="w4"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#ff8c1a" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#2e7d4f" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/></g></g>
-
- <!-- Ziegelstapel, wackelt -->
- <g transform="translate(70 -418)"><g class="stapel"><g fill="#c0502c" stroke="#7a2d16" stroke-width="2">
+ <line x1="1050" y1="262" x2="1050" y2="905" stroke="#6b5a40" stroke-width="3"/><circle cx="1050" cy="262" r="14" fill="#666" stroke="#333" stroke-width="3"/>
+ <g transform="translate(290 0)"><g id="aEimer"><path d="M738,560 L782,560 L776,600 L744,600 Z" fill="#8fa3b8" stroke="#3b4a5a" stroke-width="3"/><path d="M740,560 Q760,535 780,560" fill="none" stroke="#3b4a5a" stroke-width="3"/></g></g>
+ <!-- Ziegelstapel -->
+ <g transform="translate(70 -418)"><g id="aStapel"><g fill="#c0502c" stroke="#7a2d16" stroke-width="2">
   <rect x="1030" y="872" width="40" height="16"/><rect x="1072" y="872" width="40" height="16"/><rect x="1050" y="856" width="40" height="16"/><rect x="1092" y="856" width="40" height="16"/><rect x="1070" y="840" width="40" height="16"/></g></g></g>
+ <!-- Schild mit Baufortschritt -->
+ <g id="aSchild"><rect x="575" y="690" width="370" height="170" rx="14" fill="#fdf3d0" stroke="#7a5228" stroke-width="6"/>
+  <rect x="575" y="690" width="370" height="26" rx="10" fill="url(#streifen)"/>
+  <text x="760" y="764" text-anchor="middle" font-size="42" font-weight="700" fill="#c8302c" font-family="Andika,sans-serif">Baustelle</text>
+  <text x="760" y="800" text-anchor="middle" font-size="24" font-weight="700" fill="#3b2a1a" font-family="Andika,sans-serif">Eröffnung am 1. Dezember</text>
+  <rect x="605" y="815" width="310" height="28" rx="14" fill="#fff" stroke="#7a5228" stroke-width="3"/>
+  <rect id="bauBalken" x="608" y="818" width="150" height="22" rx="11" fill="#2e9d5b"/>
+  <text id="bauProzent" x="760" y="837" text-anchor="middle" font-size="20" font-weight="700" fill="#3b2a1a" font-family="Andika,sans-serif">50 % fertig</text></g>
+ <!-- Wichtel 1: hämmert -->
+ <g transform="translate(400 470) scale(1.6)"><g id="aW1"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#2a6fdb" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#c8302c" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><g id="aHammer"><line x1="11" y1="-27" x2="24" y2="-40" stroke="#f3c9a6" stroke-width="5" stroke-linecap="round"/><line x1="22" y1="-38" x2="30" y2="-52" stroke="#6b4220" stroke-width="3.5"/><rect x="24" y="-58" width="14" height="8" rx="2" fill="#555"/></g></g></g>
+ <!-- Wichtel 2: trägt ein Brett -->
+ <g transform="translate(0 655)"><g id="aW2"><g id="aW2dreh"><g transform="scale(1.6)"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#2e9d5b" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#f2c14e" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><rect x="-40" y="-44" width="80" height="8" rx="2" fill="#c99a5b" stroke="#7a5228" stroke-width="2"/></g></g></g></g>
+ <!-- Wichtel 3: Leiter -->
+ <g transform="translate(1160 0)"><g id="aW3"><g transform="scale(1.5)"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#8e44ad" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#2a6fdb" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/></g></g></g>
+ <!-- Wichtel 4: zieht am Seil -->
+ <g transform="translate(1085 900) scale(1.6)"><g id="aW4"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#ff8c1a" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#2e7d4f" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/></g></g>
  <!-- Wichtel 5: sägt -->
- <g transform="translate(330 900) scale(1.5)"><g class="w5"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#d62828" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#8e44ad" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/></g>
+ <g transform="translate(330 900) scale(1.5)"><g id="aW5"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#d62828" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#8e44ad" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/></g>
   <rect x="14" y="-22" width="56" height="10" rx="2" fill="#c99a5b" stroke="#7a5228" stroke-width="1.5"/>
-  <g class="saege"><path d="M10,-26 L52,-26 L50,-18 L12,-18 Z" fill="#b8c2cc" stroke="#555" stroke-width="1.2"/><rect x="2" y="-29" width="10" height="9" rx="2" fill="#8b5a2b"/></g>
-  <g class="spaene" fill="#e2c08a"><circle cx="40" cy="-8" r="2"/><circle cx="46" cy="-4" r="1.6"/><circle cx="36" cy="-2" r="1.8"/></g></g>
+  <g id="aSaege"><path d="M10,-26 L52,-26 L50,-18 L12,-18 Z" fill="#b8c2cc" stroke="#555" stroke-width="1.2"/><rect x="2" y="-29" width="10" height="9" rx="2" fill="#8b5a2b"/></g>
+  <g id="aSpaene" fill="#e2c08a"><circle cx="40" cy="-8" r="2"/><circle cx="46" cy="-4" r="1.6"/><circle cx="36" cy="-2" r="1.8"/></g></g>
  <!-- Wichtel 6: winkt vom Dach -->
- <g transform="translate(560 210) scale(1.4)"><g class="w6"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#f2c14e" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#2a6fdb" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/></g>
-  <g class="fahne"><line x1="14" y1="-30" x2="30" y2="-80" stroke="#6b4220" stroke-width="3"/><path d="M30,-80 L58,-72 L30,-62 Z" fill="#c8302c"/></g></g>
+ <g transform="translate(560 210) scale(1.4)"><g id="aW6"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#f2c14e" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#2a6fdb" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><g id="aFahne"><line x1="14" y1="-30" x2="30" y2="-80" stroke="#6b4220" stroke-width="3"/><path d="M30,-80 L58,-72 L30,-62 Z" fill="#c8302c"/></g></g></g>
  <!-- Krach-Wörter -->
  <g font-family="Andika,sans-serif" font-weight="900" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke">
-  <text class="krach k1" x="470" y="375" font-size="40" fill="#c8302c">TOCK!</text>
-  <text class="krach k2" x="440" y="800" font-size="36" fill="#2a6fdb">RITSCH!</text>
-  <text class="krach k3" x="1150" y="395" font-size="38" fill="#e07a00">RUMMS!</text>
- </g>
- <!-- Rentier liefert Baumaterial im Anhänger -->
- <g class="lieferung"><g transform="translate(1120 1000)">
-  <g class="rentier">
-   <g class="beine" stroke="#5a3515" stroke-width="7" stroke-linecap="round"><line class="b1" x1="-40" y1="-30" x2="-46" y2="0"/><line class="b2" x1="-22" y1="-30" x2="-16" y2="0"/><line class="b1" x1="22" y1="-30" x2="28" y2="0"/><line class="b2" x1="38" y1="-30" x2="32" y2="0"/></g>
+  <text id="aK1" x="470" y="375" font-size="40" fill="#c8302c" opacity="0">TOCK!</text>
+  <text id="aK2" x="440" y="800" font-size="36" fill="#2a6fdb" opacity="0">RITSCH!</text>
+  <text id="aK3" x="1150" y="395" font-size="38" fill="#e07a00" opacity="0">RUMMS!</text></g>
+ <!-- Rentier mit Anhänger -->
+ <g id="aLieferung"><g transform="translate(1120 1000)">
+  <g id="aRentier">
+   <g stroke="#5a3515" stroke-width="7" stroke-linecap="round"><line id="aB1" x1="-40" y1="-30" x2="-46" y2="0"/><line id="aB2" x1="-22" y1="-30" x2="-16" y2="0"/><line id="aB3" x1="22" y1="-30" x2="28" y2="0"/><line id="aB4" x1="38" y1="-30" x2="32" y2="0"/></g>
    <ellipse cx="0" cy="-48" rx="52" ry="24" fill="#9a6431" stroke="#5a3515" stroke-width="3"/>
    <path d="M-40,-60 Q-58,-86 -66,-98" stroke="#9a6431" stroke-width="20" stroke-linecap="round" fill="none"/>
    <ellipse cx="-76" cy="-102" rx="20" ry="14" fill="#9a6431" stroke="#5a3515" stroke-width="3"/>
    <circle cx="-80" cy="-106" r="3" fill="#2b1a0c"/><circle cx="-95" cy="-98" r="6" fill="#3b2a1a"/>
    <path d="M-70,-114 L-78,-146 M-75,-130 L-90,-138 M-62,-114 L-52,-146 M-56,-130 L-42,-138" stroke="#6b4220" stroke-width="5" stroke-linecap="round"/>
    <path d="M44,-56 l12,-8" stroke="#fdf3d0" stroke-width="8" stroke-linecap="round"/>
-   <path d="M-18,-70 Q0,-60 18,-70" stroke="#c8302c" stroke-width="6" fill="none"/><circle cx="0" cy="-62" r="6" fill="#f2c14e"/>
-  </g>
+   <path d="M-18,-70 Q0,-60 18,-70" stroke="#c8302c" stroke-width="6" fill="none"/><circle cx="0" cy="-62" r="6" fill="#f2c14e"/></g>
   <line x1="50" y1="-44" x2="96" y2="-36" stroke="#3b2a1a" stroke-width="5"/>
-  <g class="anhaenger">
-   <!-- Ladefläche -->
+  <g id="aAnh">
    <rect x="92" y="-44" width="178" height="18" rx="4" fill="#8b5a2b" stroke="#5a3515" stroke-width="3"/>
    <line x1="92" y1="-44" x2="92" y2="-60" stroke="#5a3515" stroke-width="5"/><line x1="270" y1="-44" x2="270" y2="-60" stroke="#5a3515" stroke-width="5"/>
-   <!-- Fenster, angelehnt -->
-   <g transform="rotate(-8 132 -72)"><rect x="100" y="-112" width="60" height="68" rx="3" fill="#bfe3f7" stroke="#7a5228" stroke-width="6"/>
-    <line x1="130" y1="-112" x2="130" y2="-44" stroke="#7a5228" stroke-width="4"/><line x1="100" y1="-78" x2="160" y2="-78" stroke="#7a5228" stroke-width="4"/>
-    <path d="M108,-104 l10,-0 l-12,14 z" fill="rgba(255,255,255,.8)"/></g>
-   <!-- Bretter -->
+   <g transform="rotate(-8 132 -72)"><rect x="100" y="-112" width="60" height="68" rx="3" fill="#bfe3f7" stroke="#7a5228" stroke-width="6"/><line x1="130" y1="-112" x2="130" y2="-44" stroke="#7a5228" stroke-width="4"/><line x1="100" y1="-78" x2="160" y2="-78" stroke="#7a5228" stroke-width="4"/><path d="M108,-104 l10,-0 l-12,14 z" fill="rgba(255,255,255,.8)"/></g>
    <g fill="#c99a5b" stroke="#7a5228" stroke-width="2"><rect x="150" y="-56" width="120" height="10" rx="2"/><rect x="156" y="-66" width="110" height="10" rx="2" transform="rotate(-4 211 -61)"/></g>
-   <!-- Kloschüssel -->
-   <g stroke="#9aa5b1" stroke-width="2.5" fill="#fff"><rect x="236" y="-118" width="26" height="34" rx="4"/><rect x="232" y="-122" width="34" height="7" rx="3"/>
-    <path d="M196,-84 L262,-84 Q262,-62 236,-60 L230,-48 L210,-48 L212,-60 Q196,-66 196,-84 Z"/><ellipse cx="222" cy="-84" rx="27" ry="6"/></g>
-   <g class="rad"><circle cx="128" cy="-18" r="18" fill="#3b2a1a"/><circle cx="128" cy="-18" r="7" fill="#c9a43c"/><line x1="128" y1="-34" x2="128" y2="-2" stroke="#c9a43c" stroke-width="3"/></g>
-   <g class="rad"><circle cx="234" cy="-18" r="18" fill="#3b2a1a"/><circle cx="234" cy="-18" r="7" fill="#c9a43c"/><line x1="234" y1="-34" x2="234" y2="-2" stroke="#c9a43c" stroke-width="3"/></g>
-  </g>
- </g></g>
+   <g stroke="#9aa5b1" stroke-width="2.5" fill="#fff"><rect x="236" y="-118" width="26" height="34" rx="4"/><rect x="232" y="-122" width="34" height="7" rx="3"/><path d="M196,-84 L262,-84 Q262,-62 236,-60 L230,-48 L210,-48 L212,-60 Q196,-66 196,-84 Z"/><ellipse cx="222" cy="-84" rx="27" ry="6"/></g>
+   <g id="aRad1"><circle cx="128" cy="-18" r="18" fill="#3b2a1a"/><circle cx="128" cy="-18" r="7" fill="#c9a43c"/><line x1="128" y1="-34" x2="128" y2="-2" stroke="#c9a43c" stroke-width="3"/></g>
+   <g id="aRad2"><circle cx="234" cy="-18" r="18" fill="#3b2a1a"/><circle cx="234" cy="-18" r="7" fill="#c9a43c"/><line x1="234" y1="-34" x2="234" y2="-2" stroke="#c9a43c" stroke-width="3"/></g>
+  </g></g></g>
 </svg>
   <canvas id="wx"></canvas>
 
@@ -885,15 +828,72 @@ function bauStart(){
 }
 function bauStop(){if(!bau.on)return;bau.on=false;clearInterval(bau.timer);try{bau.gain.gain.setValueAtTime(0,ac().currentTime)}catch(e){}}
 
-const BAU_SPRUECHE=['Hörst du das Hämmern? Wir Wichtel sind ganz fleißig!','Da kommt Rudi, das Rentier, mit neuen Brettern und Ziegeln!','Vorsicht, Laura – hier fliegen die Späne!','Psst, Laura! Noch nicht verraten – das wird eine Überraschung!','Wichtel Fritz trägt Bretter, Wichtel Lotte holt den Eimer hoch!','Bald ist mein Haus fertig, dann rechnen wir wieder zusammen!'];
+const BAU_SPRUECHE=['Hörst du das Hämmern? Wir Wichtel sind ganz fleißig!',()=>`Schau mal aufs Schild: Mein Haus ist schon ${bauFortschritt()} % fertig!`,'Jeden Tag kommen mehr Türchen zum Vorschein – siehst du sie?','Da kommt Rudi, das Rentier, mit neuen Brettern und Ziegeln!','Vorsicht, Laura – hier fliegen die Späne!','Psst, Laura! Noch nicht verraten – das wird eine Überraschung!','Wichtel Fritz trägt Bretter, Wichtel Lotte holt den Eimer hoch!','Bald ist mein Haus fertig, dann rechnen wir wieder zusammen!'];
 let bauPhase=false,bauI=0;
+
+/* ---------- Baustelle: Animation per Skript (läuft auf jedem iPad) ---------- */
+const BA={};let bauAnim=false;
+function sinus(t,per,ph){return Math.sin((t/per+(ph||0))*Math.PI*2)}
+function bauRahmen(ts){
+  if(!bauPhase){bauAnim=false;return}
+  if(!document.hidden){
+    if(!BA.ok){['W1','Hammer','W2','W2dreh','W3','W4','W5','Saege','Spaene','W6','Fahne','Stapel','Schild','Eimer','K1','K2','K3','Lieferung','Rentier','B1','B2','B3','B4','Anh','Rad1','Rad2'].forEach(k=>BA[k]=document.getElementById('a'+k));BA.ok=true}
+    const t=ts/1000,set=(k,v)=>BA[k]&&BA[k].setAttribute('transform',v);
+    set('Hammer',`rotate(${(30*sinus(t,.7)).toFixed(1)} 11 -27)`);
+    set('W1',`translate(0 ${(-2*Math.abs(sinus(t,.7))).toFixed(1)})`);
+    /* Brett tragen: 9 s hin und her */
+    const z2=(t%9)/9,x2=z2<.45?560+400*(z2/.45):z2<.5?960:z2<.95?960-400*((z2-.5)/.45):560;
+    set('W2',`translate(${x2.toFixed(1)} ${(-3*Math.abs(sinus(t,.5))).toFixed(1)})`);set('W2dreh',`scale(${z2>=.475&&z2<.975?-1:1} 1)`);
+    const z3=(t%6)/6,e=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
+    const y3=z3<.1?900:z3<.45?900-240*e((z3-.1)/.35):z3<.6?660:z3<.95?660+240*e((z3-.6)/.35):900;
+    set('W3',`translate(0 ${y3.toFixed(1)})`);
+    const ye=z3<.1?290:z3<.5?290-550*e((z3-.1)/.4):z3<.6?-260:-260+550*e((z3-.6)/.4);
+    set('Eimer',`translate(0 ${ye.toFixed(1)})`);
+    set('W4',`rotate(${(-4+4*sinus(t,1.5)).toFixed(1)} 0 0)`);
+    set('W5',`translate(0 ${(-2*Math.abs(sinus(t,.6))).toFixed(1)})`);
+    set('Saege',`translate(${(7+7*sinus(t,.6)).toFixed(1)} 0)`);
+    const sp=(t%.6)/.6;set('Spaene',`translate(${(6*sp).toFixed(1)} ${(-6+16*sp).toFixed(1)})`);BA.Spaene&&BA.Spaene.setAttribute('opacity',(1-sp).toFixed(2));
+    set('W6',`rotate(${(6*sinus(t,2.4)).toFixed(1)} 0 0)`);set('Fahne',`rotate(${(14*sinus(t,1)).toFixed(1)} 14 -30)`);
+    set('Stapel',`rotate(${(3*sinus(t,1.8)).toFixed(1)} 1090 888)`);
+    set('Schild',`rotate(${(2.5*sinus(t,4)).toFixed(1)} 760 690)`);
+    [['K1',1.4,0,470,375],['K2',1.4,.5,440,800],['K3',2.1,.95,1150,395]].forEach(([k,per,d,x,y])=>{const z=((t+per-d)%per)/per;
+      const op=z<.15?z/.15:z<.45?1:z<.6?1-(z-.45)/.15:0,s=z<.15?.3+.85*z/.15:z<.45?1.15-.15*(z-.15)/.3:1+.1*(z-.45)/.55;
+      if(BA[k]){BA[k].setAttribute('opacity',op.toFixed(2));BA[k].setAttribute('transform',`translate(${x} ${y}) scale(${s.toFixed(2)}) translate(${-x} ${-y})`)}});
+    /* Rentier: 20 s – kommt (0–4 s), steht, fährt zurück (12–16 s) */
+    const zl=((ts-bau.t0)/1000%20+20)%20,xl=zl<4?560*(1-e(zl/4)):zl<12?0:zl<16?560*e((zl-12)/4):560,faehrt=zl<4||(zl>12&&zl<16);
+    set('Lieferung',`translate(${xl.toFixed(1)} 0)`);
+    set('Rentier',`translate(0 ${faehrt?(-6*Math.abs(sinus(t,.7))).toFixed(1):0})`);
+    const bw=faehrt?18*sinus(t,.7):0;
+    [['B1',bw,-40,-30],['B2',-bw,-22,-30],['B3',bw,22,-30],['B4',-bw,38,-30]].forEach(([k,a,x,y])=>set(k,`rotate(${a.toFixed(1)} ${x} ${y})`));
+    const rw=faehrt?(-t*360)%360:0;set('Rad1',`rotate(${rw.toFixed(0)} 128 -18)`);set('Rad2',`rotate(${rw.toFixed(0)} 234 -18)`);
+    set('Anh',`translate(0 ${faehrt?(-3*Math.abs(sinus(t,.4))).toFixed(1):0})`);
+  }
+  requestAnimationFrame(bauRahmen);
+}
+/* Baufortschritt: vom 24. November (0 %) bis 1. Dezember (100 %). Vorschau: ?bau=70 */
+function bauFortschritt(){
+  let p=parseInt(QP.get('bau'));
+  if(!(p>=0)){const d=nowDate(),start=new Date(d.getFullYear(),10,24),ende=new Date(d.getFullYear(),11,1);p=Math.round(100*Math.min(1,Math.max(.05,(d-start)/(ende-start))))}
+  p=Math.min(99,p);
+  const oben=262,unten=950,cut=unten-(unten-oben)*p/100;
+  const r=$('#rohbau');r.setAttribute('height',Math.max(0,cut-oben).toFixed(0));
+  $('#rohbauKante').setAttribute('y1',cut.toFixed(0));$('#rohbauKante').setAttribute('y2',cut.toFixed(0));
+  $('#bauBalken').setAttribute('width',(304*p/100).toFixed(0));$('#bauProzent').textContent=`${p} % fertig`;
+  /* Türchen erscheinen erst, wenn ihre Wand fertig ist */
+  const st=$('#stage').getBoundingClientRect();
+  document.querySelectorAll('#doors .door').forEach(d=>{const b=d.getBoundingClientRect(),y=(b.top-st.top)/st.height*1024;
+    d.style.visibility=bauPhase&&y<cut?'hidden':''});
+  return p;
+}
 function bauPruefen(){
   const jetzt=!TEST&&advent().phase==='before';
   if(bauPhase&&!jetzt){location.reload();return}
   if(jetzt&&!bauPhase)bau.t0=performance.now();
   bauPhase=jetzt;document.body.classList.toggle('bau',bauPhase);
+  if(bauPhase){bauFortschritt();if(!bauAnim){bauAnim=true;requestAnimationFrame(bauRahmen)}}
+  else document.querySelectorAll('#doors .door').forEach(d=>d.style.visibility='');
 }
-setInterval(()=>{bauPruefen();if(bauPhase&&!session&&!painting&&!$('#parent').classList.contains('show'))ole('happy',bauI++%2?BAU_SPRUECHE[bauI%BAU_SPRUECHE.length]:homeText(),1200)},25000);
+setInterval(()=>{bauPruefen();if(bauPhase&&!session&&!painting&&!$('#parent').classList.contains('show'))ole('happy',bauI++%2?(s=>typeof s==='function'?s():s)(BAU_SPRUECHE[bauI%BAU_SPRUECHE.length]):homeText(),1200)},25000);
 /* ================= Himmel: Tageszeit, Wetter, Rentierschlitten ================= */
 /* Ausprobieren: ?zeit=nacht|morgen|tag|abend  und  ?wetter=schnee|regen|nebel|wolken|klar  an die Adresse hängen */
 const QP=new URLSearchParams(location.search);
@@ -1977,7 +1977,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261128133339';
+  var BUILD = '20261128133757';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

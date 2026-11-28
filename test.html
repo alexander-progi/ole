@@ -178,6 +178,8 @@ body.test #testBanner{display:block}
 
 /* ---------- Ecke oben ---------- */
 #gear{position:absolute;right:.8%;top:1.2%;width:3.2cqw;height:3.2cqw;border:none;border-radius:50%;background:rgba(255,255,255,.35);font-size:1.7cqw;cursor:pointer;z-index:30;opacity:.55}
+#musicBtn{position:absolute;right:4.8%;top:1.2%;width:3.2cqw;height:3.2cqw;border:none;border-radius:50%;background:rgba(255,255,255,.55);font-size:1.6cqw;cursor:pointer;z-index:30;opacity:.85}
+#musicBtn.off{opacity:.5}
 #gear.holding{animation:hold 1.2s linear forwards}
 @keyframes hold{to{background:rgba(255,255,255,.95);opacity:1;transform:scale(1.3)}}
 #fs{position:absolute;left:.8%;top:1.2%;width:3.2cqw;height:3.2cqw;border:none;border-radius:50%;background:rgba(255,255,255,.35);font-size:1.6cqw;cursor:pointer;z-index:30;opacity:.55}
@@ -319,6 +321,7 @@ body.test #testBanner{display:block}
 
   <div id="testBanner"></div>
   <button id="fs" title="Vollbild">⛶</button>
+  <button id="musicBtn" title="Musik an/aus">🎵</button>
   <button id="gear" title="Elternbereich (gedrückt halten)">⚙</button>
 </div>
 
@@ -332,6 +335,7 @@ body.test #testBanner{display:block}
   <div class="muted" id="pDateInfo"></div>
   <label><input type="checkbox" id="pCatch"> Verpasste Türchen dürfen nachgeholt werden</label>
   <label><input type="checkbox" id="pSound"> Töne an</label>
+  <label><input type="checkbox" id="pMusic"> Weihnachtliche Hintergrundmusik</label>
   <div class="row">Aufgaben pro Tag (für automatisch erzeugte Tage): <input type="number" id="pPer" min="3" max="20" style="width:70px"> <span class="muted">leer = 5 (Plus, Minus, Uhr, Mal oder Geteilt, Würfel oder Geld – ca. 5 Minuten) · in der JSON-Datei: "aufgabenProTag"</span></div>
   <div class="row">Türchen ausprobieren (wird nicht gespeichert): <select id="pTry"></select> <button id="pTryBtn">öffnen</button></div>
 
@@ -359,6 +363,7 @@ body.test #testBanner{display:block}
   <div class="row"><button id="pCopy">Beispiel kopieren</button> <span class="muted" id="pCopyMsg"></span></div>
 </div></div>
 
+<script>if(Date.now()<new Date(2026,11,1).getTime())window.OLE_TEST=true;</script>
 <script>window.OLE_TEST=true;</script>
 <script>
 "use strict";
@@ -368,7 +373,7 @@ const LS=TEST?'oleAdvent.test':'oleAdvent.v1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ================= Speicher ================= */
-function defState(){return{done:{},bilder:{},settings:{sound:true,catchUp:false,testDate:null,perDay:null},custom:{tage:{},nachrichten:{}}}}
+function defState(){return{done:{},bilder:{},settings:{sound:true,music:true,catchUp:false,testDate:null,perDay:null},custom:{tage:{},nachrichten:{}}}}
 function loadState(){
   const d=defState();
   try{const s=JSON.parse(localStorage.getItem(LS)||'null');
@@ -442,6 +447,7 @@ function say(t){$('#bubble').textContent=t||''}
 function ole(state,text,ms){
   const el=$('#ole');el.classList.remove('happy','confused');void el.getBoundingClientRect();
   if(state)el.classList.add(state);
+  if(state==='confused')sndHmm();else if(state==='happy'&&text!==undefined)sndJuhu();
   if(text!=null)say(text);
   clearTimeout(oleTimer);
   if(state)oleTimer=setTimeout(()=>el.classList.remove(state),ms||(state==='happy'?1300:2600));
@@ -459,6 +465,92 @@ function tone(freqs,dur,type){
   }catch(e){}
 }
 const sndOk=()=>tone([784,1047],.12),sndBad=()=>tone([260,200],.16,'sine'),sndWin=()=>tone([523,659,784,1047,1319],.13);
+
+/* ---------- lustige Ole-Geräusche ---------- */
+function ac(){actx=actx||new(window.AudioContext||window.webkitAudioContext)();return actx}
+let lastFx=0;
+function fxOk(){const n=performance.now();if(n-lastFx<350)return false;lastFx=n;return S.settings.sound}
+function slide(f1,f2,t0,dur,vol,type,vib){
+  const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';
+  o.frequency.setValueAtTime(f1,t0);o.frequency.exponentialRampToValueAtTime(f2,t0+dur);
+  if(vib){const l=a.createOscillator(),lg=a.createGain();l.frequency.value=vib;lg.gain.value=f1*.04;l.connect(lg);lg.connect(o.frequency);l.start(t0);l.stop(t0+dur+.05)}
+  g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.03);g.gain.setValueAtTime(vol,t0+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+dur+.05);
+}
+function kratz(t0,dur,vol){ /* Rauschen = Kratzen unter der Mütze */
+  const a=ac(),len=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=2600;f.Q.value=1.2;g.gain.value=vol;
+  s.connect(f);f.connect(g);g.connect(a.destination);s.start(t0);
+}
+function sndHmm(){ /* kratz-kratz-kratz … „hmm?“ */
+  if(!fxOk())return;try{const t=ac().currentTime+.02;
+    for(let i=0;i<5;i++)kratz(t+i*.11,.08,.35);
+    slide(220,200,t+.6,.35,.16,'triangle',7);   /* hmm */
+    slide(200,330,t+.97,.32,.16,'triangle',7);  /* ?   */
+  }catch(e){}
+}
+function sndJuhu(){ /* fröhliches „juhuu“ mit Glöckchen */
+  if(!fxOk())return;try{const t=ac().currentTime+.02;
+    slide(520,900,t,.14,.12,'square');
+    slide(700,1250,t+.16,.22,.12,'square');
+    [1568,2093,2637].forEach((f,i)=>slide(f,f,t+.42+i*.07,.25,.06,'sine'));
+  }catch(e){}
+}
+
+/* ---------- Weihnachtliche Hintergrundmusik (Spieluhr) ---------- */
+/* Melodien gemeinfrei: Morgen kommt der Weihnachtsmann, Jingle Bells (1857), O Tannenbaum */
+const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function hz(n){const m=n.match(/^([A-G])(#?)(\d)$/);return 440*Math.pow(2,(NOTE[m[1]]+(m[2]?1:0)+12*(+m[3]+1)-69)/12)}
+function mel(s){return s.trim().split(/\s+/).map(x=>{const[n,d]=x.split(':');return[n,+d]})}
+const SONGS=[
+ {bpm:100,n:mel(`C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2 F4:1 F4:1 E4:1 E4:1 D4:1 D4:1 C4:2
+   G4:1 G4:1 F4:1 F4:1 E4:1 E4:1 D4:2 G4:1 G4:1 F4:1 F4:1 E4:1 E4:1 D4:2
+   C4:1 C4:1 G4:1 G4:1 A4:1 A4:1 G4:2 F4:1 F4:1 E4:1 E4:1 D4:1 D4:1 C4:2 R:2`)},
+ {bpm:132,n:mel(`B4:1 B4:1 B4:2 B4:1 B4:1 B4:2 B4:1 D5:1 G4:1.5 A4:.5 B4:4
+   C5:1 C5:1 C5:1.5 C5:.5 C5:1 B4:1 B4:1 B4:.5 B4:.5 B4:1 A4:1 A4:1 B4:1 A4:2 D5:2
+   B4:1 B4:1 B4:2 B4:1 B4:1 B4:2 B4:1 D5:1 G4:1.5 A4:.5 B4:4
+   C5:1 C5:1 C5:1.5 C5:.5 C5:1 B4:1 B4:1 B4:.5 B4:.5 D5:1 D5:1 C5:1 A4:1 G4:4 R:2`)},
+ {bpm:92,n:mel(`D4:1 G4:1.5 G4:.5 G4:2 A4:1 B4:1.5 B4:.5 B4:2 B4:1 A4:1 B4:1 C5:1 F#4:2 A4:1 G4:2
+   R:1 D5:1 D5:1 B4:1 E5:2 D5:1 D5:1 C5:1 C5:2 C5:1 C5:1 A4:1 D5:2 C5:1 C5:1 B4:1 B4:2
+   D4:1 G4:1.5 G4:.5 G4:2 A4:1 B4:1.5 B4:.5 B4:2 B4:1 A4:1 B4:1 C5:1 F#4:2 A4:1 G4:3 R:2`)}
+];
+let music={on:false,gain:null,timer:null,song:0,idx:0,next:0};
+function boxNote(f,t,dur){
+  const a=ac();
+  [[1,1],[2,.25],[3,.08]].forEach(([k,v])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*k;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.6,dur*1.6));
+    o.connect(g);g.connect(music.gain);o.start(t);o.stop(t+Math.max(.7,dur*1.7))});
+}
+function musicTick(){
+  const a=ac();
+  while(music.next<a.currentTime+.4){
+    const s=SONGS[music.song],[n,d]=s.n[music.idx],dur=d*60/s.bpm;
+    if(n!=='R')boxNote(hz(n),music.next,dur);
+    music.next+=dur;music.idx++;
+    if(music.idx>=s.n.length){music.idx=0;music.song=(music.song+1)%SONGS.length}
+  }
+}
+function musicStart(){
+  if(music.on||!S.settings.music)return;
+  try{const a=ac();if(a.state!=='running')return;
+    if(!music.gain){music.gain=a.createGain();music.gain.connect(a.destination)}
+    music.gain.gain.cancelScheduledValues(a.currentTime);music.gain.gain.setValueAtTime(.0001,a.currentTime);music.gain.gain.exponentialRampToValueAtTime(.07,a.currentTime+1.5);
+    music.next=a.currentTime+.1;music.on=true;music.timer=setInterval(musicTick,100);musicTick();
+  }catch(e){}
+}
+function musicStop(){
+  if(!music.on)return;music.on=false;clearInterval(music.timer);
+  try{const a=ac();music.gain.gain.cancelScheduledValues(a.currentTime);music.gain.gain.setValueAtTime(music.gain.gain.value||.07,a.currentTime);music.gain.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.4)}catch(e){}
+}
+function setMusic(on){
+  S.settings.music=!!on;save();$('#musicBtn').classList.toggle('off',!on);$('#musicBtn').textContent=on?'🎵':'🔇';
+  if(on){try{ac().resume().then(musicStart)}catch(e){}}else musicStop();
+}
+/* iPad/Android: Ton erst nach dem ersten Antippen erlaubt */
+function audioUnlock(){try{const a=ac();if(a.state!=='running')a.resume().then(musicStart);else musicStart()}catch(e){}}
+['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,audioUnlock,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){musicStop();try{actx&&actx.suspend()}catch(e){}}else audioUnlock()});
 
 /* ================= Datum ================= */
 function nowDate(){
@@ -1197,7 +1289,7 @@ const SAMPLE={
 function openParent(){
   const p=$('#parent');p.classList.add('show');
   $('#pDate').value=S.settings.testDate||'';
-  $('#pCatch').checked=!!S.settings.catchUp;$('#pSound').checked=!!S.settings.sound;
+  $('#pCatch').checked=!!S.settings.catchUp;$('#pSound').checked=!!S.settings.sound;$('#pMusic').checked=!!S.settings.music;
   $('#pPer').value=S.settings.perDay||'';
   $('#pTry').innerHTML=Array.from({length:24},(_,i)=>`<option value="${i+1}">Türchen ${i+1}${customDay(i+1)?' (eigene Aufgaben)':''}</option>`).join('');
   $('#pSample').textContent=JSON.stringify(SAMPLE,null,2);
@@ -1236,6 +1328,7 @@ function initParent(){
   $('#pDateReset').onclick=()=>{S.settings.testDate=null;$('#pDate').value='';save();renderParentInfo()};
   $('#pCatch').onchange=e=>{S.settings.catchUp=e.target.checked;save()};
   $('#pSound').onchange=e=>{S.settings.sound=e.target.checked;save()};
+  $('#pMusic').onchange=e=>{setMusic(e.target.checked)};
   $('#pPer').onchange=e=>{const v=parseInt(e.target.value);S.settings.perDay=v>=3&&v<=20?v:null;save()};
   $('#pTryBtn').onclick=()=>{$('#parent').classList.remove('show');if(session||painting)closeTask();startDay(parseInt($('#pTry').value),true)};
   $('#pFile').onchange=async e=>{
@@ -1266,6 +1359,7 @@ if(TEST){document.body.classList.add('test');
   $('#tSkip').onclick=()=>{if(!session||session.busy)return;session.idx++;updateMini(true);startTask()};}
 if(/OleApp/.test(navigator.userAgent))$('#fs').style.display='none';
 buildKeypad();buildDoors();initParent();
+$('#musicBtn').onclick=e=>{e.stopPropagation();setMusic(!S.settings.music)};$('#musicBtn').classList.toggle('off',!S.settings.music);$('#musicBtn').textContent=S.settings.music?'🎵':'🔇';
 ole(null,homeText());
 setTimeout(()=>ole('happy',null),600);
 try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.tage){fileData=j;}}).catch(()=>{})}catch(e){}

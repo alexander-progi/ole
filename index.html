@@ -100,6 +100,8 @@ button{font-family:inherit;color:inherit}
 .die{width:5cqw;height:5cqw;display:block}
 .money{display:flex;flex-wrap:wrap;gap:.6cqw;align-items:center;justify-content:center;max-width:40cqw}
 .money svg{display:block}
+#prompt.satz{font-size:2.9cqw;white-space:normal;line-height:1.5;text-align:center}
+#prompt.satz .box{min-width:6cqw}
 #prompt.small{font-size:2.2cqw;white-space:normal;line-height:1.5}
 #prompt.small .box{min-width:5cqw}
 #clockBox:empty{display:none}
@@ -1457,10 +1459,19 @@ function startTask(){
   if(session.idx>=session.queue.length)return finishDay();
   const t=curTask();
   t.switched=false;
-  let steps=[];
-  if(t.kind==='seq')steps=t.fixed.filter(s=>!s.isAns).map(s=>Object.assign({},s));
+  /* Immer genau eine Frage und eine Antwort – keine Zwischenschritte */
+  let steps=[];t.switched=true;
+  const satz=as=>({pre:as.pre.replace(/^Antwort: /,''),post:as.post});
+  if(t.kind==='seq'){
+    const calc=t.fixed.filter(s=>!s.isAns),last=calc[calc.length-1],as=t.fixed.find(s=>s.isAns);
+    const hint=t.einHint||(calc.length>1&&calc[0].help&&calc[0].help.type==='chain'?(last.answer<calc.slice(0,-1).reduce((m,s)=>Math.max(m,s.answer),0)?'Zähle erst alles Geld zusammen. Dann ziehe den Preis ab.':'Fang beim größten Geldstück an und zähle immer weiter dazu.'):last.hint);
+    steps=[Object.assign({},last,as?satz(as):{},{hint,isAns:false})];
+  }else if(t.kind==='calc'&&t.ansStep){
+    steps=[Object.assign({},t.direct,satz(t.ansStep),{isAns:false})];
+  }else if(t.kind==='calc'){
+    steps=[Object.assign({},t.direct)];
+  }else if(t.steps0||t.fixed){steps=[Object.assign({},(t.fixed||t.steps0).filter(s=>!s.isAns).slice(-1)[0])]}
   else{
-    if(t.opStep)steps.push(Object.assign({},t.opStep));
     if(t.kind==='calc'&&t.mode==='immer'&&t.stepList.length)t.stepList.forEach(s=>steps.push(Object.assign({kind:'num'},s)));
     else steps.push(t.direct);
   }
@@ -1474,9 +1485,8 @@ function render(){
   $('#dots').innerHTML=session.queue.map((_,i)=>`<span class="${i<session.idx?'ok':i===session.idx?'cur':''}">★</span>`).join('');
   let q='';
   if(t.kind==='calc'){
-    if(t.story&&st.kind==='op')q=`<div class="story">${t.story}<span class="auftrag">Welche Rechnung passt zur Geschichte? Tippe auf <span class="ops">+ &nbsp;− &nbsp;· &nbsp;:</span></span></div>`;
-    else if(t.story&&st.isAns)q='Schreib die Antwort in den Satz:';
-    else if(t.story){const rest=t.steps.filter(s=>s.kind!=='op'&&!s.isAns).length;
+    if(t.story)q=`<div class="story">${t.story}</div>`;
+    else if(false){const rest=t.steps.filter(s=>s.kind!=='op'&&!s.isAns).length;
       q=rest>1?`Jetzt rechnen – in kleinen Schritten:<span class="big">${t.label} = ?</span>`:'Jetzt rechnen:';}
     else q=t.steps.length>1?`Rechne in kleinen Schritten:<span class="big">${t.label} = ?</span>`:'Rechne:';
   }else if(t.kind==='text'||t.kind==='seq')q=`<div class="story">${t.question}</div>`;
@@ -1487,7 +1497,8 @@ function render(){
   const cls=session.reveal?'reveal':session.correct?'right':'';
   let val=session.reveal?showAnswer(st):session.input;
   if(st.kind==='op'&&val)val=SYM[val]||val;
-  $('#prompt').classList.toggle('small',!!st.isAns||st.pre.replace(/<[^>]+>/g,'').length>16);
+  const plen=(st.pre+st.post).replace(/<[^>]+>/g,'').trim().length;
+  $('#prompt').classList.toggle('small',plen>34);$('#prompt').classList.toggle('satz',plen>8&&plen<=34);
   $('#prompt').innerHTML=`${st.pre}<span class="box ${cls} ${val?'':'empty'}" id="ibox">${val||''}</span>${st.post}`;
   $('#hint').textContent=session.hint||'';
   $('#helpBox').classList.remove('show');
@@ -1770,7 +1781,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261128130820';
+  var BUILD = '20261128131248';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

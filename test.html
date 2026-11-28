@@ -212,7 +212,7 @@ body.night #sleigh svg{filter:drop-shadow(0 0 .8cqw rgba(255,230,150,.7))}
 #startScreen .sub{color:#fff;font-size:2cqw;font-weight:700;text-shadow:0 .2cqw .5cqw rgba(0,0,0,.6)}
 @keyframes pulse{50%{transform:scale(1.07)}}
 #testBanner{display:none;position:absolute;top:1.2%;left:50%;transform:translateX(-50%);background:#ffe08a;border-radius:1cqw;padding:.3cqw 1.4cqw;font-size:1.4cqw;font-weight:700;z-index:30}
-body.test #testBanner{display:block}
+body.test #testBanner{display:none}
 
 /* ---------- Ecke oben ---------- */
 #gear{position:absolute;right:.8%;top:1.2%;width:3.2cqw;height:3.2cqw;border:none;border-radius:50%;background:rgba(255,255,255,.35);font-size:1.7cqw;cursor:pointer;z-index:30;opacity:.55}
@@ -313,7 +313,7 @@ body.test #testBanner{display:block}
         <div class="ptip">Farbe antippen, dann eine Fläche im Bild antippen.</div>
         <button class="bigbtn" id="paintDone">Fertig</button>
         <button class="tbtn" id="wallBtn">🖼️ Als iPad-Hintergrund</button>
-        <button class="tbtn" id="redo" style="display:none">🔁 Aufgaben neu (Test)</button>
+        <button class="tbtn" id="redo" style="display:none">🔁 Noch mal rechnen</button>
       </div>
     </div>
   </div>
@@ -397,14 +397,14 @@ body.test #testBanner{display:block}
   <div class="muted">Öffnen: Zahnrad oben rechts ca. 1 Sekunde gedrückt halten. Alle Daten bleiben nur auf diesem Gerät.</div>
 
   <h3>Datum und Türchen</h3>
-  <div class="row">Testdatum: <input type="date" id="pDate"> <button id="pDateReset">echtes Datum verwenden</button></div>
+  <div class="row">Datum ausprobieren: <input type="date" id="pDate"> <button id="pDateReset">echtes Datum verwenden</button></div>
   <div class="muted" id="pDateInfo"></div>
   <label><input type="checkbox" id="pCatch"> Verpasste Türchen dürfen nachgeholt werden</label>
   <label><input type="checkbox" id="pSound"> Töne an</label>
   <label><input type="checkbox" id="pMusic"> Weihnachtliche Hintergrundmusik</label>
   <label><input type="checkbox" id="pWeather"> Himmel zeigt das echte Wetter in Aachen (Internet)</label>
   <div class="muted" id="pSkyInfo"></div>
-  <div class="row">Aufgaben pro Tag (für automatisch erzeugte Tage): <input type="number" id="pPer" min="3" max="20" style="width:70px"> <span class="muted">leer = 5 (Plus, Minus, Uhr, Mal oder Geteilt, Würfel oder Geld – ca. 5 Minuten) · in der JSON-Datei: "aufgabenProTag"</span></div>
+  <div class="row">Aufgaben pro Tag (für automatisch erzeugte Tage): <input type="number" id="pPer" min="3" max="20" style="width:70px"> <span class="muted">leer = 6 (Geld-Plus, Geld zählen, Uhr, Geld-Minus, Mal oder Geteilt, Geld zählen – ca. 6 Minuten) · in der JSON-Datei: "aufgabenProTag"</span></div>
   <div class="row">Türchen ausprobieren (wird nicht gespeichert): <select id="pTry"></select> <button id="pTryBtn">öffnen</button></div>
 
   <h3>Eigene Aufgaben (JSON)</h3>
@@ -804,7 +804,7 @@ function refreshDoors(){
   });
 }
 function homeText(){
-  if(TEST)return 'Testmodus: Alle Türchen sind offen. Gelöste Türchen zeigen das Ausmalbild – antippen zum Vergrößern.';
+  if(TEST)return 'Hallo Laura! Heute sind alle Türchen offen. Such dir eins aus!';
   const a=advent();
   if(a.phase==='before')return a.left===1?'Laura, morgen bin ich endlich wieder bei dir! Dann öffnen wir Türchen 1.':`Noch ${a.left} Tage, Laura, dann komme ich wieder zu dir – wie jedes Jahr!`;
   if(a.phase==='after')return 'Weihnachten ist vorbei, Laura – aber du darfst jedes Türchen noch mal üben!';
@@ -1021,7 +1021,27 @@ const STORY_MINUS=[
  {u:'Meter',a:[20,150],b:[2,80],t:'Bis zum Weihnachtsmarkt sind es {a} Meter. {b} Meter sind Laura und Ole schon gelaufen. Wie viele Meter fehlen noch?',ans:'Es fehlen noch {x} Meter.'},
  {u:'Cent',a:[100,100],b:[10,95],t:'Ole bezahlt die heiße Schokolade mit einer 1-€-Münze. Das sind {a} Cent. Die Schokolade kostet {b} Cent. Wie viel Cent bekommt Ole zurück?',ans:'Ole bekommt {x} Cent zurück.'}
 ];
+const STORY_GELD_PLUS=[
+ {u:'€',t:'Ole hat {a} € gespart. Oma Wichtel schenkt ihm noch {b} €. Wie viel Geld hat Ole jetzt?',ans:'Ole hat jetzt {x} €.'},
+ {u:'€',a:[5,99],b:[2,30],t:'Auf dem Weihnachtsmarkt kauft Ole eine Laterne für {a} € und Lebkuchen für {b} €. Wie viel muss er zusammen bezahlen?',ans:'Ole muss {x} € bezahlen.'},
+ {u:'Cent',a:[10,95],b:[2,60],t:'Laura hat {a} Cent im Portemonnaie. Ole schenkt ihr noch {b} Cent. Wie viel Cent hat Laura jetzt?',ans:'Laura hat jetzt {x} Cent.'},
+ {u:'Cent',a:[20,95],b:[5,60],t:'Eine Tasse Kakao kostet {a} Cent, ein Zimtstern kostet {b} Cent. Wie viel kostet beides zusammen?',ans:'Beides kostet {x} Cent.'},
+ {u:'€',a:[10,90],b:[2,40],t:'Ole verkauft Plätzchen. Am Vormittag nimmt er {a} € ein, am Nachmittag noch {b} €. Wie viel Geld hat er eingenommen?',ans:'Ole hat {x} € eingenommen.'},
+ {u:'€',a:[3,40],b:[2,30],t:'Ein Schlitten kostet {a} €, eine Mütze kostet {b} €. Laura wünscht sich beides. Wie viel kostet das zusammen?',ans:'Das kostet zusammen {x} €.'},
+ {u:'Cent',a:[3,50],b:[2,40],t:'Ole findet im Schnee {a} Cent. Laura findet noch {b} Cent. Wie viel Cent haben die beiden zusammen gefunden?',ans:'Sie haben {x} Cent gefunden.'}
+];
+const STORY_GELD_MINUS=[
+ {u:'€',t:'Ole hat {a} €. Auf dem Weihnachtsmarkt gibt er {b} € aus. Wie viel Geld hat er noch?',ans:'Ole hat noch {x} €.'},
+ {u:'Cent',a:[100,100],b:[5,99],t:'Ole bezahlt mit 1 Euro, also mit {a} Cent. Der Lebkuchen kostet {b} Cent. Wie viel Cent bekommt er zurück?',ans:'Ole bekommt {x} Cent zurück.'},
+ {u:'€',a:[20,100],b:[2,60],t:'Laura hat {a} € gespart. Sie kauft Ole einen neuen Schal für {b} €. Wie viel Geld bleibt ihr?',ans:'Laura bleiben {x} €.'},
+ {u:'Cent',a:[11,99],b:[2,60],t:'Im Sparschwein sind {a} Cent. Ole nimmt {b} Cent heraus und kauft sich einen Kaugummi. Wie viel Cent sind noch im Sparschwein?',ans:'Im Sparschwein sind noch {x} Cent.'},
+ {u:'€',a:[50,50],b:[2,48],t:'Ole bezahlt das Geschenk mit einem Schein über {a} €. Das Geschenk kostet {b} €. Wie viel Geld bekommt er zurück?',ans:'Ole bekommt {x} € zurück.'},
+ {u:'€',a:[10,99],b:[2,40],t:'Eine Lichterkette kostet {a} €. Heute ist sie {b} € billiger. Wie viel kostet sie heute?',ans:'Heute kostet sie {x} €.'},
+ {u:'€',a:[20,140],b:[5,60],t:'In Oles Wichtelkasse sind {a} €. Für den Ausflug zum Weihnachtsmarkt bezahlt er {b} €. Wie viel Geld ist noch in der Kasse?',ans:'In der Kasse sind noch {x} €.'}
+];
 const STORY_MAL=[
+ {u:'€',t:'Ole kauft {a} Weihnachtskugeln. Jede Kugel kostet {b} €. Wie viel muss er bezahlen?',ans:'Ole muss {x} € bezahlen.'},
+ {u:'Cent',t:'Laura kauft {a} Zimtsterne. Jeder Zimtstern kostet {b} Cent. Wie viel Cent muss sie bezahlen?',ans:'Laura muss {x} Cent bezahlen.'},
  {u:'Kekse',t:'Ole packt {a} Päckchen. In jedes Päckchen legt er {b} Kekse. Wie viele Kekse sind das zusammen?',ans:'Das sind {x} Kekse.'},
  {u:'Kugeln',t:'Am Weihnachtsbaum sind {a} Zweige. An jedem Zweig hängen {b} Kugeln. Wie viele Kugeln hängen am Baum?',ans:'Am Baum hängen {x} Kugeln.'},
  {u:'Nüsse',t:'Ole kauft {a} Tüten Nüsse. In jeder Tüte sind {b} Nüsse. Wie viele Nüsse hat Ole?',ans:'Ole hat {x} Nüsse.'},
@@ -1030,6 +1050,7 @@ const STORY_MAL=[
  {u:'Beine',fb:4,t:'Vor dem Schlitten stehen {a} Rentiere. Jedes Rentier hat {b} Beine. Wie viele Beine sind das zusammen?',ans:'Das sind {x} Beine.'}
 ];
 const STORY_GETEILT=[
+ {u:'€',t:'Ole hat {a} €. Er teilt das Geld gerecht unter {b} Wichtelkindern auf. Wie viel Geld bekommt jedes Kind?',ans:'Jedes Kind bekommt {x} €.'},
  {u:'Plätzchen',t:'Laura verteilt {a} Plätzchen gerecht an {b} Wichtel. Wie viele Plätzchen bekommt jeder Wichtel?',ans:'Jeder Wichtel bekommt {x} Plätzchen.'},
  {u:'Säckchen',t:'Ole hat {a} Nüsse. Er füllt immer {b} Nüsse in ein Säckchen. Wie viele Säckchen kann er füllen?',ans:'Ole kann {x} Säckchen füllen.'},
  {u:'Schlitten',t:'{a} Kinder wollen Schlitten fahren. Auf jeden Schlitten passen {b} Kinder. Wie viele Schlitten brauchen sie?',ans:'Sie brauchen {x} Schlitten.'},
@@ -1049,24 +1070,25 @@ function generateDay(n){
   const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const L=n<=6?1:n<=12?2:n<=18?3:4,mode=L<=2?'immer':'bei_fehler';
   const sp=shuffle(STORY_PLUS),sm=shuffle(STORY_MINUS),sx=shuffle(STORY_MAL),sd=shuffle(STORY_GETEILT);let ip=0,im=0,ix=0,id=0;
+  const gp=shuffle(STORY_GELD_PLUS),gm=shuffle(STORY_GELD_MINUS);let igp=0,igm=0;
   const fits=(s,a,b)=>(!s.a||(a>=s.a[0]&&a<=s.a[1]))&&(!s.b||(b>=s.b[0]&&b<=s.b[1]));
   const story=(list,start,a,b)=>{for(let k=0;k<list.length;k++){const s=list[(start+k)%list.length];if(fits(s,a,b))return s}return list.find(s=>!s.a)};
-  const plus=()=>{let a,b,r=R();
+  const plus=g=>{let a,b,r=R();
     if(L===1&&r<.5){a=ri(3,9);b=ri(Math.max(2,11-a),9)}
     else if(L<=2){const o=ri(2,9);a=10*ri(1,L===1?7:8)+o;b=ri(11-o,9)}
     else if(L===4&&r<.35){const o=ri(2,9);a=90+o;b=ri(11-o,9)}
     else if(L===4&&r<.6){const o=ri(2,9),t=ri(6,8);a=10*t+o;b=10*(9-t)+ri(11-o,9)}
     else{const t=ri(1,6),o=ri(2,9);a=10*t+o;b=10*ri(1,Math.min(3,8-t))+ri(11-o,9)}
-    const s=story(sp,ip++,a,b);
+    const s=g?story(gp,igp++,a,b):story(sp,ip++,a,b);
     return{typ:'geschichte',rechnung:'plus',a,b,text:s.t,einheit:s.u,antwort:s.ans,schritte:mode}};
-  const minus=()=>{let a,b,r=R();
+  const minus=g=>{let a,b,r=R();
     if(L===1&&r<.5){a=ri(11,18);b=ri(a%10+1,9)}
     else if(L<=2){const o=ri(1,8);a=10*ri(2,9)+o;b=ri(o+1,9)}
     else if(r<.2){a=100;b=10*ri(1,8)+ri(1,9)}
     else if(L===4&&r<.45){const o=ri(1,8);a=100+o;b=ri(o+1,9)}
     else if(L===4&&r<.65){const o=ri(1,8);a=10*ri(11,13)+o;b=10*ri(2,4)+ri(o+1,9)}
     else{const t=ri(3,9),o=ri(1,8);a=10*t+o;b=10*ri(1,Math.min(4,t-2))+ri(o+1,9)}
-    const s=story(sm,im++,a,b);
+    const s=g?story(gm,igm++,a,b):story(sm,im++,a,b);
     return{typ:'geschichte',rechnung:'minus',a,b,text:s.t,einheit:s.u,antwort:s.ans,schritte:mode}};
   const mins=L===1?[0,30]:L===2?[0,15,30,45]:[0,5,10,15,20,25,30,35,40,45,50,55];
   const clocks=L===1?['read']:L===2?['read','24h']:['read','plus','24h'];let ci=n;
@@ -1092,10 +1114,14 @@ function generateDay(n){
     return{typ:'geschichte',rechnung:'mal',a,b,text:s.t,einheit:s.u,antwort:s.ans}};
   const geteilt=()=>{const s=sd[id++%sd.length],b=s.fb||ri(2,L<=2?5:10),c=ri(2,L<=2?6:10);
     return{typ:'geschichte',rechnung:'geteilt',a:b*c,b,text:s.t,einheit:s.u,antwort:s.ans}};
-  let pat=['plus','uhr','minus',n%2?'mal':'geteilt',n%2?'dice':'money'];
+  /* viel Geldrechnen: 4 von 6 Aufgaben drehen sich um Geld */
+  let pat=['geldPlus','money','uhr','geldMinus',n%2?'mal':'geteilt','money'];
   const per=parseInt(S.settings.perDay);
   if(per>=3){const base=pat.slice();pat=[];for(let i=0;i<per;i++)pat.push(base[i%base.length])}
-  const G={plus,minus,uhr:clock,dice,money,mal,geteilt};
+  const MONEY_TXT=['Ole schüttet seine Sparsocke aus. Wie viel Geld ist das?','Laura leert ihr Sparschwein. Wie viel Geld ist das?','Das hat Ole am Plätzchenstand eingenommen. Wie viel Geld ist das?','So viel Geld steckt in Oles Portemonnaie. Wie viel ist das?','Oma Wichtel schenkt Laura dieses Geld. Wie viel ist das?'];
+  let mi=ri(0,MONEY_TXT.length-1);
+  const geld=()=>{const s=money();if(!s.kosten){s.text=MONEY_TXT[mi++%MONEY_TXT.length];s.antwort='Das sind zusammen {x} '+(s.cent?'Cent':'€')+'.'}return s};
+  const G={plus:()=>plus(),minus:()=>minus(),geldPlus:()=>plus(1),geldMinus:()=>minus(1),uhr:clock,dice,money:geld,mal,geteilt};
   return pat.map(k=>G[k]()).map(buildTask).filter(Boolean);
 }
 function customDay(n){
@@ -1317,7 +1343,7 @@ function startDay(n,test){
   musicStop();
   $('#doors').style.display='none';
   const tk=$('#task');tk.classList.add('show');tk.classList.remove('finished','painting');
-  const info=test?` <small style="color:#999">(Test${customDay(n)?', eigene Aufgaben':', Stufe '+(n<=6?1:n<=12?2:n<=18?3:4)})</small>`:'';
+  const info='';
   $('#tTitle').innerHTML=`Türchen ${n}`+info;
   miniShown=0;mountPicture($('#miniPic'),n,0,false);$('#mini').classList.add('show');
   ole('happy',`Los geht's, Laura! Jede gelöste Aufgabe malt ein Stück von deinem Bild.`,1500);
@@ -1612,7 +1638,7 @@ $('#wallClose').onclick=()=>$('#wallBox').classList.remove('show');
 $('#paintBtn').onclick=()=>{const n=session.day;session=null;openPaint(n)};
 $('#fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
 if(TEST){document.body.classList.add('test');
-  $('#testBanner').textContent='TESTMODUS – eigener Speicher, Lauras Daten bleiben unberührt';
+  $('#testBanner').textContent='';
   $('#redo').style.display='';$('#redo').onclick=()=>{const n=painting;closeTask();startDay(n,true)};
   $('#tSolve').onclick=()=>{if(!session||session.busy)return;session.input=step().kind==='op'?step().answer:showAnswer(step());render()};
   $('#tSkip').onclick=()=>{if(!session||session.busy)return;session.idx++;updateMini(true);startTask()};}

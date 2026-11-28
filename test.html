@@ -173,6 +173,31 @@ button{font-family:inherit;color:inherit}
 #testTools{display:none;gap:.6cqw}
 body.test #testTools{display:flex}
 .tbtn{border:none;background:#ffe08a;border-radius:.8cqw;padding:.4cqw .9cqw;font-size:1.4cqw;font-weight:700;cursor:pointer}
+
+/* ---------- Himmel: Tageszeit, Wetter, Rentierschlitten ---------- */
+#skyShade,#skyWarm,#veil,#stars,#moon,#wx,#sleigh{position:absolute;pointer-events:none}
+#skyShade{inset:0;background:linear-gradient(to bottom,rgba(6,12,45,.85),rgba(10,20,60,.55) 45%,rgba(10,20,60,.35));opacity:0;transition:opacity 3s}
+#skyWarm{inset:0;background:linear-gradient(to bottom,rgba(255,120,70,.42),rgba(255,170,110,.22) 40%,rgba(255,200,150,0) 75%);opacity:0;transition:opacity 3s}
+#veil{inset:0;opacity:0;transition:opacity 3s}
+#stars{left:0;right:0;top:0;height:40%;opacity:0;transition:opacity 3s}
+#stars i{position:absolute;width:.35cqw;height:.35cqw;border-radius:50%;background:#fff;box-shadow:0 0 .5cqw #fff;animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.6)}}
+#moon{left:7%;top:4%;width:5cqw;height:5cqw;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fffbe6,#f3e3a0 60%,#d9c27a);box-shadow:0 0 2.5cqw 1cqw rgba(255,244,200,.55);opacity:0;transition:opacity 3s}
+#wx{inset:0;width:100%;height:100%;z-index:5}
+#sleigh{top:6%;left:0;width:17%;z-index:4;display:none}
+#sleigh.fly{display:block;animation:flyLR 13s linear forwards}
+#sleigh.fly.rtl{animation-name:flyRL}
+#sleigh.rtl svg{transform:scaleX(-1)}
+#sleigh .bob{position:relative;animation:bob 1.6s ease-in-out infinite}
+#sleigh svg{width:100%;display:block;filter:drop-shadow(0 .3cqw .4cqw rgba(0,0,0,.3))}
+body.night #sleigh svg{filter:drop-shadow(0 0 .8cqw rgba(255,230,150,.7))}
+#sleigh .deer{animation:gallop .45s ease-in-out infinite alternate;transform-origin:center}
+#sleigh .trail{position:absolute;top:55%;left:-30%;width:35%;height:.5cqw;border-radius:1cqw;background:linear-gradient(to left,rgba(255,226,120,.9),rgba(255,226,120,0));filter:blur(.15cqw)}
+#sleigh.rtl .trail{left:auto;right:-30%;background:linear-gradient(to right,rgba(255,226,120,.9),rgba(255,226,120,0))}
+@keyframes flyLR{0%{transform:translate(-120%,3cqw) rotate(-4deg)}50%{transform:translate(300%,-1cqw) rotate(0)}100%{transform:translate(720%,2cqw) rotate(4deg)}}
+@keyframes flyRL{0%{transform:translate(720%,3cqw) rotate(4deg)}50%{transform:translate(300%,-1cqw) rotate(0)}100%{transform:translate(-120%,2cqw) rotate(-4deg)}}
+@keyframes bob{50%{transform:translateY(-.8cqw)}}
+@keyframes gallop{to{transform:translateY(-1.2px)}}
 #startScreen{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(20,40,80,.35);cursor:pointer}
 #startScreen.hide{display:none}
 #startScreen .go{background:var(--red);color:#fff;border:.4cqw solid #fff;border-radius:3cqw;padding:1.6cqw 4cqw;font-size:4cqw;font-weight:700;box-shadow:0 .6cqw 1.5cqw rgba(0,0,0,.35);animation:pulse 1.4s ease-in-out infinite}
@@ -221,7 +246,32 @@ body.test #testBanner{display:block}
 </head>
 <body>
 <div id="stage">
+  <div id="skyShade"></div><div id="skyWarm"></div><div id="stars"></div><div id="moon"></div><div id="veil"></div>
+  <div id="sleigh"><div class="bob"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#f2c14e" stroke-width="1.6" fill="none"><path d="M64,31 Q80,36 98,35"/><path d="M128,33 Q140,36 152,35"/></g>
+  <ellipse cx="24" cy="19" rx="13" ry="10" fill="#8b5a2b" stroke="#5a3515" stroke-width="1.5"/>
+  <rect x="34" y="12" width="12" height="11" rx="1.5" fill="#2e7d4f" stroke="#1b4d30"/><path d="M40,12 V23 M34,17.5 H46" stroke="#f2c14e" stroke-width="2"/>
+  <path d="M6,42 Q4,22 20,22 L60,22 Q69,22 66,32 L62,44 Z" fill="#c8302c" stroke="#6b1a14" stroke-width="2"/>
+  <path d="M12,30 H58" stroke="#f2c14e" stroke-width="2"/>
+  <path d="M2,52 H62 Q72,52 70,44" stroke="#f2c14e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M16,44 V52 M50,44 V52" stroke="#f2c14e" stroke-width="2.5"/>
+  <g class="deer"><g stroke="#5a3515" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M102,39 L95,47 M108,40 L104,49 M122,39 L131,46 M126,38 L136,43"/></g>
+   <ellipse cx="113" cy="34" rx="15" ry="7.5" fill="#9a6431" stroke="#5a3515" stroke-width="1.5"/>
+   <path d="M124,31 Q128,24 131,22" stroke="#9a6431" stroke-width="6" stroke-linecap="round"/>
+   <ellipse cx="134" cy="21" rx="6.5" ry="4.5" fill="#9a6431" stroke="#5a3515" stroke-width="1.3"/>
+   <circle cx="135" cy="19.5" r="1" fill="#2b1a0c"/><circle cx="140" cy="21.5" r="1.8" fill="#3b2a1a"/>
+   <path d="M131,17 L128,8 M129,12 L125,10 M133,17 L135,8 M134,12 L138,9" stroke="#6b4220" stroke-width="1.6" stroke-linecap="round"/>
+   <path d="M99,32 l-4,-2" stroke="#fdf3d0" stroke-width="3" stroke-linecap="round"/></g>
+  <g class="deer"><g stroke="#5a3515" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M156,39 L149,47 M162,40 L158,49 M176,39 L185,46 M180,38 L190,43"/></g>
+   <ellipse cx="167" cy="34" rx="15" ry="7.5" fill="#9a6431" stroke="#5a3515" stroke-width="1.5"/>
+   <path d="M178,31 Q182,24 185,22" stroke="#9a6431" stroke-width="6" stroke-linecap="round"/>
+   <ellipse cx="188" cy="21" rx="6.5" ry="4.5" fill="#9a6431" stroke="#5a3515" stroke-width="1.3"/>
+   <circle cx="189" cy="19.5" r="1" fill="#2b1a0c"/><circle cx="194" cy="21.5" r="1.8" fill="#3b2a1a"/>
+   <path d="M185,17 L182,8 M183,12 L179,10 M187,17 L189,8 M188,12 L192,9" stroke="#6b4220" stroke-width="1.6" stroke-linecap="round"/>
+   <path d="M153,32 l-4,-2" stroke="#fdf3d0" stroke-width="3" stroke-linecap="round"/></g>
+</svg><span class="trail"></span></div></div>
   <div id="doors"></div>
+  <canvas id="wx"></canvas>
 
   <div id="task">
     <div class="thead">
@@ -342,6 +392,8 @@ body.test #testBanner{display:block}
   <label><input type="checkbox" id="pCatch"> Verpasste Türchen dürfen nachgeholt werden</label>
   <label><input type="checkbox" id="pSound"> Töne an</label>
   <label><input type="checkbox" id="pMusic"> Weihnachtliche Hintergrundmusik</label>
+  <label><input type="checkbox" id="pWeather"> Himmel zeigt das echte Wetter in Aachen (Internet)</label>
+  <div class="muted" id="pSkyInfo"></div>
   <div class="row">Aufgaben pro Tag (für automatisch erzeugte Tage): <input type="number" id="pPer" min="3" max="20" style="width:70px"> <span class="muted">leer = 5 (Plus, Minus, Uhr, Mal oder Geteilt, Würfel oder Geld – ca. 5 Minuten) · in der JSON-Datei: "aufgabenProTag"</span></div>
   <div class="row">Türchen ausprobieren (wird nicht gespeichert): <select id="pTry"></select> <button id="pTryBtn">öffnen</button></div>
 
@@ -379,7 +431,7 @@ const LS=TEST?'oleAdvent.test':'oleAdvent.v1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ================= Speicher ================= */
-function defState(){return{done:{},bilder:{},settings:{sound:true,music:true,catchUp:false,testDate:null,perDay:null},custom:{tage:{},nachrichten:{}}}}
+function defState(){return{done:{},bilder:{},settings:{sound:true,music:true,weather:true,catchUp:false,testDate:null,perDay:null},custom:{tage:{},nachrichten:{}}}}
 function loadState(){
   const d=defState();
   try{const s=JSON.parse(localStorage.getItem(LS)||'null');
@@ -578,7 +630,7 @@ function musicTick(){
   }
 }
 function musicStart(){
-  if(music.on||!S.settings.music)return;
+  if(music.on||!S.settings.music||session)return;
   try{const a=ac();if(a.state!=='running')return;
     if(!music.gain){music.gain=a.createGain();music.gain.connect(a.destination)}
     music.gain.gain.cancelScheduledValues(a.currentTime);music.gain.gain.setValueAtTime(.0001,a.currentTime);music.gain.gain.exponentialRampToValueAtTime(.16,a.currentTime+1);
@@ -592,6 +644,98 @@ function musicStop(){
 function setMusic(on){
   S.settings.music=!!on;save();$('#musicBtn').classList.toggle('off',!on);$('#musicBtn').textContent=on?'🎵':'🔇';
   if(on){try{ac().resume().then(musicStart)}catch(e){}}else musicStop();
+}
+
+/* ================= Himmel: Tageszeit, Wetter, Rentierschlitten ================= */
+/* Ausprobieren: ?zeit=nacht|morgen|tag|abend  und  ?wetter=schnee|regen|nebel|wolken|klar  an die Adresse hängen */
+const QP=new URLSearchParams(location.search);
+let sky={zeit:'',wetter:'klar',wetterText:'',dark:0};
+function zeitPhase(){
+  const z=QP.get('zeit');
+  if(z)return({nacht:[1,0],morgen:[.45,1],tag:[0,0],abend:[.5,1]}[z]||[0,0]);
+  const d=new Date(),m=d.getHours()*60+d.getMinutes();
+  const ramp=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
+  /* Dezember in Aachen: hell ab ca. 9 Uhr, dunkel ab ca. 17:30 Uhr */
+  const dark=m<540?1-ramp(m,450,540):ramp(m,945,1050);
+  const warm=Math.max(0,1-Math.abs(m-500)/55)+Math.max(0,1-Math.abs(m-990)/60);
+  return[dark,Math.min(1,warm)];
+}
+function himmel(){
+  const[dark,warm]=zeitPhase();sky.dark=dark;
+  $('#skyShade').style.opacity=(dark*.95).toFixed(2);
+  $('#skyWarm').style.opacity=(warm*.9).toFixed(2);
+  $('#stars').style.opacity=Math.max(0,dark*1.3-.3).toFixed(2);
+  $('#moon').style.opacity=Math.max(0,dark*1.4-.4).toFixed(2);
+  document.body.classList.toggle('night',dark>.6);
+  sky.zeit=dark>.6?'Nacht':warm>.4?(new Date().getHours()<12?'Morgenrot':'Abendrot'):dark>.2?'Dämmerung':'Tag';
+  const v=$('#veil'),w=sky.wetter;
+  v.style.background=w==='nebel'?'rgba(235,238,242,.55)':w==='wolken'||w==='regen'?'rgba(120,130,145,.28)':'transparent';
+  v.style.opacity=(w==='nebel'||w==='wolken'||w==='regen')?1:0;
+}
+function sterneBauen(){
+  const s=$('#stars');let h='';
+  for(let i=0;i<45;i++){const x=Math.random()*100,y=Math.random()*100;if(x>22&&x<80&&y>55)continue;
+    h+=`<i style="left:${x}%;top:${y}%;animation-delay:${(Math.random()*2.6).toFixed(2)}s;transform:scale(${(.5+Math.random()*.8).toFixed(2)})"></i>`}
+  s.innerHTML=h;
+}
+function wmo(c){if(c>=71&&c<=77||c===85||c===86)return'schnee';if(c>=51&&c<=67||c>=80&&c<=82||c>=95)return'regen';if(c===45||c===48)return'nebel';if(c===3)return'wolken';return'klar'}
+const WTXT={schnee:'Schnee',regen:'Regen',nebel:'Nebel',wolken:'bewölkt',klar:'klar'};
+function setWetter(w,stark){sky.wetter=w;sky.stark=!!stark;sky.wetterText=WTXT[w]||w;himmel();wxPartikel()}
+function wetterLaden(neu){
+  const q=QP.get('wetter');if(q){setWetter(q,true);return}
+  if(!S.settings.weather){setWetter('klar');return}
+  const KEY='oleAdvent.wetter';
+  try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&!neu&&Date.now()-c.t<30*60e3){setWetter(c.w,c.s);return}}catch(e){}
+  try{fetch('https://api.open-meteo.com/v1/forecast?latitude=50.776&longitude=6.084&current=weather_code,snowfall,rain&timezone=Europe%2FBerlin')
+    .then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.current)return;const c=j.current.weather_code,w=wmo(c),s=[65,67,73,75,82,86].includes(c);
+      try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),w,s}))}catch(e){}setWetter(w,s)}).catch(()=>{})}catch(e){}
+}
+function skyInfo(){return`Gerade: ${sky.zeit||'–'}, Wetter: ${sky.wetterText||'–'}${QP.get('wetter')||QP.get('zeit')?' (über die Adresse vorgegeben)':''}`}
+
+/* Schnee- und Regenflocken */
+let wx={teile:[],lauf:false,last:0};
+function wxPartikel(){
+  const c=$('#wx'),art=sky.wetter;
+  if(art!=='schnee'&&art!=='regen'){wx.teile=[];c.getContext('2d').clearRect(0,0,c.width,c.height);return}
+  const n=art==='schnee'?(sky.stark?140:80):(sky.stark?160:100);
+  wx.teile=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),r:art==='schnee'?.0015+Math.random()*.003:0,v:art==='schnee'?.03+Math.random()*.05:.5+Math.random()*.4,ph:Math.random()*6.3}));
+  if(!wx.lauf){wx.lauf=true;requestAnimationFrame(wxFrame)}
+}
+function wxFrame(ts){
+  if(!wx.teile.length){wx.lauf=false;return}
+  const c=$('#wx'),dt=Math.min(.05,(ts-(wx.last||ts))/1000);wx.last=ts;
+  if(c.width!==c.clientWidth*2){c.width=c.clientWidth*2;c.height=c.clientHeight*2}
+  const g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);
+  if(!document.hidden){
+    if(sky.wetter==='schnee'){g.fillStyle='rgba(255,255,255,.9)';
+      wx.teile.forEach(p=>{p.y+=p.v*dt;p.ph+=dt*1.5;p.x+=Math.sin(p.ph)*.0006;if(p.y>1.02){p.y=-.02;p.x=Math.random()}
+        g.beginPath();g.arc(p.x*W,p.y*H,p.r*W,0,6.3);g.fill()})}
+    else{g.strokeStyle='rgba(200,215,235,.55)';g.lineWidth=W*.0012;g.beginPath();
+      wx.teile.forEach(p=>{p.y+=p.v*dt;p.x-=p.v*dt*.08;if(p.y>1.02){p.y=-.03;p.x=Math.random()*1.1}
+        g.moveTo(p.x*W,p.y*H);g.lineTo((p.x-.004)*W,(p.y+.035)*H)});g.stroke()}
+  }
+  requestAnimationFrame(wxFrame);
+}
+
+/* Rentierschlitten */
+function bimmel(){
+  if(!S.settings.sound||session)return;
+  try{const a=ac(),t=a.currentTime+.05;
+    for(let i=0;i<10;i++){[2637,3136].forEach((f,k)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*(1+Math.random()*.01);
+      const s=t+i*.12+k*.03;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.035,s+.005);g.gain.exponentialRampToValueAtTime(.0001,s+.25);
+      o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+.3)})}
+  }catch(e){}
+}
+function schlitten(){
+  const el=$('#sleigh');
+  if(!session&&!painting&&!document.hidden&&!$('#parent').classList.contains('show')){
+    el.classList.remove('fly','rtl');void el.offsetWidth;
+    if(Math.random()<.5)el.classList.add('rtl');
+    el.style.top=(3+Math.random()*7).toFixed(1)+'%';
+    el.classList.add('fly');bimmel();
+    setTimeout(()=>el.classList.remove('fly'),13500);
+  }
+  setTimeout(schlitten,(TEST?25:45+Math.random()*50)*1000);
 }
 /* iPad: mit anderer Musik (z. B. Musik-App) mischen statt sie anzuhalten */
 try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
@@ -1047,6 +1191,7 @@ function buildSwatches(){
 }
 function openPaint(n){
   painting=n;
+  setTimeout(audioUnlock,300);
   $('#doors').style.display='none';$('#mini').classList.remove('show');
   const tk=$('#task');tk.classList.add('show','painting');tk.classList.remove('finished');
   $('#tTitle').textContent=`Dein Bild – Türchen ${n}`;
@@ -1159,6 +1304,7 @@ function showHelp(){
 let session=null;
 function startDay(n,test){
   session={day:n,test,queue:tasksForDay(n),idx:0,fehler:0,input:'',busy:false};
+  musicStop();
   $('#doors').style.display='none';
   const tk=$('#task');tk.classList.add('show');tk.classList.remove('finished','painting');
   const info=test?` <small style="color:#999">(Test${customDay(n)?', eigene Aufgaben':', Stufe '+(n<=6?1:n<=12?2:n<=18?3:4)})</small>`:'';
@@ -1276,6 +1422,7 @@ function finishDay(){
 }
 function closeTask(){
   session=null;painting=null;
+  setTimeout(audioUnlock,300);
   $('#helpBox').classList.remove('show');
   $('#task').classList.remove('show','finished','painting');
   $('#mini').classList.remove('show');
@@ -1337,7 +1484,7 @@ const SAMPLE={
 function openParent(){
   const p=$('#parent');p.classList.add('show');
   $('#pDate').value=S.settings.testDate||'';
-  $('#pCatch').checked=!!S.settings.catchUp;$('#pSound').checked=!!S.settings.sound;$('#pMusic').checked=!!S.settings.music;
+  $('#pCatch').checked=!!S.settings.catchUp;$('#pSound').checked=!!S.settings.sound;$('#pMusic').checked=!!S.settings.music;$('#pWeather').checked=!!S.settings.weather;$('#pSkyInfo').textContent=skyInfo();
   $('#pPer').value=S.settings.perDay||'';
   $('#pTry').innerHTML=Array.from({length:24},(_,i)=>`<option value="${i+1}">Türchen ${i+1}${customDay(i+1)?' (eigene Aufgaben)':''}</option>`).join('');
   $('#pSample').textContent=JSON.stringify(SAMPLE,null,2);
@@ -1377,6 +1524,7 @@ function initParent(){
   $('#pCatch').onchange=e=>{S.settings.catchUp=e.target.checked;save()};
   $('#pSound').onchange=e=>{S.settings.sound=e.target.checked;save()};
   $('#pMusic').onchange=e=>{setMusic(e.target.checked)};
+  $('#pWeather').onchange=e=>{S.settings.weather=e.target.checked;save();wetterLaden(true)};
   $('#pPer').onchange=e=>{const v=parseInt(e.target.value);S.settings.perDay=v>=3&&v<=20?v:null;save()};
   $('#pTryBtn').onclick=()=>{$('#parent').classList.remove('show');if(session||painting)closeTask();startDay(parseInt($('#pTry').value),true)};
   $('#pFile').onchange=async e=>{
@@ -1407,6 +1555,7 @@ if(TEST){document.body.classList.add('test');
   $('#tSkip').onclick=()=>{if(!session||session.busy)return;session.idx++;updateMini(true);startTask()};}
 if(/OleApp/.test(navigator.userAgent))$('#fs').style.display='none';
 buildKeypad();buildDoors();initParent();
+sterneBauen();himmel();wetterLaden();setInterval(()=>{himmel();wetterLaden()},5*60e3);setTimeout(schlitten,8000);
 $('#startScreen').onclick=()=>{$('#startScreen').classList.add('hide');audioUnlock();setTimeout(()=>ole('happy','Hallo Laura! Schön, dass du da bist!',1500),150)};
 $('#musicBtn').onclick=e=>{e.stopPropagation();setMusic(!S.settings.music)};$('#musicBtn').classList.toggle('off',!S.settings.music);$('#musicBtn').textContent=S.settings.music?'🎵':'🔇';
 ole(null,homeText());

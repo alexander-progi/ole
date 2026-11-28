@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ole">
+<meta name="apple-mobile-web-app-title" content="Oles Adventskalender">
 <meta name="theme-color" content="#bcd3ec">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -249,6 +249,10 @@ body.night #deko .kugel circle.k{filter:brightness(1.15)}
 body.bau #baustelle{display:block}
 body.bau .door{pointer-events:none}
 
+#titel{position:absolute;top:1.1%;left:50%;transform:translateX(-50%);z-index:25;pointer-events:none;white-space:nowrap;
+  background:linear-gradient(#d63a33,#a8221d);color:#fff8e6;font-weight:700;font-size:2.1cqw;padding:.35cqw 2.2cqw;border-radius:.6cqw;
+  border:.25cqw solid #f2c14e;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.3);text-shadow:0 .15cqw .2cqw rgba(0,0,0,.35);letter-spacing:.05em}
+#task.show~#titel,body.painting #titel{display:none}
 #startScreen{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(20,40,80,.35);cursor:pointer}
 #startScreen.hide{display:none}
 #startScreen .go{background:var(--red);color:#fff;border:.4cqw solid #fff;border-radius:3cqw;padding:1.6cqw 4cqw;font-size:4cqw;font-weight:700;box-shadow:0 .6cqw 1.5cqw rgba(0,0,0,.35);animation:pulse 1.4s ease-in-out infinite}
@@ -367,6 +371,19 @@ body.test #testBanner{display:none}
   <g id="aSpaene" fill="#e2c08a"><circle cx="40" cy="-8" r="2"/><circle cx="46" cy="-4" r="1.6"/><circle cx="36" cy="-2" r="1.8"/></g></g>
  <!-- Wichtel 6: winkt vom Dach -->
  <g transform="translate(560 210) scale(1.4)"><g id="aW6"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#f2c14e" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#2a6fdb" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><g id="aFahne"><line x1="14" y1="-30" x2="30" y2="-80" stroke="#6b4220" stroke-width="3"/><path d="M30,-80 L58,-72 L30,-62 Z" fill="#c8302c"/></g></g></g>
+
+ <!-- Wimpelkette -->
+ <g id="aWimpel"><path d="M255,300 Q387.5,330 520,300" fill="none" stroke="#6b4220" stroke-width="2.5"/><path d="M288,308 L310,308 L299,332 Z" fill="#f2c14e" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M332,313 L354,313 L343,337 Z" fill="#2a6fdb" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M376,315 L398,315 L388,339 Z" fill="#2e9d5b" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M421,313 L443,313 L432,337 Z" fill="#e5679b" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M465,308 L487,308 L476,332 Z" fill="#ff8c1a" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M520,300 Q760.0,345 1000,300" fill="none" stroke="#6b4220" stroke-width="2.5"/><path d="M549,307 L571,307 L560,331 Z" fill="#2a6fdb" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M589,313 L611,313 L600,337 Z" fill="#2e9d5b" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M629,317 L651,317 L640,341 Z" fill="#e5679b" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M669,320 L691,320 L680,344 Z" fill="#ff8c1a" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M709,322 L731,322 L720,346 Z" fill="#d62828" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M749,322 L771,322 L760,346 Z" fill="#f2c14e" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M789,322 L811,322 L800,346 Z" fill="#2a6fdb" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M829,320 L851,320 L840,344 Z" fill="#2e9d5b" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M869,317 L891,317 L880,341 Z" fill="#e5679b" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M909,312 L931,312 L920,336 Z" fill="#ff8c1a" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M949,307 L971,307 L960,331 Z" fill="#d62828" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M1000,300 Q1135.0,330 1270,300" fill="none" stroke="#6b4220" stroke-width="2.5"/><path d="M1028,307 L1050,307 L1039,331 Z" fill="#2e9d5b" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M1066,312 L1088,312 L1077,336 Z" fill="#e5679b" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M1105,315 L1127,315 L1116,339 Z" fill="#ff8c1a" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M1143,315 L1165,315 L1154,339 Z" fill="#d62828" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M1182,312 L1204,312 L1193,336 Z" fill="#f2c14e" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M1220,307 L1242,307 L1231,331 Z" fill="#2a6fdb" stroke="rgba(0,0,0,.25)" stroke-width="1"/></g>
+ <!-- Anstreicher mit Farbrolle -->
+ <rect x="440" y="520" width="34" height="120" rx="10" fill="#f6dca6" opacity=".95"/>
+ <g transform="translate(400 655) scale(1.5)"><g id="aW7"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#ffffff" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#5aa0e6" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><rect x="-15" y="-36" width="30" height="5" fill="#fff" opacity=".7"/>
+  <g id="aRolle"><line x1="11" y1="-27" x2="24" y2="-46" stroke="#f3c9a6" stroke-width="5" stroke-linecap="round"/><line x1="22" y1="-44" x2="26" y2="-70" stroke="#6b4220" stroke-width="3"/><rect x="18" y="-80" width="22" height="11" rx="5" fill="#f6dca6" stroke="#b08a4a" stroke-width="1.5"/></g></g>
+  <g transform="translate(-28 0)"><path d="M-10,-18 L10,-18 L8,2 L-8,2 Z" fill="#9ab" stroke="#567" stroke-width="1.5"/><ellipse cx="0" cy="-18" rx="10" ry="3" fill="#f6dca6"/></g></g>
+ <!-- Verputzer mit Kelle -->
+ <g transform="translate(700 470) scale(1.5)"><g id="aW8"><path d="M-14,-62 Q0,-104 16,-66 Z" fill="#9aa5b1" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="#e07a00" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/>
+  <ellipse id="aPutz" cx="30" cy="-58" rx="16" ry="9" fill="#fdf3d0" stroke="#e8d6c0" stroke-width="1.5"/>
+  <g id="aKelle"><line x1="11" y1="-27" x2="26" y2="-48" stroke="#f3c9a6" stroke-width="5" stroke-linecap="round"/><path d="M22,-50 L44,-58 L42,-48 L24,-46 Z" fill="#b8c2cc" stroke="#555" stroke-width="1.2"/></g></g>
+  <g transform="translate(-30 0)"><path d="M-12,-14 L12,-14 L10,2 L-10,2 Z" fill="#8b8b8b" stroke="#555" stroke-width="1.5"/><ellipse cx="0" cy="-14" rx="12" ry="3.5" fill="#ece3d3"/></g></g>
  <!-- Krach-Wörter -->
  <g font-family="Andika,sans-serif" font-weight="900" text-anchor="middle" stroke="#fff" stroke-width="6" paint-order="stroke">
   <text id="aK1" x="470" y="375" font-size="40" fill="#c8302c" opacity="0">TOCK!</text>
@@ -387,9 +404,22 @@ body.test #testBanner{display:none}
   <g id="aAnh">
    <rect x="92" y="-44" width="178" height="18" rx="4" fill="#8b5a2b" stroke="#5a3515" stroke-width="3"/>
    <line x1="92" y1="-44" x2="92" y2="-60" stroke="#5a3515" stroke-width="5"/><line x1="270" y1="-44" x2="270" y2="-60" stroke="#5a3515" stroke-width="5"/>
-   <g transform="rotate(-8 132 -72)"><rect x="100" y="-112" width="60" height="68" rx="3" fill="#bfe3f7" stroke="#7a5228" stroke-width="6"/><line x1="130" y1="-112" x2="130" y2="-44" stroke="#7a5228" stroke-width="4"/><line x1="100" y1="-78" x2="160" y2="-78" stroke="#7a5228" stroke-width="4"/><path d="M108,-104 l10,-0 l-12,14 z" fill="rgba(255,255,255,.8)"/></g>
-   <g fill="#c99a5b" stroke="#7a5228" stroke-width="2"><rect x="150" y="-56" width="120" height="10" rx="2"/><rect x="156" y="-66" width="110" height="10" rx="2" transform="rotate(-4 211 -61)"/></g>
-   <g stroke="#9aa5b1" stroke-width="2.5" fill="#fff"><rect x="236" y="-118" width="26" height="34" rx="4"/><rect x="232" y="-122" width="34" height="7" rx="3"/><path d="M196,-84 L262,-84 Q262,-62 236,-60 L230,-48 L210,-48 L212,-60 Q196,-66 196,-84 Z"/><ellipse cx="222" cy="-84" rx="27" ry="6"/></g>
+   <g id="aLadung0">
+    <g transform="rotate(-8 132 -72)"><rect x="100" y="-112" width="60" height="68" rx="3" fill="#bfe3f7" stroke="#7a5228" stroke-width="6"/><line x1="130" y1="-112" x2="130" y2="-44" stroke="#7a5228" stroke-width="4"/><line x1="100" y1="-78" x2="160" y2="-78" stroke="#7a5228" stroke-width="4"/><path d="M108,-104 l10,-0 l-12,14 z" fill="rgba(255,255,255,.8)"/></g>
+    <g fill="#c99a5b" stroke="#7a5228" stroke-width="2"><rect x="150" y="-56" width="120" height="10" rx="2"/><rect x="156" y="-66" width="110" height="10" rx="2" transform="rotate(-4 211 -61)"/></g>
+    <g stroke="#9aa5b1" stroke-width="2.5" fill="#fff"><rect x="236" y="-118" width="26" height="34" rx="4"/><rect x="232" y="-122" width="34" height="7" rx="3"/><path d="M196,-84 L262,-84 Q262,-62 236,-60 L230,-48 L210,-48 L212,-60 Q196,-66 196,-84 Z"/><ellipse cx="222" cy="-84" rx="27" ry="6"/></g></g>
+   <g id="aLadung1" style="display:none">
+    <g fill="#c0502c" stroke="#7a2d16" stroke-width="2"><rect x="100" y="-60" width="34" height="16"/><rect x="136" y="-60" width="34" height="16"/><rect x="172" y="-60" width="34" height="16"/><rect x="118" y="-76" width="34" height="16"/><rect x="154" y="-76" width="34" height="16"/><rect x="136" y="-92" width="34" height="16"/></g>
+    <path d="M214,-44 Q210,-90 236,-96 Q262,-90 260,-44 Z" fill="#d8cdb8" stroke="#8a7a60" stroke-width="2.5"/><text x="237" y="-62" text-anchor="middle" font-size="12" font-weight="700" fill="#5a4a30" font-family="Andika,sans-serif">Zement</text></g>
+   <g id="aLadung2" style="display:none">
+    <g stroke="#555" stroke-width="2"><path d="M104,-44 L106,-78 L138,-78 L140,-44 Z" fill="#d62828"/><path d="M146,-44 L148,-78 L180,-78 L182,-44 Z" fill="#f2c14e"/><path d="M188,-44 L190,-78 L222,-78 L224,-44 Z" fill="#2a6fdb"/></g>
+    <g fill="none" stroke="#555" stroke-width="2"><path d="M106,-78 Q122,-96 138,-78"/><path d="M148,-78 Q164,-96 180,-78"/><path d="M190,-78 Q206,-96 222,-78"/></g>
+    <g stroke="#9a6a35" stroke-width="5"><line x1="230" y1="-46" x2="262" y2="-128"/><line x1="250" y1="-46" x2="282" y2="-128"/></g>
+    <g stroke="#9a6a35" stroke-width="3"><line x1="236" y1="-62" x2="256" y2="-62"/><line x1="242" y1="-80" x2="262" y2="-80"/><line x1="249" y1="-98" x2="269" y2="-98"/><line x1="256" y1="-116" x2="276" y2="-116"/></g></g>
+   <g id="aLadung3" style="display:none">
+    <rect x="102" y="-124" width="50" height="80" rx="4" fill="#2e7d4f" stroke="#1b4d30" stroke-width="3"/><circle cx="127" cy="-98" r="12" fill="none" stroke="#3f9a55" stroke-width="5"/><circle cx="127" cy="-86" r="2.5" fill="#d62828"/><circle cx="144" cy="-80" r="3" fill="#f2c14e"/>
+    <g fill="#c8302c" stroke="#7a1d1a" stroke-width="2"><path d="M160,-44 h46 v-10 q-23,-8 -46,0 z"/><path d="M160,-54 h46 v-10 q-23,-8 -46,0 z"/><path d="M160,-64 h46 v-10 q-23,-8 -46,0 z"/></g>
+    <g><rect x="232" y="-56" width="8" height="12" fill="#6b4220"/><path d="M216,-56 L256,-56 L236,-110 Z" fill="#2e7d4f" stroke="#1b4d30" stroke-width="2"/><circle cx="236" cy="-110" r="4" fill="#f2c14e"/></g></g>
    <g id="aRad1"><circle cx="128" cy="-18" r="18" fill="#3b2a1a"/><circle cx="128" cy="-18" r="7" fill="#c9a43c"/><line x1="128" y1="-34" x2="128" y2="-2" stroke="#c9a43c" stroke-width="3"/></g>
    <g id="aRad2"><circle cx="234" cy="-18" r="18" fill="#3b2a1a"/><circle cx="234" cy="-18" r="7" fill="#c9a43c"/><line x1="234" y1="-34" x2="234" y2="-2" stroke="#c9a43c" stroke-width="3"/></g>
   </g></g></g>
@@ -500,6 +530,7 @@ body.test #testBanner{display:none}
   </div>
 
   <div id="startScreen"><button class="go" type="button">🎄 Los geht's, Laura!</button><div class="sub" id="startSub">Ole wartet schon im Wichtelhaus</div></div>
+  <div id="titel">⭐ Oles Adventskalender ⭐</div>
   <div id="testBanner"></div>
   <button id="fs" title="Vollbild">⛶</button>
   <button id="musicBtn" title="Musik an/aus">🎵</button>
@@ -828,7 +859,7 @@ function bauStart(){
 }
 function bauStop(){if(!bau.on)return;bau.on=false;clearInterval(bau.timer);try{bau.gain.gain.setValueAtTime(0,ac().currentTime)}catch(e){}}
 
-const BAU_SPRUECHE=['Hörst du das Hämmern? Wir Wichtel sind ganz fleißig!',()=>`Schau mal aufs Schild: Mein Haus ist schon ${bauFortschritt()} % fertig!`,'Jeden Tag kommen mehr Türchen zum Vorschein – siehst du sie?','Da kommt Rudi, das Rentier, mit neuen Brettern und Ziegeln!','Vorsicht, Laura – hier fliegen die Späne!','Psst, Laura! Noch nicht verraten – das wird eine Überraschung!','Wichtel Fritz trägt Bretter, Wichtel Lotte holt den Eimer hoch!','Bald ist mein Haus fertig, dann rechnen wir wieder zusammen!'];
+const BAU_SPRUECHE=['Hörst du das Hämmern? Wir Wichtel sind ganz fleißig!',()=>`Schau mal aufs Schild: Mein Haus ist schon ${bauFortschritt()} % fertig!`,'Jeden Tag kommen mehr Türchen zum Vorschein – siehst du sie?',()=>`Da kommt Rudi, das Rentier! Diesmal bringt er ${['Fenster, Bretter und ein Klo','Ziegel und Zement','Farbe und eine Leiter','eine Tür, Dachziegel und ein Bäumchen'][BA.fahrt||0]}.`,'Siehst du den Anstreicher mit der Farbrolle und den Verputzer mit der Kelle?','Vorsicht, Laura – hier fliegen die Späne!','Psst, Laura! Noch nicht verraten – das wird eine Überraschung!','Wichtel Fritz trägt Bretter, Wichtel Lotte holt den Eimer hoch!','Bald ist mein Haus fertig, dann rechnen wir wieder zusammen!'];
 let bauPhase=false,bauI=0;
 
 /* ---------- Baustelle: Animation per Skript (läuft auf jedem iPad) ---------- */
@@ -837,7 +868,7 @@ function sinus(t,per,ph){return Math.sin((t/per+(ph||0))*Math.PI*2)}
 function bauRahmen(ts){
   if(!bauPhase){bauAnim=false;return}
   if(!document.hidden){
-    if(!BA.ok){['W1','Hammer','W2','W2dreh','W3','W4','W5','Saege','Spaene','W6','Fahne','Stapel','Schild','Eimer','K1','K2','K3','Lieferung','Rentier','B1','B2','B3','B4','Anh','Rad1','Rad2'].forEach(k=>BA[k]=document.getElementById('a'+k));BA.ok=true}
+    if(!BA.ok){['W7','Rolle','W8','Kelle','Putz','Wimpel','W1','Hammer','W2','W2dreh','W3','W4','W5','Saege','Spaene','W6','Fahne','Stapel','Schild','Eimer','K1','K2','K3','Lieferung','Rentier','B1','B2','B3','B4','Anh','Rad1','Rad2'].forEach(k=>BA[k]=document.getElementById('a'+k));BA.ok=true}
     const t=ts/1000,set=(k,v)=>BA[k]&&BA[k].setAttribute('transform',v);
     set('Hammer',`rotate(${(30*sinus(t,.7)).toFixed(1)} 11 -27)`);
     set('W1',`translate(0 ${(-2*Math.abs(sinus(t,.7))).toFixed(1)})`);
@@ -866,6 +897,16 @@ function bauRahmen(ts){
     const bw=faehrt?18*sinus(t,.7):0;
     [['B1',bw,-40,-30],['B2',-bw,-22,-30],['B3',bw,22,-30],['B4',-bw,38,-30]].forEach(([k,a,x,y])=>set(k,`rotate(${a.toFixed(1)} ${x} ${y})`));
     const rw=faehrt?(-t*360)%360:0;set('Rad1',`rotate(${rw.toFixed(0)} 128 -18)`);set('Rad2',`rotate(${rw.toFixed(0)} 234 -18)`);
+    /* Animationen Anstreicher und Verputzer */
+    set('Rolle',`translate(0 ${(10*sinus(t,1.1)).toFixed(1)})`);
+    set('W7',`translate(0 ${(-1.5*Math.abs(sinus(t,1.1))).toFixed(1)})`);
+    set('Kelle',`translate(${(8*sinus(t,.9)).toFixed(1)} 0) rotate(${(6*sinus(t,.9)).toFixed(1)} 24 -48)`);
+    BA.Putz&&BA.Putz.setAttribute('rx',(14+5*sinus(t,.9,.25)).toFixed(1));
+    set('W8',`translate(0 ${(-1.5*Math.abs(sinus(t,.9))).toFixed(1)})`);
+    set('Wimpel',`translate(0 ${(1.5*sinus(t,3)).toFixed(1)})`);
+    /* Ladung wechselt bei jeder Fahrt (wenn Rudi außer Sicht ist) */
+    const fahrt=Math.floor(((ts-bau.t0)/1000)/20)%4;
+    if(fahrt!==BA.fahrt){BA.fahrt=fahrt;for(let k=0;k<4;k++){const g=document.getElementById('aLadung'+k);if(g)g.style.display=k===fahrt?'':'none'}}
     set('Anh',`translate(0 ${faehrt?(-3*Math.abs(sinus(t,.4))).toFixed(1):0})`);
   }
   requestAnimationFrame(bauRahmen);
@@ -1977,7 +2018,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261128133757';
+  var BUILD = '20261128134119';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

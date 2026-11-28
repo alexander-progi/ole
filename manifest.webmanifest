@@ -1,6 +1,6 @@
 {
   "name": "Oles Adventskalender",
-  "short_name": "Ole",
+  "short_name": "Oles Adventskalender",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

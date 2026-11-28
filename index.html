@@ -173,7 +173,7 @@ button{font-family:inherit;color:inherit}
 
 /* ---------- Test ---------- */
 #testTools{display:none;gap:.6cqw}
-body.test #testTools{display:flex}
+body.test.eltern #testTools{display:flex}
 .tbtn{border:none;background:#ffe08a;border-radius:.8cqw;padding:.4cqw .9cqw;font-size:1.4cqw;font-weight:700;cursor:pointer}
 
 /* ---------- Himmel: Tageszeit, Wetter, Rentierschlitten ---------- */
@@ -206,6 +206,30 @@ body.night #sleigh svg{filter:drop-shadow(0 0 .8cqw rgba(255,230,150,.7))}
 #wallBox .wallPanel{background:var(--cream);border:.4cqw solid var(--wood);border-radius:2cqw;padding:1.5cqw;display:flex;flex-direction:column;align-items:center;gap:1cqw;max-width:70%}
 #wallImg{width:26cqw;height:26cqw;border-radius:1cqw;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.3);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 #wallBox .wallTxt{font-size:1.5cqw;text-align:center;line-height:1.4}
+
+/* ---------- kindgerecht: Kunststücke, Konfetti, Sterne, Rauch ---------- */
+#ole .all{transform-box:view-box;transform-origin:100px 170px}
+#ole.flip .all{animation:purzel 1.4s cubic-bezier(.4,.1,.3,1)}
+@keyframes purzel{0%{transform:translateY(0) rotate(0)}20%{transform:translateY(8px) rotate(0)}55%{transform:translateY(-70px) rotate(-200deg)}85%{transform:translateY(0) rotate(-360deg)}92%{transform:translateY(6px) rotate(-360deg)}100%{transform:translateY(0) rotate(-360deg)}}
+#ole.stand .all{animation:handstand 2.2s ease-in-out}
+@keyframes handstand{0%{transform:translateY(0) rotate(0)}20%{transform:translateY(-40px) rotate(180deg)}30%,70%{transform:translateY(-22px) rotate(180deg)}40%{transform:translateY(-22px) rotate(172deg)}50%{transform:translateY(-22px) rotate(188deg)}60%{transform:translateY(-22px) rotate(176deg)}85%{transform:translateY(-40px) rotate(360deg)}100%{transform:translateY(0) rotate(360deg)}}
+#ole.trick .armL{transform:rotate(170deg)} #ole.trick .armR{transform:rotate(-170deg)}
+.konf{position:absolute;left:42%;top:55%;font-size:2.6cqw;z-index:40;pointer-events:none;animation:konf 1.2s ease-out forwards}
+@keyframes konf{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(200deg);opacity:0}}
+#dots span{width:auto!important;height:auto!important;border:none!important;background:none!important;font-size:2.2cqw;line-height:1;color:#d8cdb8;box-shadow:none!important;text-shadow:0 .1cqw .2cqw rgba(0,0,0,.2)}
+#dots span.ok{color:var(--gold)}
+#dots span.cur{color:#f7d774;animation:sternPuls 1s ease-in-out infinite}
+@keyframes sternPuls{50%{transform:scale(1.35)}}
+#bubble{font-size:1.65cqw!important}
+.mgroups{display:flex;gap:2cqw;justify-content:center;align-items:flex-end;margin:.3cqw 0}
+.mg{display:flex;flex-direction:column;align-items:center;gap:.3cqw;background:rgba(255,255,255,.6);border-radius:1cqw;padding:.5cqw .7cqw}
+.mg span{font-weight:700;font-size:1.6cqw}
+.mgroups .money{max-width:22cqw;gap:.35cqw}
+.mgroups .money svg{height:3.3cqw!important;width:auto!important}
+#smoke{position:absolute;left:68.3%;top:5.2%;width:4%;height:4%;z-index:3;pointer-events:none}
+#smoke i{position:absolute;left:30%;bottom:0;width:2.4cqw;height:2.4cqw;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff,rgba(226,232,242,.95) 55%,rgba(200,210,225,.7));box-shadow:0 0 .4cqw rgba(110,120,140,.35);opacity:0;animation:rauch 4.5s ease-out infinite}
+#smoke i:nth-child(2){animation-delay:.9s}#smoke i:nth-child(3){animation-delay:1.8s}#smoke i:nth-child(4){animation-delay:2.7s}#smoke i:nth-child(5){animation-delay:3.6s}
+@keyframes rauch{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}60%{opacity:.85}100%{transform:translate(8cqw,-7cqw) scale(2.4);opacity:0}}
 #startScreen{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(20,40,80,.35);cursor:pointer}
 #startScreen.hide{display:none}
 #startScreen .go{background:var(--red);color:#fff;border:.4cqw solid #fff;border-radius:3cqw;padding:1.6cqw 4cqw;font-size:4cqw;font-weight:700;box-shadow:0 .6cqw 1.5cqw rgba(0,0,0,.35);animation:pulse 1.4s ease-in-out infinite}
@@ -255,6 +279,7 @@ body.test #testBanner{display:none}
 <body>
 <div id="stage">
   <div id="skyShade"></div><div id="skyWarm"></div><div id="stars"></div><div id="moon"></div><div id="veil"></div>
+  <div id="smoke"><i></i><i></i><i></i><i></i><i></i></div>
   <div id="sleigh"><div class="bob"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
   <g stroke="#f2c14e" stroke-width="1.6" fill="none"><path d="M64,31 Q80,36 98,35"/><path d="M128,33 Q140,36 152,35"/></g>
   <ellipse cx="24" cy="19" rx="13" ry="10" fill="#8b5a2b" stroke="#5a3515" stroke-width="1.5"/>
@@ -512,7 +537,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 let oleTimer;
 function say(t){$('#bubble').textContent=t||''}
 function ole(state,text,ms){
-  const el=$('#ole');el.classList.remove('happy','confused');void el.getBoundingClientRect();
+  const el=$('#ole');if(el.classList.contains('trick'))return void(text!=null&&say(text));el.classList.remove('happy','confused');void el.getBoundingClientRect();
   if(state)el.classList.add(state);
   if(state==='confused')sndHmm();else if(state==='happy'&&text!==undefined)sndJuhu();
   if(text!=null)say(text);
@@ -520,6 +545,23 @@ function ole(state,text,ms){
   if(state)oleTimer=setTimeout(()=>el.classList.remove(state),ms||(state==='happy'?1300:2600));
 }
 
+
+/* ---------- Kunststücke und Konfetti ---------- */
+function kunststueck(){
+  const el=$('#ole'),art=Math.random()<.5?'flip':'stand';
+  el.classList.remove('happy','confused','flip','stand');void el.getBoundingClientRect();
+  el.classList.add('trick',art);
+  say(art==='flip'?'Juhu, schon wieder 3 geschafft! Schau mal – ein Purzelbaum!':'3 Aufgaben richtig! Das feiere ich mit einem Handstand!');
+  if(S.settings.sound){try{const t=ac().currentTime+.02;slide(300,900,t,.35,.12,'square');slide(900,1400,t+.4,.25,.1,'square');[2093,2637,3136].forEach((f,i)=>slide(f,f,t+.75+i*.08,.3,.05,'sine'))}catch(e){}}
+  setTimeout(()=>el.classList.remove('trick','flip','stand'),art==='flip'?1500:2300);
+}
+function konfetti(){
+  const st=$('#stage'),z=['⭐','✨','🎉','⭐','💫','🌟'];
+  for(let i=0;i<16;i++){const s=document.createElement('span');s.className='konf';s.textContent=z[i%z.length];
+    const w=Math.random()*6.28,d=8+Math.random()*14;
+    s.style.setProperty('--dx',(Math.cos(w)*d).toFixed(1)+'cqw');s.style.setProperty('--dy',(Math.sin(w)*d-4).toFixed(1)+'cqw');
+    st.appendChild(s);setTimeout(()=>s.remove(),1300)}
+}
 /* ================= Töne ================= */
 let actx;
 function tone(freqs,dur,type){
@@ -871,6 +913,14 @@ const dieSVG=v=>`<svg class="die" viewBox="0 0 100 100"><rect x="5" y="5" width=
 const diceRow=(list,label)=>`<div class="drow">${label?`<span>${label}:</span>`:''}${list.map(dieSVG).join('')}</div>`;
 const NOTE_COL={5:'#b8b8b8',10:'#e28b7b',20:'#7ea6d8',50:'#f0a75a',100:'#7cc08a'};
 const noteSVG=v=>`<svg viewBox="0 0 120 62" style="height:4.4cqw"><rect x="2" y="2" width="116" height="58" rx="6" fill="${NOTE_COL[v]}" stroke="#555" stroke-width="2"/><rect x="8" y="8" width="104" height="46" rx="4" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/><circle cx="92" cy="31" r="15" fill="rgba(255,255,255,.35)"/><text x="12" y="24" font-size="15" font-weight="700" fill="#333">${v}</text><text x="44" y="42" font-size="21" font-weight="700" fill="#222">${v} €</text></svg>`;
+function zerlege(x,euro){const D=euro?[100,50,20,10,5,2,1]:[50,20,10,5,2,1],out=[];
+  if(!euro&&x>=100){for(let i=0;i<Math.floor(x/100);i++)out.push('E1');x%=100}
+  D.forEach(d=>{while(x>=d){out.push(d);x-=d}});return out}
+function geldSVG(list,euro){return list.map(v=>v==='E1'?coinSVG(1,true):euro&&v>=5?noteSVG(v):coinSVG(v,euro)).join('')}
+function moneyGroups(a,b,euro){
+  const U=euro?'€':'Cent';
+  return `<div class="mgroups"><div class="mg"><div class="money">${geldSVG(zerlege(a,euro),euro)}</div><span>${a} ${U}</span></div><div class="mg"><div class="money">${geldSVG(zerlege(b,euro),euro)}</div><span>${b} ${U}</span></div></div>`;
+}
 function coinSVG(v,euro){
   let r,ring,core,txt;
   if(euro){r=v===2?30:28;ring=v===2?'#c9c9c9':'#d9b44a';core=v===2?'#d9b44a':'#c9c9c9';txt=`${v} €`}
@@ -899,6 +949,7 @@ function buildTask(spec){
     if(t==='geschichte'){
       task.ansStep=ansStep(spec.antwort,res);
       task.story=esc(String(spec.text).replace(/\{a\}/g,a).replace(/\{b\}/g,b));
+      if((op==='+'||op==='-')&&(unit==='€'||unit==='Cent'))task.moneyVis=moneyGroups(a,b,unit==='€');
       task.opStep={pre:`${a} `,post:` ${b}`,answer:op,kind:'op',hint:'Kommt etwas dazu → plus. Wird etwas weggenommen → minus. Mehrmals gleich viel → mal. Gerecht verteilen → geteilt.'};
     }
     return task;
@@ -1114,7 +1165,7 @@ function generateDay(n){
   const geteilt=()=>{const s=sd[id++%sd.length],b=s.fb||ri(2,L<=2?5:10),c=ri(2,L<=2?6:10);
     return{typ:'geschichte',rechnung:'geteilt',a:b*c,b,text:s.t,einheit:s.u,antwort:s.ans}};
   /* viel Geldrechnen: 4 von 6 Aufgaben drehen sich um Geld */
-  let pat=['geldPlus','money','uhr','geldMinus',n%2?'mal':'geteilt','money'];
+  let pat=['geldPlus','uhr','money',n%2?'mal':'geteilt','geldMinus','money'];
   const per=parseInt(S.settings.perDay);
   if(per>=3){const base=pat.slice();pat=[];for(let i=0;i<per;i++)pat.push(base[i%base.length])}
   const MONEY_TXT=['Ole schüttet seine Sparsocke aus. Wie viel Geld ist das?','Laura leert ihr Sparschwein. Wie viel Geld ist das?','Das hat Ole am Plätzchenstand eingenommen. Wie viel Geld ist das?','So viel Geld steckt in Oles Portemonnaie. Wie viel ist das?','Oma Wichtel schenkt Laura dieses Geld. Wie viel ist das?'];
@@ -1367,7 +1418,7 @@ function startTask(){
 function step(){const t=curTask();return t.steps[t.si]}
 function render(){
   const t=curTask(),st=step();
-  $('#dots').innerHTML=session.queue.map((_,i)=>`<span class="${i<session.idx?'ok':i===session.idx?'cur':''}"></span>`).join('');
+  $('#dots').innerHTML=session.queue.map((_,i)=>`<span class="${i<session.idx?'ok':i===session.idx?'cur':''}">★</span>`).join('');
   let q='';
   if(t.kind==='calc'){
     if(t.story&&st.kind==='op')q=`<div class="story">${t.story}<span class="auftrag">Welche Rechnung passt zur Geschichte? Tippe auf <span class="ops">+ &nbsp;− &nbsp;· &nbsp;:</span></span></div>`;
@@ -1378,7 +1429,7 @@ function render(){
   }else if(t.kind==='text'||t.kind==='seq')q=`<div class="story">${t.question}</div>`;
   else q=t.isStory?`<div class="story">${t.question}</div>`:t.question;
   $('#question').innerHTML=q;
-  $('#clockBox').innerHTML=t.kind==='clock'?clockSVG(t.h,t.m):t.kind==='seq'?t.visual:'';
+  $('#clockBox').innerHTML=t.kind==='clock'?clockSVG(t.h,t.m):t.kind==='seq'?t.visual:t.moneyVis||'';
   $('#doneLines').innerHTML=(st.isAns?[]:t.doneLines.slice(t.kind==='seq'?-2:-3)).map(l=>`<div>${l} ✓</div>`).join('');
   const cls=session.reveal?'reveal':session.correct?'right':'';
   let val=session.reveal?showAnswer(st):session.input;
@@ -1413,6 +1464,8 @@ function submit(){
       if(as){const sent=(as.pre.replace('Antwort: ','')+as.answer+as.post).replace(/&amp;/g,'&');
         ole('happy',`${pick(PRAISE)} ${sent}`,2200);$('#hint').innerHTML=`<b style="color:#2e7d4f">Antwort: ${sent}</b>`;}
       else ole('happy',pick(PRAISE));
+      session.richtig=(session.richtig||0)+1;konfetti();
+      if(session.richtig%3===0)setTimeout(()=>kunststueck(),as?900:500);
       setTimeout(()=>{session.correct=false;session.idx++;updateMini(true);startTask()},as?2300:1300);
     }else{
       ole('happy',st.kind==='op'?(st.answer==='+'?'Genau, da kommt etwas dazu!':'Genau, da wird es weniger!'):pick(STEP_OK),900);
@@ -1636,6 +1689,7 @@ $('#wallClose').onclick=()=>$('#wallBox').classList.remove('show');
 
 $('#paintBtn').onclick=()=>{const n=session.day;session=null;openPaint(n)};
 $('#fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
+if(/[?&]eltern/.test(location.search))document.body.classList.add('eltern');
 if(TEST){document.body.classList.add('test');
   $('#testBanner').textContent='';
   $('#redo').style.display='';$('#redo').onclick=()=>{const n=painting;closeTask();startDay(n,true)};

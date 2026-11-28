@@ -239,6 +239,10 @@ body.night #sleigh svg{filter:drop-shadow(0 0 .8cqw rgba(255,230,150,.7))}
 @keyframes funkel{50%{opacity:.35}}
 body.night #deko .lamp{filter:drop-shadow(0 0 5px currentColor)}
 body.night #deko .kugel circle.k{filter:brightness(1.15)}
+#smoke{position:absolute;left:67.6%;top:5.8%;width:4%;height:4%;z-index:3;pointer-events:none}
+#smoke i{position:absolute;left:35%;bottom:0;width:2.4cqw;height:2.4cqw;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff,rgba(226,232,242,.95) 55%,rgba(200,210,225,.7));box-shadow:0 0 .4cqw rgba(110,120,140,.35);opacity:0;animation:rauch 4.5s ease-out infinite}
+#smoke i:nth-child(2){animation-delay:.9s}#smoke i:nth-child(3){animation-delay:1.8s}#smoke i:nth-child(4){animation-delay:2.7s}#smoke i:nth-child(5){animation-delay:3.6s}
+@keyframes rauch{0%{transform:translate(0,0) scale(.45);opacity:0}6%{opacity:1}60%{opacity:.85}100%{transform:translate(8cqw,-7cqw) scale(2.4);opacity:0}}
 #startScreen{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(20,40,80,.35);cursor:pointer}
 #startScreen.hide{display:none}
 #startScreen .go{background:var(--red);color:#fff;border:.4cqw solid #fff;border-radius:3cqw;padding:1.6cqw 4cqw;font-size:4cqw;font-weight:700;box-shadow:0 .6cqw 1.5cqw rgba(0,0,0,.35);animation:pulse 1.4s ease-in-out infinite}
@@ -289,6 +293,7 @@ body.test #testBanner{display:none}
 <div id="stage">
   <div id="skyShade"></div><div id="skyWarm"></div><div id="stars"></div><div id="moon"></div><div id="veil"></div>
   <svg id="deko" viewBox="0 0 1536 1024" preserveAspectRatio="none"></svg>
+  <div id="smoke"><i></i><i></i><i></i><i></i><i></i></div>
   <div id="sleigh"><div class="bob"><svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
   <g stroke="#f2c14e" stroke-width="1.6" fill="none"><path d="M64,31 Q80,36 98,35"/><path d="M128,33 Q140,36 152,35"/></g>
   <ellipse cx="24" cy="19" rx="13" ry="10" fill="#8b5a2b" stroke="#5a3515" stroke-width="1.5"/>
@@ -968,6 +973,9 @@ const dieSVG=v=>`<svg class="die" viewBox="0 0 100 100"><rect x="5" y="5" width=
 const diceRow=(list,label)=>`<div class="drow">${label?`<span>${label}:</span>`:''}${list.map(dieSVG).join('')}</div>`;
 const NOTE_COL={5:'#b8b8b8',10:'#e28b7b',20:'#7ea6d8',50:'#f0a75a',100:'#7cc08a'};
 const noteSVG=v=>`<svg viewBox="0 0 120 62" style="height:4.4cqw"><rect x="2" y="2" width="116" height="58" rx="6" fill="${NOTE_COL[v]}" stroke="#555" stroke-width="2"/><rect x="8" y="8" width="104" height="46" rx="4" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/><circle cx="92" cy="31" r="15" fill="rgba(255,255,255,.35)"/><text x="12" y="24" font-size="15" font-weight="700" fill="#333">${v}</text><text x="44" y="42" font-size="21" font-weight="700" fill="#222">${v} €</text></svg>`;
+function wortZeit(h,m){const n=h%12+1;
+  if(m===0)return `genau ${h} Uhr`;if(m===15)return `Viertel nach ${h}`;if(m===45)return `Viertel vor ${n}`;if(m===30)return `halb ${n}`;
+  if(m===25)return `5 vor halb ${n}`;if(m===35)return `5 nach halb ${n}`;if(m<30)return `${m} nach ${h}`;return `${60-m} vor ${n}`}
 function zerlege(x,euro){const D=euro?[100,50,20,10,5,2,1]:[50,20,10,5,2,1],out=[];
   if(!euro&&x>=100){for(let i=0;i<Math.floor(x/100);i++)out.push('E1');x%=100}
   D.forEach(d=>{while(x>=d){out.push(d);x-=d}});return out}
@@ -1056,6 +1064,9 @@ function buildTask(spec){
       const tot=dh*60+m+add;let ah=Math.floor(tot/60)%12||12;
       q=story||`Wie spät ist es in ${add} Minuten?`;ans={h:ah,m:tot%60,accept12:true};
       hint=`Zähle ${add} Minuten weiter. Jede Zahl auf der Uhr sind 5 Minuten. Nach 60 Minuten beginnt eine neue Stunde.`;
+    }else if(spec.wort){
+      q=story||`Ole ruft: <b style="font-size:1.25em;color:var(--red)">„Es ist ${wortZeit(dh,m)}!“</b><br>Wie spät ist es? Schreib die Uhrzeit.`;ans={h:dh,m,accept12:true};
+      hint=m===15?'Viertel nach heißt: 15 Minuten nach der vollen Stunde.':m===45?'Viertel vor heißt: 15 Minuten vor der nächsten Stunde – also 45 Minuten.':m===30?'Halb heißt: 30 Minuten vor der genannten Stunde. Halb 4 ist 3:30.':m===25||m===35?'Erst halb ausrechnen (30 Minuten), dann 5 Minuten weg oder dazu.':m<30?`${m} nach heißt: ${m} Minuten nach der vollen Stunde.`:`${60-m} vor heißt: ${60-m} Minuten vor der nächsten Stunde – also ${m} Minuten.`;
     }else if(tz){
       let ah=dh;
       if(PM.includes(tz))ah=dh===12?12:dh+12;
@@ -1070,7 +1081,7 @@ function buildTask(spec){
     }
     if(spec.hilfe)hint=spec.hilfe;
     const help=add>0?{type:'clock',h:dh,m,add}:tz?{type:'h24',h:dh,m,pm:PM.includes(tz)||(tz==='nachts'&&dh>=9&&dh<12)}:{type:'clock',h:dh,m};
-    return{spec,kind:'clock',h:dh,m,question:q,isStory:!!story,direct:{pre:'',post:' Uhr',answer:ans,kind:'time',hint,help}};
+    return{spec,kind:'clock',h:dh,m,question:q,isStory:!!story||!!spec.wort,noClock:!!spec.wort,wortInfo:(add>0||tz)?null:wortZeit(dh,m),direct:{pre:'',post:' Uhr',answer:ans,kind:'time',hint,help}};
   }
   if(t==='text'){
     if(!spec.frage||spec.antwort==null)return null;
@@ -1195,10 +1206,11 @@ function generateDay(n){
     else{const t=ri(3,9),o=ri(1,8);a=10*t+o;b=10*ri(1,Math.min(4,t-2))+ri(o+1,9)}
     const s=g?story(gm,igm++,a,b):story(sm,im++,a,b);
     return{typ:'geschichte',rechnung:'minus',a,b,text:s.t,einheit:s.u,antwort:s.ans,schritte:mode}};
-  const mins=L===1?[0,30]:L===2?[0,15,30,45]:[0,5,10,15,20,25,30,35,40,45,50,55];
-  const clocks=L===1?['read']:L===2?['read','24h']:['read','plus','24h'];let ci=n;
+  const mins=L===1?[0,5,15,30,45,55]:L===2?[0,5,10,15,20,30,40,45,50,55]:[0,5,10,15,20,25,30,35,40,45,50,55];
+  const clocks=L===1?['read','wort']:L===2?['read','wort','24h']:['read','wort','plus','24h'];let ci=n;
   const clock=()=>{const k=clocks[ci++%clocks.length];
     if(k==='read')return{typ:'uhr',h:ri(1,12),m:pk(mins),text:pk(STORY_READ)};
+    if(k==='wort')return{typ:'uhr',h:ri(1,12),m:pk(mins.filter(x=>x>0)),wort:true};
     if(k==='24h'){const h=ri(1,10);return{typ:'uhr',h,m:pk(L===2?[0,30]:L===3?[0,15,30,45]:mins),tageszeit:h<=5?'nachmittags':'abends',text:pk(STORY_24)}}
     return{typ:'uhr',h:ri(1,11),m:pk(L===3?[0,15,30,45]:mins),plus:pk(L===3?[15,30]:[10,20,25,35,45]),text:pk(STORY_PLUSMIN)}};
   const dice=()=>{const d=()=>ri(1,6),arr=k=>Array.from({length:k},d);
@@ -1492,7 +1504,7 @@ function render(){
   }else if(t.kind==='text'||t.kind==='seq')q=`<div class="story">${t.question}</div>`;
   else q=t.isStory?`<div class="story">${t.question}</div>`:t.question;
   $('#question').innerHTML=q;
-  $('#clockBox').innerHTML=t.kind==='clock'?clockSVG(t.h,t.m):t.kind==='seq'?t.visual:t.moneyVis||'';
+  $('#clockBox').innerHTML=t.kind==='clock'?(t.noClock?'':clockSVG(t.h,t.m)):t.kind==='seq'?t.visual:t.moneyVis||'';
   $('#doneLines').innerHTML=(st.isAns?[]:t.doneLines.slice(t.kind==='seq'?-2:-3)).map(l=>`<div>${l} ✓</div>`).join('');
   const cls=session.reveal?'reveal':session.correct?'right':'';
   let val=session.reveal?showAnswer(st):session.input;
@@ -1527,7 +1539,7 @@ function submit(){
       const as=t.ansStep||(t.fixed&&t.fixed.find(s=>s.isAns));
       if(as){const sent=(as.pre.replace('Antwort: ','')+as.answer+as.post).replace(/&amp;/g,'&');
         ole('happy',`${pick(PRAISE)} ${sent}`,2200);$('#hint').innerHTML=`<b style="color:#2e7d4f">Antwort: ${sent}</b>`;}
-      else ole('happy',pick(PRAISE));
+      else ole('happy',t.kind==='clock'&&t.wortInfo?`${pick(PRAISE)} Es ist ${t.wortInfo}.`:pick(PRAISE));
       session.richtig=(session.richtig||0)+1;konfetti();
       if(session.richtig%3===0)setTimeout(()=>kunststueck(),as?900:500);
       setTimeout(()=>{session.correct=false;session.idx++;updateMini(true);startTask()},as?2300:1300);
@@ -1781,7 +1793,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261128131248';
+  var BUILD = '20261128131643';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

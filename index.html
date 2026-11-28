@@ -1716,6 +1716,28 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+  /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
+  var BUILD = '20261128130316';
+  function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
+  function pruefen(){
+    if (document.hidden) return;
+    fetch('version.json?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if (!j || !j.build || j.build === BUILD) return;
+        if (beschaeftigt()) { setTimeout(pruefen, 20000); return; }
+        /* Schutz vor Endlosschleife, falls GitHub noch die alte Seite ausliefert */
+        var K = 'oleAdvent.updateVersuch', v = {}; try { v = JSON.parse(sessionStorage.getItem(K) || '{}'); } catch (e) {}
+        if (v.b === j.build && v.n >= 2 && Date.now() - v.t < 10 * 60 * 1000) return;
+        try { sessionStorage.setItem(K, JSON.stringify({b: j.build, n: (v.b === j.build ? v.n : 0) + 1, t: Date.now()})); } catch (e) {}
+        var q = new URLSearchParams(location.search); q.set('v', j.build);
+        location.replace(location.pathname + '?' + q.toString());
+      }).catch(function(){});
+  }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) pruefen(); });
+  window.addEventListener('pageshow', pruefen);
+  window.addEventListener('focus', pruefen);
+  setInterval(pruefen, 3 * 60 * 1000);
+  setTimeout(pruefen, 4000);
   /* Einmaliger Hinweis: zum Home-Bildschirm hinzufügen */
   var KEY = 'oleAdvent.ipadTipp';
   var gesehen = false; try { gesehen = localStorage.getItem(KEY) === '1'; } catch (e) {}

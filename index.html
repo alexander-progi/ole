@@ -198,6 +198,12 @@ body.night #sleigh svg{filter:drop-shadow(0 0 .8cqw rgba(255,230,150,.7))}
 @keyframes flyRL{0%{transform:translate(720%,3cqw) rotate(4deg)}50%{transform:translate(300%,-1cqw) rotate(0)}100%{transform:translate(-120%,2cqw) rotate(-4deg)}}
 @keyframes bob{50%{transform:translateY(-.8cqw)}}
 @keyframes gallop{to{transform:translateY(-1.2px)}}
+
+#wallBox{position:absolute;inset:0;z-index:70;background:rgba(20,30,60,.6);display:none;align-items:center;justify-content:center}
+#wallBox.show{display:flex}
+#wallBox .wallPanel{background:var(--cream);border:.4cqw solid var(--wood);border-radius:2cqw;padding:1.5cqw;display:flex;flex-direction:column;align-items:center;gap:1cqw;max-width:70%}
+#wallImg{width:26cqw;height:26cqw;border-radius:1cqw;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.3);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+#wallBox .wallTxt{font-size:1.5cqw;text-align:center;line-height:1.4}
 #startScreen{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(20,40,80,.35);cursor:pointer}
 #startScreen.hide{display:none}
 #startScreen .go{background:var(--red);color:#fff;border:.4cqw solid #fff;border-radius:3cqw;padding:1.6cqw 4cqw;font-size:4cqw;font-weight:700;box-shadow:0 .6cqw 1.5cqw rgba(0,0,0,.35);animation:pulse 1.4s ease-in-out infinite}
@@ -304,10 +310,12 @@ body.test #testBanner{display:block}
         <div id="swatches"></div>
         <div class="ptip">Farbe antippen, dann eine Fläche im Bild antippen.</div>
         <button class="bigbtn" id="paintDone">Fertig</button>
+        <button class="tbtn" id="wallBtn">🖼️ Als iPad-Hintergrund</button>
         <button class="tbtn" id="redo" style="display:none">🔁 Aufgaben neu (Test)</button>
       </div>
     </div>
   </div>
+  <div id="wallBox"><div class="wallPanel"><img id="wallImg" alt="Dein Bild als Hintergrund"><div class="wallTxt" id="wallTxt"></div><div class="btnrow"><button class="bigbtn green" id="wallSave">📥 In Fotos sichern</button><button class="bigbtn light" id="wallClose">Schließen</button></div></div></div>
 
   <div id="mini"><div class="lbl">Dein Bild</div><div id="miniPic"></div></div>
 
@@ -1545,6 +1553,56 @@ $('#helpClose').onclick=()=>$('#helpBox').classList.remove('show');
 $('#jokeBtn').onclick=()=>{$('#jokeA').hidden=false;$('#jokeBtn').style.display='none';ole('happy','Hihi! Den finde ich am lustigsten!',1800);tone([660,880,660],.09)};
 $('#finishBtn').onclick=closeTask;
 $('#paintDone').onclick=closeTask;
+/* ================= Ausmalbild als iPad-Hintergrund ================= */
+let wallFile=null;
+function bildAlsBild(n){
+  return new Promise((ok,fail)=>{
+    const h=document.createElement('div');h.innerHTML=pictureSVG(n);const svg=h.querySelector('svg');
+    svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    svg.querySelectorAll('.r').forEach((r,i)=>{const c=S.bilder[n]&&S.bilder[n][i];
+      r.setAttribute('fill',c||'#ffffff');r.setAttribute('stroke','#333');r.setAttribute('stroke-width','5');
+      r.setAttribute('vector-effect','non-scaling-stroke');r.setAttribute('stroke-linejoin','round');r.removeAttribute('style')});
+    const vb=(svg.getAttribute('viewBox')||'0 0 400 300').split(/[\s,]+/).map(Number);
+    const W=1700,H=Math.round(W*vb[3]/vb[2]);svg.setAttribute('width',W);svg.setAttribute('height',H);
+    const img=new Image();img.onload=()=>ok({img,W,H});img.onerror=fail;
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  });
+}
+async function hintergrundMachen(n){
+  const{img,W,H}=await bildAlsBild(n);
+  const S2=2732,c=document.createElement('canvas');c.width=c.height=S2;const g=c.getContext('2d');
+  /* Winterhimmel */
+  const bg=g.createLinearGradient(0,0,0,S2);bg.addColorStop(0,'#1d2d5c');bg.addColorStop(.55,'#4a6fa5');bg.addColorStop(1,'#dfe9f5');g.fillStyle=bg;g.fillRect(0,0,S2,S2);
+  g.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<220;i++){const x=Math.random()*S2,y=Math.random()*S2,r=2+Math.random()*7;g.beginPath();g.arc(x,y,r,0,6.3);g.fill()}
+  g.fillStyle='#f4f8fc';g.beginPath();g.moveTo(0,S2*.86);g.quadraticCurveTo(S2*.3,S2*.8,S2*.55,S2*.87);g.quadraticCurveTo(S2*.8,S2*.93,S2,S2*.84);g.lineTo(S2,S2);g.lineTo(0,S2);g.fill();
+  /* Bild im Holzrahmen, etwas unter der Mitte (oben steht die Uhr) */
+  const x=(S2-W)/2,y=(S2-H)/2+120,pad=40;
+  g.fillStyle='rgba(0,0,0,.28)';g.fillRect(x-pad+18,y-pad+24,W+2*pad,H+2*pad);
+  g.fillStyle='#8b5a2b';g.fillRect(x-pad,y-pad,W+2*pad,H+2*pad);
+  g.fillStyle='#ffffff';g.fillRect(x-pad/3,y-pad/3,W+pad*2/3,H+pad*2/3);
+  g.drawImage(img,x,y,W,H);
+  g.fillStyle='#3b2a1a';g.font='bold 84px Andika, "Trebuchet MS", sans-serif';g.textAlign='center';
+  g.fillText(`Türchen ${n} · gemalt von Laura 🎨`,S2/2,y+H+pad+130);
+  return new Promise(ok=>c.toBlob(b=>ok(b),'image/png'));
+}
+$('#wallBtn').onclick=async()=>{
+  const n=painting;if(!n)return;
+  $('#wallTxt').textContent='Einen Moment, Ole rahmt dein Bild …';$('#wallBox').classList.add('show');$('#wallSave').style.display='none';
+  try{
+    const blob=await hintergrundMachen(n);
+    wallFile=new File([blob],`Ole-Bild-Tuerchen-${n}.png`,{type:'image/png'});
+    $('#wallImg').src=URL.createObjectURL(blob);
+    const teilen=navigator.canShare&&navigator.canShare({files:[wallFile]});
+    $('#wallSave').style.display=teilen?'':'none';
+    $('#wallTxt').innerHTML=teilen
+      ?'Tippe auf <b>„In Fotos sichern“</b> und dann <b>„Bild sichern“</b>.<br>Danach in der Fotos-App: Bild öffnen → Teilen → <b>„Als Hintergrundbild verwenden“</b>.'
+      :'Bild <b>lange drücken</b> → <b>„Zu Fotos hinzufügen“</b>.<br>Danach in der Fotos-App: Bild öffnen → Teilen → <b>„Als Hintergrundbild verwenden“</b>.';
+    ole('happy','Was für ein schönes Bild! Das kommt auf dein iPad!',1800);
+  }catch(e){$('#wallTxt').textContent='Das hat leider nicht geklappt. Versuch es bitte noch einmal.'}
+};
+$('#wallSave').onclick=async()=>{try{await navigator.share({files:[wallFile],title:'Oles Ausmalbild'})}catch(e){}};
+$('#wallClose').onclick=()=>$('#wallBox').classList.remove('show');
+
 $('#paintBtn').onclick=()=>{const n=session.day;session=null;openPaint(n)};
 $('#fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
 if(TEST){document.body.classList.add('test');

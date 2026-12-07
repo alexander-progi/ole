@@ -1560,6 +1560,44 @@ const CUSTOM={
    [8,fly(176,150,7,1)+fly(262,180,6,1)+fly(250,120,6,-1)+ball(288,94,10)],
    [9,g('bird',362,292,1,ball(-30,-30,6))]]};
  },
+ 9:()=>{ /* Kinder beim Weihnachtsbaum-Schmücken */
+  const g=(name,x,y,s,extra='')=>`<g transform="translate(${x} ${y}) scale(${s})">${EL[name].svg(9)}${extra}</g>`;
+  const deko=(x,y,r)=>`<path class="ln" d="M${x},${y-r-6} V${y-r}"/><rect class="r" x="${x-3}" y="${y-r-3}" width="6" height="4"/><circle class="r" cx="${x}" cy="${y}" r="${r}"/>`;
+  /* Kind, Füße bei (0,0), rechter Arm nach oben; flip spiegelt */
+  const kind=(x,y,s,flip,maedchen)=>{
+   const unten=maedchen
+    ?'<rect class="r" x="-8" y="-32" width="6" height="26"/><rect class="r" x="2" y="-32" width="6" height="26"/><path class="r" d="M-11,-72 L11,-72 L22,-28 Q0,-24 -22,-28 Z"/><path class="ln" d="M-19,-36 Q0,-32 19,-36"/>'
+    :'<rect class="r" x="-11" y="-40" width="10" height="34"/><rect class="r" x="1" y="-40" width="10" height="34"/><rect class="r" x="-13" y="-74" width="26" height="38" rx="5"/><path class="ln" d="M-13,-46 H13 M-13,-52 H13"/>';
+   const haare=maedchen
+    ?'<circle class="r" cx="-17" cy="-94" r="7"/><circle class="r" cx="17" cy="-94" r="7"/><path class="r" d="M-15,-88 Q-17,-108 0,-106 Q17,-108 15,-88 Q8,-98 0,-96 Q-8,-98 -15,-88 Z"/>'
+    :'<path class="r" d="M-15,-88 Q-16,-107 0,-106 Q16,-107 15,-88 Q12,-95 6,-95 L4,-99 L0,-95 Q-10,-96 -15,-88 Z"/>';
+   return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">`+
+    '<ellipse class="r" cx="-9" cy="-4" rx="9" ry="4"/><ellipse class="r" cx="9" cy="-4" rx="9" ry="4"/>'+unten+
+    '<path class="r" d="M-10,-70 L-15,-67 L-21,-42 L-15,-40 Z"/><circle class="r" cx="-18" cy="-38" r="4.5"/>'+
+    '<path class="r" d="M9,-71 L15,-66 L33,-98 L27,-102 Z"/><circle class="r" cx="31" cy="-103" r="4.5"/>'+
+    '<circle class="r" cx="0" cy="-88" r="15"/>'+haare+
+    '<circle class="dk" cx="-5" cy="-87" r="1.7"/><circle class="dk" cx="5" cy="-87" r="1.7"/><path class="ln" d="M-5,-80 Q0,-76 5,-80"/></g>'};
+  const zimmer='<rect class="r" x="0" y="0" width="400" height="300"/><rect class="r" x="0" y="240" width="400" height="60"/><rect class="r" x="0" y="234" width="400" height="6"/><path class="ln" d="M0,260 H400 M0,280 H400 M60,240 V260 M150,260 V280 M240,240 V260 M330,260 V280 M100,280 V300 M290,280 V300"/>';
+  const fenster='<rect class="r" x="16" y="30" width="92" height="96" rx="3"/><rect class="r" x="24" y="38" width="35" height="38"/><rect class="r" x="65" y="38" width="35" height="38"/><rect class="r" x="24" y="82" width="35" height="36"/><rect class="r" x="65" y="82" width="35" height="36"/><rect class="r" x="10" y="126" width="104" height="8" rx="2"/>'+g('snowflake',42,68,.45)+g('snowflake',84,104,.45)+g('moon',86,70,.55);
+  const bild='<rect class="r" x="312" y="34" width="74" height="62" rx="2"/><rect class="r" x="320" y="42" width="58" height="46"/>'+g('house',349,86,.4);
+  const baum='<rect class="r" x="193" y="220" width="14" height="14"/><path class="r" d="M180,262 L220,262 L215,232 L185,232 Z"/>'+
+   '<polygon class="r" points="120,226 280,226 200,142"/><polygon class="r" points="134,178 266,178 200,102"/><polygon class="r" points="150,130 250,130 200,64"/>';
+  const girlande='<path class="ln" d="M146,210 Q200,228 262,206 M156,164 Q200,178 248,160 M170,118 Q200,128 232,112"/>'+
+   [[162,206,6],[206,218,7],[248,206,6],[178,158,6],[224,165,6],[200,118,5]].map(([x,y,r])=>`<circle class="r" cx="${x}" cy="${y}" r="${r}"/>`).join('');
+  const hocker='<rect class="r" x="252" y="242" width="7" height="40"/><rect class="r" x="289" y="242" width="7" height="40"/><path class="ln" d="M255,266 H293"/><rect class="r" x="246" y="232" width="56" height="10" rx="3"/>';
+  const kiste='<circle class="r" cx="334" cy="262" r="8"/><circle class="r" cx="352" cy="259" r="8"/><circle class="r" cx="370" cy="262" r="8"/><rect class="r" x="320" y="264" width="64" height="30" rx="2"/><path class="r" d="M320,264 L308,254 L318,252 L328,264 Z"/><path class="r" d="M384,264 L396,254 L386,252 L376,264 Z"/>';
+  return {base:zimmer,parts:[
+   [3,fenster],
+   [9,bild],
+   [0,baum],
+   [4,girlande],
+   [5,STAR(200,58,16,7)],
+   [8,g('gift',176,294,.7)+g('gift',226,294,.58)],
+   [2,hocker+kind(274,232,1.15,true,false)+deko(237,124,6)],
+   [1,kind(116,284,1.15,false,true)+deko(152,178,6)],
+   [7,kiste],
+   [6,g('ole',54,292,.9,deko(22,-15,6))]]};
+ },
  10:()=>{ /* Ole beim Plätzchenbacken */
   const g=(name,x,y,s,extra='')=>`<g transform="translate(${x} ${y}) scale(${s})">${EL[name].svg(10)}${extra}</g>`;
   const kueche='<rect class="r" x="0" y="0" width="400" height="300"/><rect class="r" x="0" y="246" width="400" height="54"/><path class="ln" d="M0,264 H400 M0,282 H400 M50,246 V300 M110,246 V300 M170,246 V300 M230,246 V300 M290,246 V300 M350,246 V300"/>';
@@ -2069,7 +2107,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261207223036';
+  var BUILD = '20261207223537';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

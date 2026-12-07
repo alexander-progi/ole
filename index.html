@@ -123,6 +123,11 @@ button{font-family:inherit;color:inherit}
 #keypad button.op{background:#e8f0ff;color:#2a5db0;font-size:3.2cqw}
 #keypad button.del{background:#f6e3c6}
 #keypad button.ok{grid-column:1/-1;background:var(--green);color:#fff;box-shadow:0 .3cqw 0 #1d5233;font-size:2.4cqw}
+#keypad.wahl{grid-template-columns:1fr;gap:1.4cqw}
+#keypad.wahl button{height:7cqw;font-size:3.2cqw;background:#fff8e1}
+#keypad.abc{grid-template-columns:repeat(6,1fr);gap:.5cqw}
+#keypad.abc button{height:4.2cqw;font-size:2.3cqw}
+#keypad.abc button.del{grid-column:span 2}
 #finish{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1cqw}
 #task.finished .tbody{display:none}
 #task.finished #finish{display:flex}
@@ -1220,6 +1225,7 @@ function coinSVG(v,euro){
 function buildTask(spec){
   if(!spec||typeof spec!=='object')return null;
   const t=String(spec.typ||'').toLowerCase();
+  if(t==='wort')return buildWortTask(spec);
   if(['plus','minus','mal','geteilt','geschichte'].includes(t)){
     const a=parseInt(spec.a),b=parseInt(spec.b);if(!(a>=0&&b>=0))return null;
     const OPS={plus:'+','+':'+',minus:'-','-':'-','−':'-',mal:'*','*':'*','·':'*',x:'*',geteilt:'/','/':'/',':':'/'};
@@ -1326,6 +1332,8 @@ function parseTime(s){
   if(h>24||m>59)return null;return{h,m};
 }
 function checkAnswer(step,inp){
+  if(step.kind==='wahl')return inp===step.answer;
+  if(step.kind==='wort')return inp.trim().toLowerCase()===step.answer.toLowerCase();
   if(step.kind==='op')return inp===step.answer;
   if(step.kind==='num')return/^\d+$/.test(inp)&&+inp===step.answer;
   const p=parseTime(inp);if(!p)return false;
@@ -1333,7 +1341,7 @@ function checkAnswer(step,inp){
   if(step.answer.accept12)return p.h%12===step.answer.h%12;
   return p.h===step.answer.h||(p.h===24&&step.answer.h===0);
 }
-const showAnswer=st=>st.kind==='op'?SYM[st.answer]:st.kind==='num'?String(st.answer):fmt(st.answer.h,st.answer.m);
+const showAnswer=st=>(st.kind==='wahl'||st.kind==='wort')?st.answer:st.kind==='op'?SYM[st.answer]:st.kind==='num'?String(st.answer):fmt(st.answer.h,st.answer.m);
 const lineFor=st=>st.kind==='op'?`Rechnung: ${st.pre}${showAnswer(st)}${st.post}`:`${st.pre}${showAnswer(st)}${st.post}`;
 
 /* ================= Geschichten ================= */
@@ -1407,7 +1415,36 @@ const STORY_PLUSMIN=['Oles Plätzchen kommen jetzt in den Ofen. Sie brauchen {pl
 
 /* ================= automatische Aufgaben ================= */
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* ================= Deutsch: Wortarten ================= */
+function buildWortTask(spec){
+  const sch=Array.isArray(spec.schritte)?spec.schritte:[];if(!spec.frage||!sch.length)return null;
+  const ws=sch.map(x=>({kind:Array.isArray(x.optionen)&&x.optionen.length?'wahl':'wort',pre:x.pre||'',post:x.post||'',answer:String(x.antwort||''),
+    options:x.optionen||null,hint:x.tipp||spec.tipp||'',helpText:x.hilfe||spec.hilfe||'',helpTitle:spec.hilfeTitel||'Wortarten'})).filter(x=>x.answer);
+  return ws.length?{spec,kind:'wort',question:spec.frage,abschluss:spec.abschluss||'',wsteps:ws}:null;
+}
+const HILFE_NV='<b>Nomen</b> sind Menschen, Tiere, Dinge oder Orte. Man kann <b>der, die</b> oder <b>das</b> davor sagen: <i>der Schlitten</i>.<br><b>Verben</b> sagen, was man <b>tut</b>. Man kann <b>ich</b> davor sagen: <i>ich backe</i>.';
+const verbAufgabe=(nomen,verb,tipp)=>({typ:'wort',frage:`Ole hat ein Nomen gefunden: <b>${nomen}</b><br>Was <b>tut</b> man da? Bilde das Verb!`,
+  schritte:[{pre:'Das Verb heißt: ',post:'',antwort:verb,tipp}],abschluss:`${nomen} → ${verb}`,hilfeTitel:'Aus Nomen werden Verben',
+  hilfe:`Überlege, was man mit <b>${nomen.replace(/^\S+ /,'')}</b> macht. Verben in der Grundform enden meist auf <b>-en</b>: <i>spielen, backen, lachen</i>.`});
+const WORT_TAGE={
+ 8:[
+  {typ:'wort',frage:'Ole hat Wörter aus seinem Wichtelbuch verloren. Ist das Wort ein <b>Nomen</b> oder ein <b>Verb</b>?',
+   schritte:[['SCHLITTEN','Nomen'],['BACKEN','Verb'],['KERZE','Nomen'],['SINGEN','Verb']].map(([w,a])=>({pre:`${w} ist ein `,post:'',antwort:a,optionen:['Nomen','Verb']})),
+   tipp:'Kannst du der, die oder das davor sagen? Dann ist es ein Nomen. Passt „ich …“ davor? Dann ist es ein Verb.',
+   hilfe:HILFE_NV,abschluss:'Nomen schreibt man groß: der Schlitten, die Kerze.'},
+  verbAufgabe('der Gesang','singen','Wir … zusammen Weihnachtslieder. Das Verb endet auf -en.'),
+  verbAufgabe('das Geschenk','schenken','Zu Weihnachten … wir uns etwas. Das Verb endet auf -en.'),
+  verbAufgabe('der Schmuck','schmücken','Wir … den Weihnachtsbaum. Achtung: Aus u wird ü!'),
+  {typ:'wort',frage:'Ole beschreibt seine Weihnachtssachen. Welches <b>Adjektiv</b> (Wie-Wort) passt?',
+   schritte:[['der ',' Schnee','weiße','laute'],['die ',' Kerze','helle','nasse'],['der ',' Lebkuchen','leckere','eckige'],['die ',' Mütze','rote','schnelle'],['das ',' Geschenk','große','traurige'],['der ',' Tee','heiße','müde']]
+     .map(([pre,post,r,f],i)=>({pre,post,antwort:r,optionen:i%2?[f,r]:[r,f]})),
+   tipp:'Frag dich: Wie ist das Ding wirklich? Was passt dazu?',hilfeTitel:'Adjektive',
+   hilfe:'<b>Adjektive</b> sagen uns, <b>wie</b> etwas ist: <i>weiß, hell, lecker, groß</i>. Frag: Wie ist der Schnee? – Der Schnee ist <b>weiß</b>.',
+   abschluss:'Adjektive sagen uns, wie etwas ist!'}
+ ]
+};
 function generateDay(n){
+  if(WORT_TAGE[n])return WORT_TAGE[n].map(buildTask).filter(Boolean);
   const R=rng(n*7919+2026),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pk=a=>a[Math.floor(R()*a.length)],sum=a=>a.reduce((x,y)=>x+y,0);
   const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const L=n<=6?1:n<=12?2:n<=18?3:4,mode=L<=2?'immer':'bei_fehler';
@@ -1743,6 +1780,7 @@ function chainSVG(vals,unit){
 }
 function helpFor(t,st){
   const h=st.help||{};
+  if(st.kind==='wahl'||st.kind==='wort')return{title:st.helpTitle,svg:'',text:st.helpText||st.hint};
   if(st.kind==='op')return{title:'Welche Rechnung passt?',svg:opSVG(),text:'Lies die Geschichte noch einmal. <b>Kommt etwas dazu?</b> → plus. <b>Wird etwas weggenommen?</b> → minus. <b>Mehrmals gleich viel?</b> → mal. <b>Wird gerecht verteilt?</b> → geteilt.'};
   if(h.type==='ans'){const prev=t.steps[t.si-1];const v=prev?showAnswer(prev):'';
     return{title:'Der Antwortsatz',svg:`<svg viewBox="0 0 320 100" style="width:22cqw"><text x="10" y="60" font-size="26" font-weight="700">Dein Ergebnis:</text><rect x="196" y="18" width="110" height="64" rx="12" fill="#e5f6ea" stroke="#2e7d4f" stroke-width="4"/><text x="251" y="62" text-anchor="middle" font-size="34" font-weight="700">${v}</text></svg>`,text:'Das hast du gerade ausgerechnet. Schreib diese Zahl in den Antwortsatz.'}}
@@ -1785,7 +1823,8 @@ function startTask(){
   /* Immer genau eine Frage und eine Antwort – keine Zwischenschritte */
   let steps=[];t.switched=true;
   const satz=as=>({pre:as.pre.replace(/^Antwort: /,''),post:as.post});
-  if(t.kind==='seq'){
+  if(t.kind==='wort'){steps=t.wsteps.map(s=>Object.assign({},s))}
+  else if(t.kind==='seq'){
     const calc=t.fixed.filter(s=>!s.isAns),last=calc[calc.length-1],as=t.fixed.find(s=>s.isAns);
     const hint=t.einHint||(calc.length>1&&calc[0].help&&calc[0].help.type==='chain'?(last.answer<calc.slice(0,-1).reduce((m,s)=>Math.max(m,s.answer),0)?'Zähle erst alles Geld zusammen. Dann ziehe den Preis ab.':'Fang beim größten Geldstück an und zähle immer weiter dazu.'):last.hint);
     steps=[Object.assign({},last,as?satz(as):{},{hint,isAns:false})];
@@ -1812,7 +1851,7 @@ function render(){
     else if(false){const rest=t.steps.filter(s=>s.kind!=='op'&&!s.isAns).length;
       q=rest>1?`Jetzt rechnen – in kleinen Schritten:<span class="big">${t.label} = ?</span>`:'Jetzt rechnen:';}
     else q=t.steps.length>1?`Rechne in kleinen Schritten:<span class="big">${t.label} = ?</span>`:'Rechne:';
-  }else if(t.kind==='text'||t.kind==='seq')q=`<div class="story">${t.question}</div>`;
+  }else if(t.kind==='text'||t.kind==='seq'||t.kind==='wort')q=`<div class="story">${t.question}</div>`;
   else q=t.isStory?`<div class="story">${t.question}</div>`:t.question;
   $('#question').innerHTML=q;
   $('#clockBox').innerHTML=t.kind==='clock'?(t.noClock?'':clockSVG(t.h,t.m)):t.kind==='seq'?t.visual:t.moneyVis||'';
@@ -1825,6 +1864,7 @@ function render(){
   $('#prompt').innerHTML=`${st.pre}<span class="box ${cls} ${val?'':'empty'}" id="ibox">${val||''}</span>${st.post}`;
   $('#hint').textContent=session.hint||'';
   $('#helpBox').classList.remove('show');
+  setPad(st);
   document.querySelectorAll('#keypad button[data-k]').forEach(b=>{const k=b.dataset.k;
     b.disabled=(k==='+'||k==='-'||k==='*')?st.kind!=='op':k===':'?(st.kind!=='time'&&st.kind!=='op'):/\d/.test(k)?st.kind==='op':false});
 }
@@ -1833,6 +1873,8 @@ function press(k){
   const st=step(),max=st.kind==='time'?5:4;
   if(k==='del')session.input=session.input.slice(0,-1);
   else if(k==='ok')return submit();
+  else if(st.kind==='wahl')return;
+  else if(st.kind==='wort'){if(k.length===1&&session.input.length<16)session.input+=k;else return}
   else if(st.kind==='op'){if(k==='+'||k==='-'||k==='*')session.input=k;else if(k===':'||k==='/')session.input='/';else return}
   else if(k==='+'||k==='-'||k==='*'||k==='/')return;
   else if(k===':'){if(st.kind!=='time'||session.input.includes(':')||!session.input)return;session.input+=':'}
@@ -1850,6 +1892,7 @@ function submit(){
       const as=t.ansStep||(t.fixed&&t.fixed.find(s=>s.isAns));
       if(as){const sent=(as.pre.replace('Antwort: ','')+as.answer+as.post).replace(/&amp;/g,'&');
         ole('happy',`${pick(PRAISE)} ${sent}`,2200);$('#hint').innerHTML=`<b style="color:#2e7d4f">Antwort: ${sent}</b>`;}
+      else if(t.kind==='wort')ole('happy',`${pick(STEP_OK)} ${t.abschluss||''}`,2000);
       else ole('happy',t.kind==='clock'&&t.wortInfo?`${pick(PRAISE)} Es ist ${t.wortInfo}.`:pick(PRAISE));
       session.richtig=(session.richtig||0)+1;konfetti();
       if(session.richtig%3===0)setTimeout(()=>kunststueck(),as?900:500);
@@ -1924,8 +1967,19 @@ function clockSVG(h,m){
 }
 
 /* ================= Tastatur ================= */
+function setPad(st){
+  const kp=$('#keypad'),mode=st.kind==='wahl'?'wahl:'+st.options.join('|'):st.kind==='wort'?'abc':'num';
+  if(kp.dataset.mode===mode)return;kp.dataset.mode=mode;kp.innerHTML='';kp.className='';
+  if(st.kind==='wahl'){kp.className='wahl';st.options.forEach(o=>{const b=document.createElement('button');b.textContent=o;
+    b.addEventListener('click',()=>{if(!session||session.busy)return;session.input=o;submit()});kp.appendChild(b)});return}
+  if(st.kind==='wort'){kp.className='abc';
+    'abcdefghijklmnopqrstuvwxyzäöüß'.split('').forEach(c=>{const b=document.createElement('button');b.textContent=c;b.addEventListener('click',()=>press(c));kp.appendChild(b)});
+    const d=document.createElement('button');d.className='del';d.textContent='⌫';d.addEventListener('click',()=>press('del'));kp.appendChild(d);
+    const ok=document.createElement('button');ok.className='ok';ok.textContent='Fertig ✓';ok.addEventListener('click',()=>press('ok'));kp.appendChild(ok);return}
+  buildKeypad();
+}
 function buildKeypad(){
-  const kp=$('#keypad');
+  const kp=$('#keypad');kp.innerHTML='';kp.className='';kp.dataset.mode='num';
   [['1'],['2'],['3'],['4'],['5'],['6'],['7'],['8'],['9'],['+','+','op'],['0'],['-','−','op'],['*','·','op'],[':',':','op'],['del','⌫','del']].forEach(([k,label,cls])=>{
     const b=document.createElement('button');b.dataset.k=k;b.textContent=label||k;if(cls)b.className=cls;
     b.addEventListener('click',()=>press(k));kp.appendChild(b)});
@@ -1933,6 +1987,8 @@ function buildKeypad(){
 }
 document.addEventListener('keydown',e=>{
   if($('#parent').classList.contains('show')||!session)return;
+  const _t=curTask(),_s=_t&&_t.steps?_t.steps[_t.si]:null;
+  if(_s&&_s.kind==='wort'&&/^[a-zäöüß]$/i.test(e.key)){press(e.key.toLowerCase());return}
   if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key===':'||e.key==='.')press(':');
   else if(e.key==='+'||e.key==='-'||e.key==='*'||e.key==='/')press(e.key);else if(e.key==='x')press('*');
   else if(e.key==='Backspace')press('del');else if(e.key==='Enter')press('ok');
@@ -2080,7 +2136,7 @@ if(/[?&]eltern/.test(location.search))document.body.classList.add('eltern');
 if(TEST){document.body.classList.add('test');
   $('#testBanner').textContent='';
   $('#redo').style.display='';$('#redo').onclick=()=>{const n=painting;closeTask();startDay(n,true)};
-  $('#tSolve').onclick=()=>{if(!session||session.busy)return;session.input=step().kind==='op'?step().answer:showAnswer(step());render()};
+  $('#tSolve').onclick=()=>{if(!session||session.busy)return;session.input=step().kind==='op'?step().answer:showAnswer(step());render();if(step().kind==='wahl')submit()};
   $('#tSkip').onclick=()=>{if(!session||session.busy)return;session.idx++;updateMini(true);startTask()};}
 if(/OleApp/.test(navigator.userAgent))$('#fs').style.display='none';
 S.settings.music=true;S.settings.sound=true;save();
@@ -2106,7 +2162,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261207223537';
+  var BUILD = '20261207224704';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

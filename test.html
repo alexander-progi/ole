@@ -1503,7 +1503,7 @@ const EL={
  sled:{w:80,h:28,svg:()=>`<rect class="r" x="-26" y="-18" width="5" height="10"/><rect class="r" x="16" y="-18" width="5" height="10"/><path class="r" d="M-36,-4 L30,-4 Q42,-4 42,-14 Q42,-20 36,-20 L36,-16 Q38,-12 32,-9 L-36,-9 Z"/><rect class="r" x="-32" y="-27" width="60" height="9" rx="2"/>`},
  ball:{w:42,h:58,svg:()=>`<path class="ln" d="M0,-58 V-47"/><rect class="r" x="-5" y="-48" width="10" height="7"/><circle class="r" cx="0" cy="-21" r="20"/><path class="r" d="M-19.6,-26 Q0,-18 19.6,-26 L19.6,-16 Q0,-8 -19.6,-16 Z"/><circle class="r" cx="-8" cy="-32" r="3"/>`},
  star:{w:46,h:46,svg:()=>`${STAR(0,-23,23,9.5)}${STAR(0,-22,8,3.5)}`},
- moon:{w:30,h:46,svg:()=>`<path class="r" d="M8,-46 A23,23 0 1,0 8,0 A18,18 0 1,1 8,-46 Z"/>`},
+ moon:{w:30,h:46,svg:()=>`<path class="r" d="M8,-46 A23,23 0 1,0 8,0 A30,30 0 0,1 8,-46 Z"/>`},
  snowflake:{w:44,h:44,svg:()=>{let s='';for(let i=0;i<6;i++){const a=i*Math.PI/3,x=Math.cos(a),y=Math.sin(a);const X=k=>(k*x).toFixed(1),Y=k=>(-22+k*y).toFixed(1);
    const bx=(k,d)=>((k*x)+d*(-y)).toFixed(1),by=(k,d)=>(-22+k*y+d*x).toFixed(1);
    s+=`<path class="ln" d="M${X(5)},${Y(5)} L${X(21)},${Y(21)} M${X(13)},${Y(13)} L${bx(18,5)},${by(18,5)} M${X(13)},${Y(13)} L${bx(18,-5)},${by(18,-5)}"/>`}
@@ -1540,7 +1540,54 @@ const SCENES=[
  ["tree","ole","gift","star","moon","bell","gift","gift","teddy","heart"]];
 const BASE='<rect class="r" x="0" y="0" width="400" height="300"/><path class="r" d="M0,212 Q100,188 200,210 T400,198 L400,300 L0,300Z"/><path class="r" d="M0,262 Q120,240 240,262 T400,254 L400,300 L0,300Z"/>';
 const DRAW=[3,4,5,1,2,0,6,7,8,9];
+/* Eigene Ausmalbilder für einzelne Türchen: je 10 Teile, die nacheinander erscheinen.
+   Einträge in Zeichenreihenfolge als [Teil-Nr., SVG]. Teil-Nr. 0–9 = Reihenfolge beim Aufdecken. */
+const CUSTOM={
+ 8:()=>{ /* Schneeballschlacht */
+  const g=(name,x,y,s,extra='')=>`<g transform="translate(${x} ${y}) scale(${s})">${EL[name].svg(8)}${extra}</g>`;
+  const ball=(x,y,r)=>`<circle class="r" cx="${x}" cy="${y}" r="${r}"/>`;
+  const fly=(x,y,r,d)=>{const s=d>0?-1:1;return `<path class="ln" d="M${x+s*(r+3)},${y-3} h${s*14} M${x+s*(r+3)},${y+3} h${s*10}"/>`+ball(x,y,r)};
+  let fort='';[[0,0,5],[13,-15,4],[26,-30,3]].forEach(([ox,oy,n])=>{for(let i=0;i<n;i++)fort+=`<rect class="r" x="${40+ox+i*26}" y="${282+oy-15}" width="26" height="15" rx="4"/>`});
+  return {base:BASE,parts:[
+   [3,g('moon',338,70,1.1)],
+   [4,g('snowflake',52,58,.8)+g('snowflake',150,40,.6)+g('snowflake',250,64,.7)+g('star',205,40,.6)],
+   [5,g('tree',40,218,.85)+g('tree',372,210,.8)],
+   [6,g('tree',214,214,.5)],
+   [0,g('snowman',300,280,1.45)],
+   [1,g('ole',96,250,1.25,ball(30,-40,8))],
+   [2,fort],
+   [7,ball(178,284,6)+ball(190,286,6)+ball(184,276,6)],
+   [8,fly(176,150,7,1)+fly(262,180,6,1)+fly(250,120,6,-1)+ball(288,94,10)],
+   [9,g('bird',362,292,1,ball(-30,-30,6))]]};
+ },
+ 10:()=>{ /* Ole beim Plätzchenbacken */
+  const g=(name,x,y,s,extra='')=>`<g transform="translate(${x} ${y}) scale(${s})">${EL[name].svg(10)}${extra}</g>`;
+  const kueche='<rect class="r" x="0" y="0" width="400" height="300"/><rect class="r" x="0" y="246" width="400" height="54"/><path class="ln" d="M0,264 H400 M0,282 H400 M50,246 V300 M110,246 V300 M170,246 V300 M230,246 V300 M290,246 V300 M350,246 V300"/>';
+  const fenster='<rect class="r" x="24" y="26" width="118" height="86" rx="3"/><rect class="r" x="32" y="34" width="47" height="33"/><rect class="r" x="87" y="34" width="47" height="33"/><rect class="r" x="32" y="73" width="47" height="31"/><rect class="r" x="87" y="73" width="47" height="31"/><rect class="r" x="16" y="112" width="134" height="8" rx="2"/>'+g('snowflake',55,60,.5)+g('snowflake',112,92,.45)+g('star',112,58,.45);
+  const ofen='<rect class="r" x="296" y="128" width="92" height="118" rx="4"/><rect class="r" x="296" y="128" width="92" height="20" rx="4"/><circle class="r" cx="312" cy="138" r="5"/><circle class="r" cx="330" cy="138" r="5"/><circle class="r" cx="348" cy="138" r="5"/><rect class="r" x="306" y="158" width="72" height="76" rx="4"/><rect class="r" x="316" y="176" width="52" height="40" rx="3"/><rect class="r" x="318" y="162" width="48" height="6" rx="3"/>'+
+    '<path class="r" d="M328,206 Q342,186 356,206 Z"/>';
+  const regal='<rect class="r" x="262" y="80" width="130" height="8" rx="2"/><path class="ln" d="M272,88 L282,98 M382,88 L372,98"/><rect class="r" x="272" y="50" width="22" height="30" rx="4"/><rect class="r" x="270" y="44" width="26" height="7" rx="2"/><rect class="r" x="302" y="56" width="20" height="24" rx="4"/><rect class="r" x="300" y="50" width="24" height="7" rx="2"/>'+g('mug',358,80,.62);
+  const tisch='<rect class="r" x="50" y="198" width="250" height="12" rx="3"/><rect class="r" x="58" y="210" width="234" height="22"/><rect class="r" x="64" y="232" width="11" height="52"/><rect class="r" x="275" y="232" width="11" height="52"/><rect class="r" x="150" y="214" width="50" height="14" rx="3"/><circle class="r" cx="175" cy="221" r="3"/>';
+  const teig='<ellipse class="r" cx="176" cy="196" rx="34" ry="5"/><rect class="r" x="150" y="183" width="54" height="11" rx="5"/><rect class="r" x="135" y="186" width="16" height="6" rx="3"/><rect class="r" x="203" y="186" width="16" height="6" rx="3"/>';
+  const schuessel='<path class="r" d="M66,178 Q70,198 88,198 Q106,198 110,178 Z"/><ellipse class="r" cx="88" cy="178" rx="22" ry="5"/><path class="ln" d="M96,178 L110,150"/><ellipse class="r" cx="111" cy="148" rx="4" ry="6" transform="rotate(25 111 148)"/>';
+  const blech='<rect class="r" x="224" y="190" width="72" height="8" rx="2"/>'+`<circle class="r" cx="235" cy="185" r="6"/>`+STAR(252,184,8,3.5)+'<path class="r" d="M270,190 C261,184 262,176 267,177 C270,175 272,178 272,180 C272,178 274,175 277,177 C282,176 283,184 272,190Z"/>'+`<circle class="r" cx="287" cy="185" r="6"/>`;
+  const ausstecher=STAR(214,170,9,4)+'<path class="r" d="M232,176 C222,170 223,160 229,161 C232,159 234,162 234,164 C234,162 236,159 239,161 C245,160 246,170 232,176Z"/>';
+  return {base:kueche,parts:[
+   [3,fenster],
+   [4,ofen],
+   [9,regal],
+   [0,g('ole',178,232,1.32)],
+   [1,tisch],
+   [6,teig],
+   [5,schuessel],
+   [2,blech],
+   [7,g('gingerbread',30,296,.85)],
+   [8,g('candle',122,112,.42)+g('cookies',342,128,.7)]]};
+ }
+};
 function pictureSVG(n){
+  if(CUSTOM[n]){const c=CUSTOM[n]();
+    return `<svg class="pic" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${c.base}${c.parts.map(([k,s])=>`<g class="part" data-p="${k}">${s}</g>`).join('')}</svg>`}
   const list=SCENES[(n-1)%24],parts=[];
   list.forEach((name,k)=>{const e=EL[name],sl=SLOTS[k],sc=Math.min(sl.h/e.h,sl.w/e.w);
     parts[k]=`<g class="part" data-p="${k}" transform="translate(${sl.x} ${sl.y}) scale(${sc.toFixed(3)})">${e.svg(n)}</g>`});
@@ -2022,7 +2069,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261128134616';
+  var BUILD = '20261207223036';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

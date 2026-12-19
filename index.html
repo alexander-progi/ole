@@ -69,6 +69,16 @@ button{font-family:inherit;color:inherit}
 .stars path{animation:twinkle .5s ease-in-out infinite alternate}
 .stars path:nth-child(2){animation-delay:.15s}.stars path:nth-child(3){animation-delay:.3s}
 @keyframes twinkle{to{opacity:.3}}
+/* Ole ist traurig, solange das Dach kaputt ist (nur vor dem Haus, nicht bei den Aufgaben) */
+.sad{display:none}
+#task:not(.show)~#ole:not(.happy):not(.trick) .sad{display:inline}
+#task:not(.show)~#ole:not(.happy):not(.trick) :is(.eyesNase,.mouthSmile,.mouthWavy,.eyesNormal,.browUp,.qmark){display:none}
+#task:not(.show)~#ole:not(.happy):not(.trick) .headTilt{transform:rotate(-9deg) translateY(5px)}
+#task:not(.show)~#ole:not(.happy):not(.trick) .armL{transform:rotate(3deg)}
+#task:not(.show)~#ole:not(.happy):not(.trick) .armR{transform:rotate(-3deg);animation:none}
+#task:not(.show)~#ole:not(.happy):not(.trick) .bob{animation-duration:4.5s}
+.traene{animation:traene 2.4s ease-in infinite}.traene.b{animation-delay:-1.2s}
+@keyframes traene{0%{transform:translateY(-3px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(34px);opacity:0}}
 .qmark{animation:qm .6s ease-in-out infinite alternate}
 @keyframes qm{to{transform:translateY(-6px)}}
 
@@ -256,6 +266,10 @@ body.bau .door{pointer-events:none}
 
 #fassadenSchild{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
 #task.show~#fassadenSchild{display:none}
+#dachschaden{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#task.show~#dachschaden{display:none}
+.dsFlocken circle{animation:dsFall 2.6s linear infinite}.dsFlocken circle:nth-child(2n){animation-delay:-1.3s}.dsFlocken circle:nth-child(3n){animation-delay:-.7s}
+@keyframes dsFall{0%{transform:translateY(-26px);opacity:0}25%{opacity:1}100%{transform:translateY(30px);opacity:0}}
 #startScreen{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(20,40,80,.35);cursor:pointer}
 #startScreen.hide{display:none}
 #startScreen .go{background:var(--red);color:#fff;border:.4cqw solid #fff;border-radius:3cqw;padding:1.6cqw 4cqw;font-size:4cqw;font-weight:700;box-shadow:0 .6cqw 1.5cqw rgba(0,0,0,.35);animation:pulse 1.4s ease-in-out infinite}
@@ -504,14 +518,22 @@ body.test #testBanner{display:none}
       <circle cx="-9.8" cy="-46.3" r="1.2" fill="#fff"/><circle cx="12.2" cy="-46.3" r="1.2" fill="#fff"/></g>
     <g class="eyesHappy" stroke="#2b1a0c" stroke-width="3" fill="none" stroke-linecap="round"><path d="M-16,-44 Q-11,-50 -6,-44"/><path d="M6,-44 Q11,-50 16,-44"/></g>
     <!-- große Wichtelnase -->
-    <ellipse cx="0" cy="-33" rx="13" ry="11" fill="#e8907f"/>
-    <ellipse cx="-4" cy="-37" rx="4" ry="3" fill="#fff" opacity=".35"/>
+    <g class="eyesNase"><ellipse cx="0" cy="-33" rx="13" ry="11" fill="#e8907f"/>
+    <ellipse cx="-4" cy="-37" rx="4" ry="3" fill="#fff" opacity=".35"/></g>
     <!-- Zipfelmütze, tief ins Gesicht gezogen -->
     <path d="M-39,-50 C-42,-100 -22,-150 18,-166 C50,-178 80,-162 82,-128 C84,-110 78,-96 72,-86 C67,-108 58,-126 42,-127 C32,-108 35,-80 39,-50 Z" fill="#c23b2f"/>
     <path d="M-28,-80 C-24,-112 -6,-140 20,-152 M-12,-62 C-8,-100 8,-132 34,-146" stroke="#a52f26" stroke-width="2.5" fill="none" opacity=".7"/>
     <rect x="-41" y="-60" width="82" height="13" rx="5" fill="#a52f26"/>
     <path d="M-34,-59 v11 M-26,-59 v11 M-18,-59 v11 M-10,-59 v11 M-2,-59 v11 M6,-59 v11 M14,-59 v11 M22,-59 v11 M30,-59 v11" stroke="#8c261f" stroke-width="2"/>
     <g class="browUp" stroke="#8f7a66" stroke-width="2.5" stroke-linecap="round"><path d="M6,-53 L16,-56"/></g>
+    <g class="sad">
+     <circle cx="-13" cy="-40" r="7.5" fill="#fff" stroke="#b98f74" stroke-width="1"/><circle cx="13" cy="-40" r="7.5" fill="#fff" stroke="#b98f74" stroke-width="1"/>
+     <circle cx="-12" cy="-37.5" r="4.6" fill="#2b1a0c"/><circle cx="14" cy="-37.5" r="4.6" fill="#2b1a0c"/><circle cx="-10.4" cy="-39.6" r="1.6" fill="#fff"/><circle cx="15.6" cy="-39.6" r="1.6" fill="#fff"/>
+     <path d="M-25,-46 L-7,-54 M25,-46 L7,-54" stroke="#fffaf0" stroke-width="5.5" stroke-linecap="round"/>
+     <path d="M-8,-9 Q0,-18 8,-9" stroke="#7a3b2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <ellipse cx="0" cy="-27" rx="11" ry="8.5" fill="#e8907f"/><ellipse cx="-3.5" cy="-30" rx="3.5" ry="2.3" fill="#fff" opacity=".35"/>
+     <g fill="#5fb4ee" stroke="#2f7fbd" stroke-width="1"><path class="traene" d="M-20,-32 q-6,9 0,12 q6,-3 0,-12z"/><path class="traene b" d="M21,-32 q-6,9 0,12 q6,-3 0,-12z"/></g>
+    </g>
     <!-- Glöckchen an der Zipfelspitze -->
     <path d="M66,-90 Q72,-100 78,-90 L80,-80 L64,-80 Z" fill="#e2b53e" stroke="#a97f18" stroke-width="1.5"/>
     <circle cx="72" cy="-78" r="2.5" fill="#a97f18"/>
@@ -528,6 +550,19 @@ body.test #testBanner{display:none}
   </div>
 
   <div id="startScreen"><button class="go" type="button">🎄 Los geht's, Laura!</button><div class="sub" id="startSub">Ole wartet schon im Wichtelhaus</div></div>
+<!-- Dachschaden: zum Reparieren diesen Block löschen -->
+<svg id="dachschaden" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-label="Loch in Oles Dach">
+ <defs><clipPath id="dsLoch"><path d="M640,112 L676,124 L700,100 L738,116 L772,94 L806,114 L846,100 L880,122 L922,112 L952,134 L1002,130 L984,160 L1016,182 L976,196 L988,226 L940,240 L640,240 L604,222 L628,198 L590,176 L630,156 L612,132 Z"/></clipPath></defs>
+ <path d="M640,112 L676,124 L700,100 L738,116 L772,94 L806,114 L846,100 L880,122 L922,112 L952,134 L1002,130 L984,160 L1016,182 L976,196 L988,226 L940,240 L640,240 L604,222 L628,198 L590,176 L630,156 L612,132 Z" fill="#2c1a12" stroke="#7a1c18" stroke-width="10" stroke-linejoin="round"/><path d="M400,186 L424,194 L446,172 L470,186 L500,176 L494,202 L516,216 L484,226 L462,242 L440,228 L408,236 L412,212 L384,204 Z" fill="#2c1a12" stroke="#7a1c18" stroke-width="10" stroke-linejoin="round"/>
+ <g clip-path="url(#dsLoch)"><g fill="#8a5a30" stroke="#4d2f17" stroke-width="3"><rect x="672" y="80" width="21" height="180" transform="rotate(9 672 170)"/><rect x="760" y="80" width="21" height="180" transform="rotate(-5 760 170)"/><rect x="850" y="80" width="21" height="180" transform="rotate(6 850 170)"/><rect x="935" y="80" width="21" height="180" transform="rotate(-8 935 170)"/></g><path d="M580,236 Q660,196 740,216 Q830,190 900,214 Q960,200 1020,226 L1020,260 L580,260Z" fill="#f4f8fd"/></g>
+ <g fill="none" stroke="#f0877a" stroke-width="2.5" stroke-linejoin="round" opacity=".8"><path d="M640,112 L676,124 L700,100 L738,116 L772,94 L806,114 L846,100 L880,122 L922,112 L952,134 L1002,130 L984,160 L1016,182 L976,196 L988,226 L940,240 L640,240 L604,222 L628,198 L590,176 L630,156 L612,132 Z"/><path d="M400,186 L424,194 L446,172 L470,186 L500,176 L494,202 L516,216 L484,226 L462,242 L440,228 L408,236 L412,212 L384,204 Z"/></g>
+ <g fill="none" stroke="#5e1512" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M592,176 L562,166 L546,184 L520,172 L500,178"/><path d="M562,166 L556,142 L536,132"/><path d="M1014,182 L1040,192 L1058,180 L1090,200 L1116,192"/><path d="M1058,180 L1052,160"/><path d="M386,204 L360,196 L344,210 L318,204"/><path d="M772,94 L764,74 L780,60"/></g>
+ <g transform="translate(730 160) rotate(11)"><rect x="-118.0" y="-14" width="236" height="28" rx="3" fill="#c8935a" stroke="#6b4220" stroke-width="4"/><path d="M-102.0,-5 Q0,-10 102.0,-4 M-98.0,5 Q0,1 98.0,6" stroke="#95632f" stroke-width="2" fill="none"/><circle cx="-106.0" cy="-6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="-106.0" cy="6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="106.0" cy="-6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="106.0" cy="6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/></g><g transform="translate(900 172) rotate(-15)"><rect x="-106.0" y="-14" width="212" height="28" rx="3" fill="#c8935a" stroke="#6b4220" stroke-width="4"/><path d="M-90.0,-5 Q0,-10 90.0,-4 M-86.0,5 Q0,1 86.0,6" stroke="#95632f" stroke-width="2" fill="none"/><circle cx="-94.0" cy="-6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="-94.0" cy="6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="94.0" cy="-6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="94.0" cy="6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/></g>
+ <g transform="translate(1120 240) rotate(30) scale(0.85)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(560 214) rotate(-28) scale(0.7)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#d8514a" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(1184 246) rotate(58) scale(0.6)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(350 256) rotate(-40) scale(0.6)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g>
+ <g transform="translate(1190 196) rotate(16)"><rect x="-42" y="-13" width="84" height="26" rx="13" fill="#f3c795" stroke="#b98552" stroke-width="3"/><rect x="-14" y="-13" width="28" height="26" fill="#fbe3c4"/><g fill="#b98552"><circle cx="-6" cy="-5" r="2"/><circle cx="6" cy="-5" r="2"/><circle cx="-6" cy="5" r="2"/><circle cx="6" cy="5" r="2"/></g></g>
+ <g><ellipse cx="740" cy="1002" rx="270" ry="13" fill="#a9c0dd" opacity=".6"/><g transform="translate(540 984) rotate(-18) scale(0.8)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(628 990) rotate(12) scale(0.75)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#d8514a" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(800 984) rotate(-8) scale(0.9)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(872 992) rotate(40) scale(0.7)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#d8514a" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(836 958) rotate(165) scale(0.7)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(714 992) rotate(-6)"><rect x="-48.0" y="-14" width="96" height="28" rx="3" fill="#c8935a" stroke="#6b4220" stroke-width="4"/><path d="M-32.0,-5 Q0,-10 32.0,-4 M-28.0,5 Q0,1 28.0,6" stroke="#95632f" stroke-width="2" fill="none"/><circle cx="-36.0" cy="-6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="-36.0" cy="6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="36.0" cy="-6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="36.0" cy="6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/></g><g transform="translate(950 994) rotate(70) scale(0.5)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g></g>
+ <g fill="#fff" class="dsFlocken"><circle cx="660" cy="150" r="5"/><circle cx="715" cy="170" r="4"/><circle cx="790" cy="140" r="5"/><circle cx="830" cy="180" r="4"/><circle cx="900" cy="150" r="5"/><circle cx="950" cy="175" r="4"/><circle cx="745" cy="200" r="4"/><circle cx="450" cy="205" r="4"/></g>
+</svg>
 <svg id="fassadenSchild" viewBox="0 0 1536 1024" preserveAspectRatio="none">
   <defs><linearGradient id="holz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d09a60"/><stop offset=".5" stop-color="#b8804a"/><stop offset="1" stop-color="#9c6634"/></linearGradient></defs>
   <g stroke="#6b4a2b" stroke-width="3"><line x1="520" y1="212" x2="535" y2="244"/><line x1="1000" y1="212" x2="985" y2="244"/></g>
@@ -2143,7 +2178,7 @@ S.settings.music=true;S.settings.sound=true;save();
 buildKeypad();buildDoors();initParent();bauPruefen();
 sterneBauen();himmel();dekoZeigen();setInterval(dekoZeigen,60e3);wetterLaden();setInterval(()=>{himmel();wetterLaden()},5*60e3);setTimeout(schlitten,8000);
 if(document.body.classList.contains('bau')){$('#startScreen').classList.add('hide');setTimeout(()=>ole('confused',homeText(),2600),600)}
-$('#startScreen').onclick=()=>{$('#startScreen').classList.add('hide');audioUnlock();setTimeout(()=>ole(bauPhase?'confused':'happy',bauPhase?homeText():'Hallo Laura! Schön, dass du da bist!',2600),150)};
+$('#startScreen').onclick=()=>{$('#startScreen').classList.add('hide');audioUnlock();setTimeout(()=>ole(null,bauPhase?homeText():'Schnief … Hallo Laura. RUMS hat es gemacht, und jetzt ist mein Dach kaputt. Es schneit rein! Bitte ganz sanft tippen, ja?',2600),150)};
 $('#musicBtn').onclick=e=>{e.stopPropagation();setMusic(!S.settings.music)};$('#musicBtn').classList.toggle('off',!S.settings.music);$('#musicBtn').textContent=S.settings.music?'🎵':'🔇';
 ole(null,homeText());
 setTimeout(()=>ole('happy',null),600);
@@ -2162,7 +2197,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261207224704';
+  var BUILD = '20261219230310';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

@@ -961,9 +961,9 @@ function bauPruefen(){
 }
 setInterval(()=>{bauPruefen();if(bauPhase&&!session&&!painting&&!$('#parent').classList.contains('show'))ole('happy',bauI++%2?(s=>typeof s==='function'?s():s)(BAU_SPRUECHE[bauI%BAU_SPRUECHE.length]):homeText(),1200)},25000);
 
-/* ================= Dachreparatur: 20.12. bis 21.12. früh ================= */
+/* ================= Dachreparatur: 20.12. bis 21.12., 16 Uhr ================= */
 /* Ausprobieren: ?dach=0 … 100 an die Adresse hängen */
-const DACH_AB=new Date(2026,11,20,10,0).getTime(),DACH_BIS=new Date(2026,11,21,6,0).getTime();
+const DACH_AB=new Date(2026,11,20,10,0).getTime(),DACH_BIS=new Date(2026,11,21,16,0).getTime();
 let dachP=-1,dachI=0,dachAnim=false;const DB={};
 function dachStand(){
   const q=parseInt(QP.get('dach'));if(q>=0)return Math.min(100,q);
@@ -1035,7 +1035,7 @@ function dachSetzen(){
   document.querySelectorAll('.dnTeil').forEach(g=>{const x=+g.dataset.x;g.style.display=p>=100||x<f-30||x>1060&&p>(x-1000)/6?'':'none'});
   document.querySelectorAll('.dnAb').forEach(g=>g.style.display=p>=+g.dataset.p?'':'none');
   $('#dbBalken').setAttribute('width',Math.max(24,266*p/100).toFixed(0));$('#dbProz').textContent=`${p} % fertig`;
-  $('#dbWann').textContent=nowDate().getDate()===21?'Heute früh ist es fertig!':'Morgen früh ist es fertig!';
+  $('#dbWann').textContent=nowDate().getDate()===21?'Fertig heute um 16 Uhr':'Fertig morgen um 16 Uhr';
   if(!dachAnim){dachAnim=true;requestAnimationFrame(dachRahmen)}
   if(!baut&&vorher>=0){dachTonStop();if(!session&&!painting)ole('happy',dachText(),4000)}
 }
@@ -1071,13 +1071,14 @@ function dachTonStart(){
   }catch(e){}
 }
 function dachTonStop(){if(!dachTon.timer)return;clearInterval(dachTon.timer);dachTon.timer=null;try{bau.gain.gain.setValueAtTime(0,ac().currentTime)}catch(e){}}
-const DACH_SPRUECHE=['Klopf, klopf, klopf! Hörst du meine Freunde hämmern, Laura?',()=>`Schau aufs Schild: Mein Dach ist schon zu ${dachP} % fertig!`,'Für jeden Nagel gibt es einen Keks. Darum sind die Wichtel so schnell!','Die neuen Ziegel bekommen goldene Ränder, Herzen und Sterne!','Psst, einer sitzt oben neben dem Kamin und nascht nur Kekse!','Die Wichtel arbeiten die ganze Nacht. Morgen früh gibt es eine Überraschung!'];
+const DACH_SPRUECHE=['Klopf, klopf, klopf! Hörst du meine Freunde hämmern, Laura?',()=>`Schau aufs Schild: Mein Dach ist schon zu ${dachP} % fertig!`,'Für jeden Nagel gibt es einen Keks. Darum sind die Wichtel so schnell!','Die neuen Ziegel bekommen goldene Ränder, Herzen und Sterne!','Psst, einer sitzt oben neben dem Kamin und nascht nur Kekse!',()=>nowDate().getDate()===21?'Heute um 16 Uhr ist mein Dach fertig. Dann gibt es eine Überraschung!':'Die Wichtel arbeiten die ganze Nacht. Morgen um 16 Uhr ist mein Dach fertig!'];
 function dachText(){
   if(dachP>=100)return 'Juhu, Laura! Mein Dach ist fertig, und es ist sogar schöner als vorher! Siehst du mein neues Fenster und den goldenen Stern?';
+  if(nowDate().getDate()===21)return 'Hallo Laura! Die Wichtel haben die ganze Nacht gehämmert. Heute um 16 Uhr ist mein Dach fertig! Ich bin schon so gespannt!';
   return 'Juhu, Laura! Schau mal aufs Dach: Die Wichtel sind schon da! So schnell waren Nägel und Kekse organisiert. Ich freue mich so!';
 }
-/* Am 20. und 21. Dezember erzählt Ole vom Dach, danach grüßt er wieder normal */
-function dachThema(){const d=nowDate();return dachP>=0&&!bauPhase&&(dachP<100||QP.get('dach')!=null||d.getMonth()===11&&d.getDate()===21)}
+/* Vom 20. bis 22. Dezember erzählt Ole vom Dach, danach grüßt er wieder normal */
+function dachThema(){const d=nowDate();return dachP>=0&&!bauPhase&&(dachP<100||QP.get('dach')!=null||d.getMonth()===11&&(d.getDate()===21||d.getDate()===22))}
 setInterval(()=>{dachSetzen();
   if(dachThema()&&!session&&!painting&&$('#startScreen').classList.contains('hide')&&!$('#parent').classList.contains('show')){
     const s=DACH_SPRUECHE[(dachI>>1)%DACH_SPRUECHE.length];
@@ -2302,7 +2303,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261220102333';
+  var BUILD = '20261220102919';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

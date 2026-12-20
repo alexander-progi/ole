@@ -69,16 +69,6 @@ button{font-family:inherit;color:inherit}
 .stars path{animation:twinkle .5s ease-in-out infinite alternate}
 .stars path:nth-child(2){animation-delay:.15s}.stars path:nth-child(3){animation-delay:.3s}
 @keyframes twinkle{to{opacity:.3}}
-/* Ole ist traurig, solange das Dach kaputt ist (nur vor dem Haus, nicht bei den Aufgaben) */
-.sad{display:none}
-#task:not(.show)~#ole:not(.happy):not(.trick) .sad{display:inline}
-#task:not(.show)~#ole:not(.happy):not(.trick) :is(.eyesNase,.mouthSmile,.mouthWavy,.eyesNormal,.browUp,.qmark){display:none}
-#task:not(.show)~#ole:not(.happy):not(.trick) .headTilt{transform:rotate(-9deg) translateY(5px)}
-#task:not(.show)~#ole:not(.happy):not(.trick) .armL{transform:rotate(3deg)}
-#task:not(.show)~#ole:not(.happy):not(.trick) .armR{transform:rotate(-3deg);animation:none}
-#task:not(.show)~#ole:not(.happy):not(.trick) .bob{animation-duration:4.5s}
-.traene{animation:traene 2.4s ease-in infinite}.traene.b{animation-delay:-1.2s}
-@keyframes traene{0%{transform:translateY(-3px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(34px);opacity:0}}
 .qmark{animation:qm .6s ease-in-out infinite alternate}
 @keyframes qm{to{transform:translateY(-6px)}}
 
@@ -267,7 +257,10 @@ body.bau .door{pointer-events:none}
 #fassadenSchild{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
 #task.show~#fassadenSchild{display:none}
 #dachschaden{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-#task.show~#dachschaden{display:none}
+#dachschaden{display:none}body.dachbau #dachschaden{display:block}body.dachbau #task.show~#dachschaden{display:none}
+#dachneu{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#dachbau{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;display:none}
+body.dachbau #dachbau{display:block}body.dachbau #task.show~#dachbau{display:none}
 .dsFlocken circle{animation:dsFall 2.6s linear infinite}.dsFlocken circle:nth-child(2n){animation-delay:-1.3s}.dsFlocken circle:nth-child(3n){animation-delay:-.7s}
 @keyframes dsFall{0%{transform:translateY(-26px);opacity:0}25%{opacity:1}100%{transform:translateY(30px);opacity:0}}
 #startScreen{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(20,40,80,.35);cursor:pointer}
@@ -526,14 +519,6 @@ body.test #testBanner{display:none}
     <rect x="-41" y="-60" width="82" height="13" rx="5" fill="#a52f26"/>
     <path d="M-34,-59 v11 M-26,-59 v11 M-18,-59 v11 M-10,-59 v11 M-2,-59 v11 M6,-59 v11 M14,-59 v11 M22,-59 v11 M30,-59 v11" stroke="#8c261f" stroke-width="2"/>
     <g class="browUp" stroke="#8f7a66" stroke-width="2.5" stroke-linecap="round"><path d="M6,-53 L16,-56"/></g>
-    <g class="sad">
-     <circle cx="-13" cy="-40" r="7.5" fill="#fff" stroke="#b98f74" stroke-width="1"/><circle cx="13" cy="-40" r="7.5" fill="#fff" stroke="#b98f74" stroke-width="1"/>
-     <circle cx="-12" cy="-37.5" r="4.6" fill="#2b1a0c"/><circle cx="14" cy="-37.5" r="4.6" fill="#2b1a0c"/><circle cx="-10.4" cy="-39.6" r="1.6" fill="#fff"/><circle cx="15.6" cy="-39.6" r="1.6" fill="#fff"/>
-     <path d="M-25,-46 L-7,-54 M25,-46 L7,-54" stroke="#fffaf0" stroke-width="5.5" stroke-linecap="round"/>
-     <path d="M-8,-9 Q0,-18 8,-9" stroke="#7a3b2e" stroke-width="3" fill="none" stroke-linecap="round"/>
-     <ellipse cx="0" cy="-27" rx="11" ry="8.5" fill="#e8907f"/><ellipse cx="-3.5" cy="-30" rx="3.5" ry="2.3" fill="#fff" opacity=".35"/>
-     <g fill="#5fb4ee" stroke="#2f7fbd" stroke-width="1"><path class="traene" d="M-20,-32 q-6,9 0,12 q6,-3 0,-12z"/><path class="traene b" d="M21,-32 q-6,9 0,12 q6,-3 0,-12z"/></g>
-    </g>
     <!-- Glöckchen an der Zipfelspitze -->
     <path d="M66,-90 Q72,-100 78,-90 L80,-80 L64,-80 Z" fill="#e2b53e" stroke="#a97f18" stroke-width="1.5"/>
     <circle cx="72" cy="-78" r="2.5" fill="#a97f18"/>
@@ -550,19 +535,15 @@ body.test #testBanner{display:none}
   </div>
 
   <div id="startScreen"><button class="go" type="button">🎄 Los geht's, Laura!</button><div class="sub" id="startSub">Ole wartet schon im Wichtelhaus</div></div>
-<!-- Dachschaden: zum Reparieren diesen Block löschen -->
+<!-- Dachreparatur 20./21. Dezember: das Loch wird von links nach rechts kleiner, das neue Dach bleibt danach -->
 <svg id="dachschaden" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-label="Loch in Oles Dach">
- <defs><clipPath id="dsLoch"><path d="M640,112 L676,124 L700,100 L738,116 L772,94 L806,114 L846,100 L880,122 L922,112 L952,134 L1002,130 L984,160 L1016,182 L976,196 L988,226 L940,240 L640,240 L604,222 L628,198 L590,176 L630,156 L612,132 Z"/></clipPath></defs>
- <path d="M640,112 L676,124 L700,100 L738,116 L772,94 L806,114 L846,100 L880,122 L922,112 L952,134 L1002,130 L984,160 L1016,182 L976,196 L988,226 L940,240 L640,240 L604,222 L628,198 L590,176 L630,156 L612,132 Z" fill="#2c1a12" stroke="#7a1c18" stroke-width="10" stroke-linejoin="round"/><path d="M400,186 L424,194 L446,172 L470,186 L500,176 L494,202 L516,216 L484,226 L462,242 L440,228 L408,236 L412,212 L384,204 Z" fill="#2c1a12" stroke="#7a1c18" stroke-width="10" stroke-linejoin="round"/>
- <g clip-path="url(#dsLoch)"><g fill="#8a5a30" stroke="#4d2f17" stroke-width="3"><rect x="672" y="80" width="21" height="180" transform="rotate(9 672 170)"/><rect x="760" y="80" width="21" height="180" transform="rotate(-5 760 170)"/><rect x="850" y="80" width="21" height="180" transform="rotate(6 850 170)"/><rect x="935" y="80" width="21" height="180" transform="rotate(-8 935 170)"/></g><path d="M580,236 Q660,196 740,216 Q830,190 900,214 Q960,200 1020,226 L1020,260 L580,260Z" fill="#f4f8fd"/></g>
- <g fill="none" stroke="#f0877a" stroke-width="2.5" stroke-linejoin="round" opacity=".8"><path d="M640,112 L676,124 L700,100 L738,116 L772,94 L806,114 L846,100 L880,122 L922,112 L952,134 L1002,130 L984,160 L1016,182 L976,196 L988,226 L940,240 L640,240 L604,222 L628,198 L590,176 L630,156 L612,132 Z"/><path d="M400,186 L424,194 L446,172 L470,186 L500,176 L494,202 L516,216 L484,226 L462,242 L440,228 L408,236 L412,212 L384,204 Z"/></g>
- <g fill="none" stroke="#5e1512" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M592,176 L562,166 L546,184 L520,172 L500,178"/><path d="M562,166 L556,142 L536,132"/><path d="M1014,182 L1040,192 L1058,180 L1090,200 L1116,192"/><path d="M1058,180 L1052,160"/><path d="M386,204 L360,196 L344,210 L318,204"/><path d="M772,94 L764,74 L780,60"/></g>
- <g transform="translate(730 160) rotate(11)"><rect x="-118.0" y="-14" width="236" height="28" rx="3" fill="#c8935a" stroke="#6b4220" stroke-width="4"/><path d="M-102.0,-5 Q0,-10 102.0,-4 M-98.0,5 Q0,1 98.0,6" stroke="#95632f" stroke-width="2" fill="none"/><circle cx="-106.0" cy="-6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="-106.0" cy="6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="106.0" cy="-6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="106.0" cy="6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/></g><g transform="translate(900 172) rotate(-15)"><rect x="-106.0" y="-14" width="212" height="28" rx="3" fill="#c8935a" stroke="#6b4220" stroke-width="4"/><path d="M-90.0,-5 Q0,-10 90.0,-4 M-86.0,5 Q0,1 86.0,6" stroke="#95632f" stroke-width="2" fill="none"/><circle cx="-94.0" cy="-6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="-94.0" cy="6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="94.0" cy="-6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="94.0" cy="6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/></g>
- <g transform="translate(1120 240) rotate(30) scale(0.85)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(560 214) rotate(-28) scale(0.7)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#d8514a" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(1184 246) rotate(58) scale(0.6)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(350 256) rotate(-40) scale(0.6)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g>
- <g transform="translate(1190 196) rotate(16)"><rect x="-42" y="-13" width="84" height="26" rx="13" fill="#f3c795" stroke="#b98552" stroke-width="3"/><rect x="-14" y="-13" width="28" height="26" fill="#fbe3c4"/><g fill="#b98552"><circle cx="-6" cy="-5" r="2"/><circle cx="6" cy="-5" r="2"/><circle cx="-6" cy="5" r="2"/><circle cx="6" cy="5" r="2"/></g></g>
- <g><ellipse cx="740" cy="1002" rx="270" ry="13" fill="#a9c0dd" opacity=".6"/><g transform="translate(540 984) rotate(-18) scale(0.8)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(628 990) rotate(12) scale(0.75)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#d8514a" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(800 984) rotate(-8) scale(0.9)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(872 992) rotate(40) scale(0.7)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#d8514a" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(836 958) rotate(165) scale(0.7)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(714 992) rotate(-6)"><rect x="-48.0" y="-14" width="96" height="28" rx="3" fill="#c8935a" stroke="#6b4220" stroke-width="4"/><path d="M-32.0,-5 Q0,-10 32.0,-4 M-28.0,5 Q0,1 28.0,6" stroke="#95632f" stroke-width="2" fill="none"/><circle cx="-36.0" cy="-6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="-36.0" cy="6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="36.0" cy="-6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/><circle cx="36.0" cy="6" r="4" fill="#777" stroke="#3b2a20" stroke-width="1.5"/></g><g transform="translate(950 994) rotate(70) scale(0.5)"><path d="M-36,-28 L34,-30 L40,10 Q28,34 0,35 Q-30,33 -41,10Z" fill="#8e1f1c"/><path d="M-36,-30 L34,-32 L40,4 Q28,27 0,28 Q-30,26 -41,4Z" fill="#cf3f36" stroke="#8e2a22" stroke-width="3"/><path d="M-22,-18 Q-6,-12 8,-19 M-18,4 Q0,12 20,2" stroke="#ef8072" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g></g>
- <g fill="#fff" class="dsFlocken"><circle cx="660" cy="150" r="5"/><circle cx="715" cy="170" r="4"/><circle cx="790" cy="140" r="5"/><circle cx="830" cy="180" r="4"/><circle cx="900" cy="150" r="5"/><circle cx="950" cy="175" r="4"/><circle cx="745" cy="200" r="4"/><circle cx="450" cy="205" r="4"/></g>
+ <defs><clipPath id="dsLoch"><path d="M640,112 L676,124 L700,100 L738,116 L772,94 L806,114 L846,100 L880,122 L922,112 L952,134 L1002,130 L984,160 L1016,182 L976,196 L988,226 L940,240 L640,240 L604,222 L628,198 L590,176 L630,156 L612,132 Z M400,186 L424,194 L446,172 L470,186 L500,176 L494,202 L516,216 L484,226 L462,242 L440,228 L408,236 L412,212 L384,204 Z"/></clipPath><clipPath id="dsRest"><path id="dsFront" d=""/></clipPath></defs>
+ <g clip-path="url(#dsRest)"><path d="M640,112 L676,124 L700,100 L738,116 L772,94 L806,114 L846,100 L880,122 L922,112 L952,134 L1002,130 L984,160 L1016,182 L976,196 L988,226 L940,240 L640,240 L604,222 L628,198 L590,176 L630,156 L612,132 Z M400,186 L424,194 L446,172 L470,186 L500,176 L494,202 L516,216 L484,226 L462,242 L440,228 L408,236 L412,212 L384,204 Z" fill="#2c1a12" stroke="#7a1c18" stroke-width="10" stroke-linejoin="round"/>
+ <g clip-path="url(#dsLoch)"><g fill="#8a5a30" stroke="#4d2f17" stroke-width="3"><rect x="672" y="80" width="21" height="180" transform="rotate(9 672 170)"/><rect x="760" y="80" width="21" height="180" transform="rotate(-5 760 170)"/><rect x="850" y="80" width="21" height="180" transform="rotate(6 850 170)"/><rect x="935" y="80" width="21" height="180" transform="rotate(-8 935 170)"/></g><g fill="#fff" class="dsFlocken"><circle cx="660" cy="150" r="5"/><circle cx="715" cy="170" r="4"/><circle cx="790" cy="140" r="5"/><circle cx="830" cy="180" r="4"/><circle cx="900" cy="150" r="5"/><circle cx="950" cy="175" r="4"/><circle cx="745" cy="200" r="4"/><circle cx="450" cy="205" r="4"/></g></g></g>
+ <g clip-path="url(#dsLoch)"><path id="dsKante" d="" fill="none" stroke="#a3241e" stroke-width="9" stroke-linejoin="round"/></g>
 </svg>
+<svg id="dachneu" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-label="Oles neues Dach"></svg>
+<svg id="dachbau" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-label="Wichtel reparieren das Dach"></svg>
 <svg id="fassadenSchild" viewBox="0 0 1536 1024" preserveAspectRatio="none">
   <defs><linearGradient id="holz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d09a60"/><stop offset=".5" stop-color="#b8804a"/><stop offset="1" stop-color="#9c6634"/></linearGradient></defs>
   <g stroke="#6b4a2b" stroke-width="3"><line x1="520" y1="212" x2="535" y2="244"/><line x1="1000" y1="212" x2="985" y2="244"/></g>
@@ -847,6 +828,7 @@ function musicTick(){
   }
 }
 function musicStart(){
+  try{dachTonStart()}catch(e){}
   if(typeof bauPhase!=='undefined'&&bauPhase){bauStart();return}
   if(music.on||!S.settings.music||session)return;
   try{const a=ac();if(a.state!=='running')return;
@@ -856,6 +838,7 @@ function musicStart(){
   }catch(e){}
 }
 function musicStop(){
+  try{dachTonStop()}catch(e){}
   try{bauStop()}catch(e){}
   if(!music.on)return;music.on=false;clearInterval(music.timer);
   try{const a=ac();music.gain.gain.cancelScheduledValues(a.currentTime);music.gain.gain.setValueAtTime(music.gain.gain.value||.16,a.currentTime);music.gain.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.4)}catch(e){}
@@ -978,6 +961,128 @@ function bauPruefen(){
   else document.querySelectorAll('#doors .door').forEach(d=>d.style.visibility='');
 }
 setInterval(()=>{bauPruefen();if(bauPhase&&!session&&!painting&&!$('#parent').classList.contains('show'))ole('happy',bauI++%2?(s=>typeof s==='function'?s():s)(BAU_SPRUECHE[bauI%BAU_SPRUECHE.length]):homeText(),1200)},25000);
+
+/* ================= Dachreparatur: 20.12. bis 21.12. früh ================= */
+/* Ausprobieren: ?dach=0 … 100 an die Adresse hängen */
+const DACH_AB=new Date(2026,11,20,10,0).getTime(),DACH_BIS=new Date(2026,11,21,6,0).getTime();
+let dachP=-1,dachI=0,dachAnim=false;const DB={};
+function dachStand(){
+  const q=parseInt(QP.get('dach'));if(q>=0)return Math.min(100,q);
+  let z=nowDate().getTime();if(S.settings.testDate)z+=12*36e5;
+  if(z<DACH_AB)return -1;
+  return z>=DACH_BIS?100:Math.max(6,Math.min(99,Math.floor(100*(z-DACH_AB)/(DACH_BIS-DACH_AB))));
+}
+function dachWichtel(muetze,jacke,extra,mampf){return `<path d="M-14,-62 Q0,-104 16,-66 Z" fill="${muetze}" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="18" cy="-66" r="4" fill="#fff"/><rect x="-15" y="-66" width="30" height="6" rx="3" fill="#fff"/><circle cx="0" cy="-50" r="11" fill="#f3c9a6"/><circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/><path d="M-10,-45 Q0,-20 10,-45 Q0,-38 -10,-45Z" fill="#fff" stroke="#ddd"/><circle cx="0" cy="-47" r="3.5" fill="#e78f8f"/>${mampf?'<circle cx="-8" cy="-47" r="3" fill="#f0a9a0"/><circle cx="8" cy="-47" r="3" fill="#f0a9a0"/>':''}<path d="M-12,-36 L12,-36 L15,-8 L-15,-8 Z" fill="${jacke}" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><rect x="-15" y="-20" width="30" height="4" fill="#8b5a2b"/><rect x="-10" y="-8" width="7" height="10" fill="#5a3b22"/><rect x="3" y="-8" width="7" height="10" fill="#5a3b22"/><ellipse cx="-8" cy="3" rx="7" ry="3" fill="#3b2a1a"/><ellipse cx="8" cy="3" rx="7" ry="3" fill="#3b2a1a"/>${extra||''}`}
+const dachKeks=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#d99a52" stroke="#8a5526" stroke-width="${(r*.16).toFixed(1)}"/>`+[[-.4,-.3],[.35,-.4],[.05,.15],[-.35,.45],[.5,.35]].map(([a,b])=>`<circle cx="${(x+a*r).toFixed(1)}" cy="${(y+b*r).toFixed(1)}" r="${(r*.16).toFixed(1)}" fill="#4a2a14"/>`).join('');
+const dachZiegel=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M-18,-14 H18 V4 Q0,20 -18,4 Z" fill="#d8402f" stroke="#8e1f1c" stroke-width="2.5"/><path transform="translate(${x} ${y}) scale(${k})" d="M-18,4 Q0,20 18,4" fill="none" stroke="#f5c542" stroke-width="3"/>`;
+const dachHerz=(x,y,k,f)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0,9 C-14,-1 -10,-12 -4,-11 Q-1,-10 0,-6 Q1,-10 4,-11 C10,-12 14,-1 0,9Z" fill="${f}" stroke="#9a5a10" stroke-width=".9"/>`;
+const dachStern=(x,y,r,f)=>{let d='';for(let i=0;i<10;i++){const w=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;d+=(i?'L':'M')+(x+q*Math.cos(w)).toFixed(1)+','+(y+q*Math.sin(w)).toFixed(1)}return `<path d="${d}Z" fill="${f}" stroke="#9a5a10" stroke-width="1.2" stroke-linejoin="round"/>`};
+function dachZeichnen(){
+  /* Maße aus dem Wichtelhaus-Bild: X/Y rechnen den Dachausschnitt in Bildpunkte um */
+  const X=v=>200+v*.6,Y=v=>30+v*.6;
+  const bogen=[[330,262,440,305,523,232],[492,180,562,224,634,180],[634,182,712,232,794,180],[796,182,862,238,932,194],[932,198,1000,266,1068,232],[1070,236,1145,276,1218,236],[1220,238,1275,262,1330,240],[523,242,612,332,708,250],[706,256,785,326,865,276],[865,280,935,325,1010,258],[1272,272,1365,342,1458,284],[1475,282,1550,325,1625,292],[176,282,240,312,330,268],[1325,372,1400,402,1475,376],[208,374,300,412,395,366]];
+  let h='<g fill="none" stroke-linecap="round">';
+  bogen.forEach(([a,b,c,d,e,f])=>{const w=`M${X(a)},${Y(b)} Q${X(c)},${Y(d)} ${X(e)},${Y(f)}`;h+=`<g class="dnTeil" data-x="${X(c)}"><path d="${w}" stroke="#8a4b08" stroke-width="7.5"/><path d="${w}" stroke="#ffcf45" stroke-width="5"/><path d="${w}" stroke="#fff3b8" stroke-width="1.5"/></g>`});h+='</g>';
+  [[430,245,'h'],[562,168,'s'],[866,186,'s'],[1000,212,'h'],[1145,222,'s'],[610,262,'h'],[935,272,'h'],[1365,275,'h'],[1550,278,'s'],[300,345,'s'],[1400,350,'s']].forEach(([x,y,a])=>h+=`<g class="dnTeil" data-x="${X(x)}">${a==='h'?dachHerz(X(x),Y(y),1.25,'#fff6e0'):dachStern(X(x),Y(y),12,'#ffd75a')}</g>`);
+  /* Dachgaube mit leuchtendem Fenster */
+  h+=`<g class="dnAb" data-p="62"><path d="M684,206 V126 L750,72 L816,126 V206 Z" fill="#fbe6b4" stroke="#8a5a2b" stroke-width="4"/><circle cx="750" cy="152" r="50" fill="#ffd75a" opacity=".28"/><circle cx="750" cy="152" r="34" fill="#ffe27a" stroke="#7a4a20" stroke-width="7"/><path d="M750,120 V184 M718,152 H782" stroke="#7a4a20" stroke-width="5"/><path d="M724,136 Q732,126 742,124" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <path d="M660,138 L750,60 L840,138 L826,150 L750,86 L674,150 Z" fill="#d8402f" stroke="#8e1f1c" stroke-width="4" stroke-linejoin="round"/><path d="M660,134 Q664,116 690,104 Q722,66 750,50 Q780,66 810,104 Q836,116 842,134 Q826,132 812,120 Q798,116 788,102 Q770,92 750,74 Q732,92 712,102 Q702,116 688,120 Q676,132 660,134Z" fill="#fff" stroke="#b9cdea" stroke-width="2.5"/>${dachHerz(750,104,1.1,'#c8302c')}
+   <path d="M706,194 H794 L788,210 H712 Z" fill="#8a5a2b" stroke="#5a3515" stroke-width="2"/><g fill="#2e7d4f">${[716,732,748,764,780].map(x=>`<circle cx="${x}" cy="192" r="8"/>`).join('')}</g><g fill="#e02c2c">${[722,740,757,774].map(x=>`<circle cx="${x}" cy="190" r="4"/>`).join('')}</g></g>`;
+  /* Lichterkette unter dem Schnee und an den Dachseiten */
+  const kette=(pts,von)=>{let d='',l='';pts.forEach(([x,y],i)=>{if(!i){d=`M${x},${y}`;return}const[a,b]=pts[i-1];d+=` Q${(a+x)/2},${(b+y)/2+12} ${x},${y}`;const f=['#ff4d4d','#ffd23f','#4dc3ff','#6ee06e','#ff8ad1'];[.25,.5,.75,1].forEach((q,k)=>{const lx=a+(x-a)*q,ly=b+(y-b)*q+24*q*(1-q);l+=`<g class="dnLicht"><circle cx="${lx.toFixed(1)}" cy="${(ly+6).toFixed(1)}" r="10" fill="${f[(i*4+k)%5]}" opacity=".35"/><ellipse cx="${lx.toFixed(1)}" cy="${(ly+6).toFixed(1)}" rx="5" ry="6.5" fill="${f[(i*4+k)%5]}" stroke="rgba(0,0,0,.35)" stroke-width="1"/></g>`})});return `<g class="dnAb" data-p="${von}"><path d="${d}" fill="none" stroke="#2c5b38" stroke-width="3"/>${l}</g>`};
+  h+=kette([[362,166],[440,144],[500,116],[590,94],[672,108]],74)+kette([[828,122],[900,136],[970,150],[1030,154]],82);
+  /* goldener Stern als Wetterfahne */
+  h+=`<g class="dnAb" data-p="90"><path d="M930,120 V62" stroke="#8a5a10" stroke-width="5" stroke-linecap="round"/><g id="dnFahne"><path d="M896,74 H964" stroke="#e0a91f" stroke-width="5"/><path d="M964,64 L982,74 L964,84Z M896,74 l-12,-10 v20z" fill="#ffcf45" stroke="#9a5a10" stroke-width="1.5"/></g>${dachStern(930,40,26,'#ffd23f')}<path d="M910,122 Q930,106 950,122Z" fill="#fff" stroke="#b9cdea" stroke-width="2"/></g>`;
+  $('#dachneu').innerHTML=h;
+  /* ---- Baustelle mit Wichteln ---- */
+  const arm='stroke="#f3c9a6" stroke-width="5" stroke-linecap="round"';
+  const hammer=id=>`<g id="${id}"><line x1="11" y1="-27" x2="24" y2="-38" ${arm}/><line x1="22" y1="-36" x2="31" y2="-52" stroke="#6b4220" stroke-width="3.5"/><rect x="23" y="-60" width="17" height="9" rx="2" fill="#667"/></g>`;
+  const lat=(x,y)=>`<g transform="translate(${x} ${y})"><circle class="dbLicht" cx="0" cy="-16" r="62" fill="url(#dbSchein)" opacity="0"/><path d="M-9,0 H9 L7,-26 H-7Z" fill="#ffe27a" stroke="#4a3320" stroke-width="3"/><path d="M-6,-27 Q0,-40 6,-27" fill="none" stroke="#4a3320" stroke-width="3"/></g>`;
+  let b='<defs><radialGradient id="dbSchein"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".4" stop-color="#ffd75a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd75a" stop-opacity="0"/></radialGradient></defs>';
+  /* Leiter rechts neben der Hauswand */
+  b+='<g stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"><path d="M1312,990 L1306,262 M1352,990 L1346,262"/></g><g stroke="#a06a35" stroke-width="6">'+Array.from({length:17},(_,i)=>`<path d="M1308,${300+i*41} H1349"/>`).join('')+'</g>';
+  b+=`<g id="dbKletter">${dachWichtel('#8e44ad','#2a6fdb','<path d="M-12,-30 L-22,-46 M12,-30 L22,-46" '+arm+'/><ellipse cx="0" cy="-92" rx="26" ry="6" fill="#fff" stroke="#9ab" stroke-width="2"/>'+dachKeks(-12,-99,9)+dachKeks(10,-99,9)+dachKeks(-1,-108,9))}</g>`;
+  /* Seil mit Korb zwischen den Türchen */
+  b+='<line x1="438" y1="196" x2="438" y2="975" stroke="#6b5a40" stroke-width="3"/><circle cx="438" cy="198" r="10" fill="#777" stroke="#333" stroke-width="3"/>';
+  b+=`<g id="dbKorb"><path d="M-18,-4 L0,-30 L18,-4" fill="none" stroke="#6b5a40" stroke-width="3"/><g id="dbKorbA">${dachZiegel(-7,-8,.55)}${dachZiegel(8,-10,.55)}</g><g id="dbKorbB">${dachKeks(-8,-8,8)+dachKeks(8,-8,8)+dachKeks(0,-15,8)}</g><path d="M-20,-4 H20 L15,22 H-15Z" fill="#c99a5b" stroke="#7a5228" stroke-width="3"/><path d="M-18,5 H18 M-17,13 H17" stroke="#7a5228" stroke-width="2"/></g>`;
+  /* auf dem Dach */
+  b+=`<g transform="translate(352 208) scale(1.15)"><g id="dbSeil">${dachWichtel('#ff8c1a','#2e7d4f','<path d="M10,-30 L34,-34 M8,-24 L36,-26" '+arm+'/>')}</g></g>`;
+  b+=`<g id="dbTraeger"><g id="dbTraegerD"><g transform="scale(1.1)">${dachWichtel('#2e9d5b','#f2c14e','<path d="M-11,-30 L-15,-78 M11,-30 L15,-78" '+arm+'/>'+dachZiegel(0,-90,1.1))}</g></g></g>`;
+  b+=`<g id="dbVorn"><g transform="scale(1.25)"><g id="dbVornK">${dachWichtel('#2a6fdb','#c8302c',hammer('dbHammer'))}</g></g><g id="dbFunken" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"><path d="M52,-30 l10,-10 M56,-18 l14,0 M44,-36 l2,-14"/></g></g>`;
+  b+=`<g transform="translate(1186 220) scale(1.15)"><g id="dbMaler">${dachWichtel('#e5679b','#5aa0e6','<g id="dbPinsel"><line x1="-11" y1="-27" x2="-24" y2="-30" '+arm+'/><line x1="-22" y1="-32" x2="-32" y2="-14" stroke="#6b4220" stroke-width="3.5"/><path d="M-36,-14 l8,3 l-6,12 l-6,-4z" fill="#ffcf45" stroke="#9a5a10" stroke-width="1"/></g>')}</g><path d="M22,-16 H44 L41,3 H25Z" fill="#9ab" stroke="#456" stroke-width="2"/><ellipse cx="33" cy="-16" rx="11" ry="3.5" fill="#ffcf45"/></g>`;
+  /* Kekspause auf dem First */
+  b+=`<g transform="translate(990 138) scale(.92)"><g id="dbPause">${dachWichtel('#d62828','#8e44ad','<g id="dbKeksHand"><line x1="-11" y1="-28" x2="-20" y2="-38" '+arm+'/>'+dachKeks(-22,-44,9)+'</g>',true)}</g></g>`;
+  b+=lat(560,208)+lat(1110,214);
+  /* vor dem Haus: Nägel, Schild, Kekse */
+  b+=`<ellipse cx="760" cy="1004" rx="390" ry="13" fill="#a9c0dd" opacity=".6"/>`;
+  b+=`<g transform="translate(528 1000)"><g stroke="#8d99a6" stroke-width="5" stroke-linecap="round">${[[-28,-96],[-14,-108],[0,-100],[14,-110],[27,-97]].map(([x,y])=>`<path d="M${x*.8},-66 L${x},${y} m-7,0 h14"/>`).join('')}</g><path d="M-36,-74 H36 Q44,-36 34,0 H-34 Q-44,-36 -36,-74Z" fill="#b98245" stroke="#6b4220" stroke-width="4"/><path d="M-40,-52 H40 M-39,-18 H39" stroke="#667" stroke-width="6"/><rect x="-33" y="-46" width="66" height="23" rx="4" fill="#fff6e0"/><text x="0" y="-28" text-anchor="middle" font-size="19" font-weight="700" fill="#3b2a1a" font-family="Andika,sans-serif">Nägel</text></g>`;
+  b+=`<g id="dbSchild"><path d="M650,900 V1002 M870,900 V1002" stroke="#7a5228" stroke-width="12"/><rect x="604" y="846" width="312" height="132" rx="14" fill="#fdf3d0" stroke="#7a5228" stroke-width="6"/><text x="760" y="889" text-anchor="middle" font-size="34" font-weight="700" fill="#c8302c" font-family="Andika,sans-serif">Dachbaustelle</text><text id="dbWann" x="760" y="918" text-anchor="middle" font-size="21" font-weight="700" fill="#3b2a1a" font-family="Andika,sans-serif"></text><rect x="624" y="932" width="272" height="30" rx="15" fill="#fff" stroke="#7a5228" stroke-width="3"/><rect id="dbBalken" x="627" y="935" width="10" height="24" rx="12" fill="#7fd09c"/><text id="dbProz" x="760" y="954" text-anchor="middle" font-size="20" font-weight="700" fill="#3b2a1a" font-family="Andika,sans-serif"></text></g>`;
+  b+=`<g transform="translate(1010 1000)"><path d="M-34,0 L-30,-46 H30 L34,0Z" fill="#8a5a2b" stroke="#5a3515" stroke-width="4"/><ellipse cx="0" cy="-46" rx="32" ry="9" fill="#d9b27c" stroke="#5a3515" stroke-width="3"/><ellipse cx="0" cy="-54" rx="56" ry="11" fill="#fff" stroke="#8fa9c9" stroke-width="3"/>${[[-34,-64],[-12,-66],[12,-66],[34,-64],[-22,-80],[0,-82],[22,-80],[-10,-96],[11,-96]].map(([x,y])=>dachKeks(x,y,13)).join('')}</g>`;
+  b+=`<g transform="translate(1106 1002) scale(1.25)"><g id="dbNascher">${dachWichtel('#f2c14e','#2e9d5b','<g id="dbNaschHand"><line x1="-11" y1="-28" x2="-22" y2="-36" '+arm+'/>'+dachKeks(-25,-42,9)+'</g>',true)}</g></g>`;
+  $('#dachbau').innerHTML=b;
+  ['Kletter','Korb','KorbA','KorbB','Seil','Traeger','TraegerD','Vorn','VornK','Hammer','Funken','Maler','Pinsel','Pause','KeksHand','Schild','Nascher','NaschHand'].forEach(k=>DB[k]=document.getElementById('db'+k));
+  DB.fahne=document.getElementById('dnFahne');DB.lichter=[...document.querySelectorAll('.dnLicht')];DB.lat=[...document.querySelectorAll('.dbLicht')];
+}
+const dachFront=()=>384+650*Math.min(1,dachP/70);
+function dachSetzen(){
+  const p=dachStand();if(p===dachP)return;
+  const vorher=dachP;dachP=p;
+  if(p>=0&&!DB.Korb)dachZeichnen();
+  const baut=p>=0&&p<100;
+  $('#dachneu').style.display=p<0?'none':'';document.body.classList.toggle('dachbau',baut&&!bauPhase);
+  if(p<0)return;
+  const f=dachFront();let z=`M${f},60`;for(let i=1;i<=9;i++)z+=` L${f+(i%2?16:-8)},${60+i*22}`;
+  $('#dsKante').setAttribute('d',z);$('#dsFront').setAttribute('d',z+' L1100,258 L1100,60 Z');$('#dsKante').style.display=p<70?'':'none';
+  document.querySelectorAll('.dnTeil').forEach(g=>{const x=+g.dataset.x;g.style.display=p>=100||x<f-30||x>1060&&p>(x-1000)/6?'':'none'});
+  document.querySelectorAll('.dnAb').forEach(g=>g.style.display=p>=+g.dataset.p?'':'none');
+  $('#dbBalken').setAttribute('width',Math.max(24,266*p/100).toFixed(0));$('#dbProz').textContent=`${p} % fertig`;
+  $('#dbWann').textContent=nowDate().getDate()===21?'Heute früh ist es fertig!':'Morgen früh ist es fertig!';
+  if(!dachAnim){dachAnim=true;requestAnimationFrame(dachRahmen)}
+  if(!baut&&vorher>=0){dachTonStop();if(!session&&!painting)ole('happy',dachText(),4000)}
+}
+function dachRahmen(ts){
+  requestAnimationFrame(dachRahmen);
+  if(document.hidden||dachP<0)return;
+  const t=ts/1000,set=(k,v)=>DB[k]&&DB[k].setAttribute('transform',v),r=x=>x.toFixed(1),e=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
+  if(Math.floor(t*4)!==DB.tk){DB.tk=Math.floor(t*4);DB.lichter.forEach((g,i)=>g.setAttribute('opacity',(i+Math.floor(t*1.5))%3?1:.45));DB.lat.forEach(g=>g.setAttribute('opacity',(.9*sky.dark).toFixed(2)))}
+  DB.fahne&&DB.fahne.setAttribute('transform',`translate(930 0) scale(${r(Math.cos(Math.sin(t/3)*1.1)*10/10)||.1} 1) translate(-930 0)`);
+  if(dachP>=100||!document.body.classList.contains('dachbau')||$('#task').classList.contains('show'))return;
+  const f=dachFront(),fertig=dachP>=70,vx=fertig?640:Math.max(462,f-34),vy=fertig?198:200;
+  /* Hammer: dreimal klopfen, kurz schauen (2 s) – passend zum Klang */
+  const h=t%2,schlag=h<1.35?Math.abs(Math.sin(h/.45*Math.PI)):0,treffer=h<1.45&&((h%.45)<.09)&&h>.2;
+  set('Vorn',`translate(${r(vx)} ${vy})`);set('Hammer',`rotate(${r(52-62*schlag)} 11 -27)`);set('VornK',`translate(0 ${r(-2*schlag)})`);DB.Funken.setAttribute('opacity',treffer?1:0);
+  const zt=(t%8)/8,von=400,bis=Math.max(von+14,vx-62),x=zt<.42?von+(bis-von)*(zt/.42):zt<.5?bis:zt<.92?bis-(bis-von)*((zt-.5)/.42):von;
+  set('Traeger',`translate(${r(x)} ${r(204-3*Math.abs(sinus(t,.6)))})`);set('TraegerD',`scale(${zt>=.46&&zt<.96?-1:1} 1)`);
+  const k=(t%9)/9,ky=k<.1?950:k<.5?950-700*e((k-.1)/.4):k<.6?250:250+700*e((k-.6)/.4);set('Korb',`translate(438 ${r(ky)})`);
+  const wahl=Math.floor(t/9)%2;if(wahl!==DB.w){DB.w=wahl;DB.KorbA.style.display=wahl?'none':'';DB.KorbB.style.display=wahl?'':'none'}
+  set('Seil',`rotate(${r(-4+5*sinus(t,1.1))})`);
+  const l=(t%14)/14,ly=l<.45?985-650*l/.45:l<.55?335:l<1?335+650*(l-.55)/.45:985;set('Kletter',`translate(${r(1329+1.5*sinus(t,.8))} ${r(ly)}) rotate(${r(4*sinus(t,.8))}) scale(1.1)`);
+  set('Pinsel',`rotate(${r(16*sinus(t,1))} -11 -27)`);set('Maler',`translate(0 ${r(-1.5*Math.abs(sinus(t,1)))})`);
+  const mampf=(t%3)/3,mh=mampf<.5?-16*e(mampf*2):-16*e(2-mampf*2);set('KeksHand',`translate(${r(-mh*.7)} ${r(mh*.2)})`);set('Pause',`rotate(${r(3*sinus(t,2.2))})`);
+  const m2=((t+1.3)%2.4)/2.4,n2=m2<.5?e(m2*2):e(2-m2*2);set('NaschHand',`translate(${r(13*n2)} ${r(-3*n2)})`);set('Nascher',`translate(0 ${r(-7*Math.abs(sinus(t,1.4)))})`);
+}
+/* leises Klopfen zur Musik */
+let dachTon={timer:null,n:0};
+function dachTonStart(){
+  if(dachTon.timer||!(dachP>=0&&dachP<100)||bauPhase||!S.settings.music||session)return;
+  try{const a=ac();if(!bau.gain){bau.gain=a.createGain();bau.gain.connect(a.destination)}
+    const klopf=()=>{if(a.state!=='running'||document.hidden||session||painting)return;bau.gain.gain.setValueAtTime(.16,a.currentTime);
+      const rest=(2-(performance.now()/1000)%2)%2;[.45,.9,1.35].forEach(d=>bauGer(a.currentTime+rest+d,'hammer'));if(dachTon.n++%4===2)bauGer(a.currentTime+rest+1.7,'saege')};
+    klopf();dachTon.timer=setInterval(klopf,2000);
+  }catch(e){}
+}
+function dachTonStop(){if(!dachTon.timer)return;clearInterval(dachTon.timer);dachTon.timer=null;try{bau.gain.gain.setValueAtTime(0,ac().currentTime)}catch(e){}}
+const DACH_SPRUECHE=['Klopf, klopf, klopf! Hörst du meine Freunde hämmern, Laura?',()=>`Schau aufs Schild: Mein Dach ist schon zu ${dachP} % fertig!`,'Für jeden Nagel gibt es einen Keks. Darum sind die Wichtel so schnell!','Die neuen Ziegel bekommen goldene Ränder, Herzen und Sterne!','Psst, einer sitzt oben neben dem Kamin und nascht nur Kekse!','Die Wichtel arbeiten die ganze Nacht. Morgen früh gibt es eine Überraschung!'];
+function dachText(){
+  if(dachP>=100)return 'Juhu, Laura! Mein Dach ist fertig, und es ist sogar schöner als vorher! Siehst du mein neues Fenster und den goldenen Stern?';
+  return 'Juhu, Laura! Schau mal aufs Dach: Die Wichtel sind schon da! So schnell waren Nägel und Kekse organisiert. Ich freue mich so!';
+}
+/* Am 20. und 21. Dezember erzählt Ole vom Dach, danach grüßt er wieder normal */
+function dachThema(){const d=nowDate();return dachP>=0&&!bauPhase&&(dachP<100||QP.get('dach')!=null||d.getMonth()===11&&d.getDate()===21)}
+setInterval(()=>{dachSetzen();
+  if(dachThema()&&!session&&!painting&&$('#startScreen').classList.contains('hide')&&!$('#parent').classList.contains('show')){
+    const s=DACH_SPRUECHE[(dachI>>1)%DACH_SPRUECHE.length];
+    ole('happy',dachI++%2?homeText():dachP>=100?dachText():typeof s==='function'?s():s,1500)}},15000);
 /* ================= Himmel: Tageszeit, Wetter, Rentierschlitten ================= */
 /* Ausprobieren: ?zeit=nacht|morgen|tag|abend  und  ?wetter=schnee|regen|nebel|wolken|klar  an die Adresse hängen */
 const QP=new URLSearchParams(location.search);
@@ -2176,10 +2281,10 @@ if(TEST){document.body.classList.add('test');
   $('#tSkip').onclick=()=>{if(!session||session.busy)return;session.idx++;updateMini(true);startTask()};}
 if(/OleApp/.test(navigator.userAgent))$('#fs').style.display='none';
 S.settings.music=true;S.settings.sound=true;save();
-buildKeypad();buildDoors();initParent();bauPruefen();
+buildKeypad();buildDoors();initParent();bauPruefen();dachSetzen();
 sterneBauen();himmel();dekoZeigen();setInterval(dekoZeigen,60e3);wetterLaden();setInterval(()=>{himmel();wetterLaden()},5*60e3);setTimeout(schlitten,8000);
 if(document.body.classList.contains('bau')){$('#startScreen').classList.add('hide');setTimeout(()=>ole('confused',homeText(),2600),600)}
-$('#startScreen').onclick=()=>{$('#startScreen').classList.add('hide');audioUnlock();setTimeout(()=>ole(null,bauPhase?homeText():'Schnief … Hallo Laura. RUMS hat es gemacht, und jetzt ist mein Dach kaputt. Es schneit rein! Bitte ganz sanft tippen, ja?',2600),150)};
+$('#startScreen').onclick=()=>{$('#startScreen').classList.add('hide');audioUnlock();setTimeout(()=>ole(bauPhase?'confused':'happy',bauPhase?homeText():dachThema()?dachText():'Hallo Laura! Schön, dass du da bist!',dachThema()?5000:2600),150)};
 $('#musicBtn').onclick=e=>{e.stopPropagation();setMusic(!S.settings.music)};$('#musicBtn').classList.toggle('off',!S.settings.music);$('#musicBtn').textContent=S.settings.music?'🎵':'🔇';
 ole(null,homeText());
 setTimeout(()=>ole('happy',null),600);
@@ -2198,7 +2303,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261219230310';
+  var BUILD = '20261220102333';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

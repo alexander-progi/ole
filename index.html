@@ -426,6 +426,30 @@ body.beben #stage{animation:beben .5s linear}@keyframes beben{20%,60%{transform:
 .svWechsel{position:absolute;left:.8%;top:1.2%;z-index:29;border:.2cqw solid rgba(255,255,255,.75);border-radius:1.8cqw;background:rgba(20,29,76,.8);color:#fff;font:700 1.45cqw Andika,sans-serif;min-height:3.3cqw;padding:.2cqw 1.2cqw;cursor:pointer}
 #task.show~.svWechsel,body.fw .svWechsel,body.entwurf .svWechsel{display:none}
 
+/* ---------- Pflicht: ganz anmalen, dann Feuerwerk aussuchen ---------- */
+#finishBtn{display:none}
+#paintPic .fehlt{animation:fehlt .5s ease-in-out 4}
+@keyframes fehlt{50%{fill:#ffb3ec;stroke:#ff2fb3;stroke-width:4}}
+#paintDone.offen{background:#8d93ad;box-shadow:0 .35cqw 0 #646a85;font-size:1.8cqw}
+#paintDone:not(.offen){background:var(--green);box-shadow:0 .35cqw 0 #1d5233;font-size:1.9cqw}
+.rampe.malen .schild{fill:#3d3510}.rampe.malen svg>text{fill:#ffd84d}
+.rampe.malen .rakete{animation:weissglimm 1.4s ease-in-out infinite}@keyframes weissglimm{50%{opacity:.6}}
+.rampe .pinsel{animation:pinsel 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}@keyframes pinsel{50%{transform:rotate(18deg)}}
+#svWahl{position:absolute;inset:0;z-index:51;background:#0b1033;color:#fff;display:none;gap:2cqw;padding:2.2cqw 2.4cqw}
+#svWahl.show{display:flex}
+#svWahl .bild{flex:none;width:36cqw;display:flex;flex-direction:column;gap:1.2cqw}
+#svWahl canvas{width:36cqw;height:44cqw;border-radius:1.6cqw;background:linear-gradient(#060a26,#24347c);border:.35cqw solid #7f92c9;cursor:pointer}
+#svWahl .wahl{flex:1;display:flex;flex-direction:column;gap:.9cqw;justify-content:center}
+#svWahl h2{margin:0;font-size:2.6cqw;color:var(--gold);line-height:1.15}
+#svWahl h3{margin:.3cqw 0 0;font-size:1.7cqw}
+#svWahl .reihe{display:grid;grid-template-columns:repeat(5,1fr);gap:.7cqw}
+#svWahl .reihe.drei{grid-template-columns:repeat(3,1fr)}
+#svWahl .reihe button{border:.3cqw solid #46558c;border-radius:1.1cqw;background:#1b2660;color:#fff;font:700 1.35cqw Andika,sans-serif;padding:.45cqw .2cqw;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.2cqw;min-height:4.2cqw;justify-content:center}
+#svWahl .reihe button.an{border-color:var(--gold);background:#3a3a78;box-shadow:0 0 1cqw rgba(242,193,78,.6)}
+#svWahl .reihe svg{width:5.6cqw;height:5.6cqw}
+#svWahl .tupfen{display:flex;gap:.25cqw}#svWahl .tupfen i{width:1.3cqw;height:1.3cqw;border-radius:50%}
+#svWahl .bigbtn{align-self:stretch;font-size:2cqw;padding:.9cqw}#svWahl .bigbtn:disabled{background:#4a5170;box-shadow:none;color:#aab2d5}
+
 /* ---------- iPad ---------- */
 @supports (height:100dvh){html,body{height:100dvh}#stage{width:min(100vw,150dvh)}}
 #ipadDreh{display:none;position:fixed;inset:0;z-index:9999;background:#fdf3d0;color:var(--ink);
@@ -593,7 +617,7 @@ html,body{background:#141d4c}#fs{display:none!important}
       <div id="paintPic"></div>
       <div id="palette">
         <div id="swatches"></div>
-        <div class="ptip">Farbe antippen, dann eine Fläche antippen. So steht deine Rakete danach auf der Rampe.</div>
+        <div class="ptip">Farbe antippen, dann eine Fläche antippen. Mal deine ganze Rakete an, dann darf sie auf die Rampe!</div>
         <button class="bigbtn" id="paintDone">Fertig</button>
         <button class="tbtn" id="wallBtn">🖼️ Als iPad-Hintergrund</button>
         <button class="tbtn" id="redo" style="display:none">🔁 Noch mal rechnen</button>
@@ -684,7 +708,7 @@ html,body{background:#141d4c}#fs{display:none!important}
   <div id="fwHimmel"><svg viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff"><circle cx="83" cy="37" r="1.4" opacity="0.4"/><circle cx="480" cy="248" r="2.4" opacity="0.7"/><circle cx="877" cy="459" r="3.4" opacity="0.4"/><circle cx="1274" cy="670" r="1.9" opacity="0.7"/><circle cx="135" cy="181" r="2.9" opacity="0.4"/><circle cx="532" cy="392" r="1.4" opacity="0.7"/><circle cx="929" cy="603" r="2.4" opacity="0.4"/><circle cx="1326" cy="114" r="3.4" opacity="0.7"/><circle cx="187" cy="325" r="1.9" opacity="0.4"/><circle cx="584" cy="536" r="2.9" opacity="0.7"/><circle cx="981" cy="47" r="1.4" opacity="0.4"/><circle cx="1378" cy="258" r="2.4" opacity="0.7"/><circle cx="239" cy="469" r="3.4" opacity="0.4"/><circle cx="636" cy="680" r="1.9" opacity="0.7"/><circle cx="1033" cy="191" r="2.9" opacity="0.4"/><circle cx="1430" cy="402" r="1.4" opacity="0.7"/><circle cx="291" cy="613" r="2.4" opacity="0.4"/><circle cx="688" cy="124" r="3.4" opacity="0.7"/><circle cx="1085" cy="335" r="1.9" opacity="0.4"/><circle cx="1482" cy="546" r="2.9" opacity="0.7"/><circle cx="343" cy="57" r="1.4" opacity="0.4"/><circle cx="740" cy="268" r="2.4" opacity="0.7"/><circle cx="1137" cy="479" r="3.4" opacity="0.4"/><circle cx="1534" cy="690" r="1.9" opacity="0.7"/><circle cx="395" cy="201" r="2.9" opacity="0.4"/><circle cx="792" cy="412" r="1.4" opacity="0.7"/><circle cx="1189" cy="623" r="2.4" opacity="0.4"/><circle cx="50" cy="134" r="3.4" opacity="0.7"/><circle cx="447" cy="345" r="1.9" opacity="0.4"/><circle cx="844" cy="556" r="2.9" opacity="0.7"/><circle cx="1241" cy="67" r="1.4" opacity="0.4"/><circle cx="102" cy="278" r="2.4" opacity="0.7"/><circle cx="499" cy="489" r="3.4" opacity="0.4"/><circle cx="896" cy="0" r="1.9" opacity="0.7"/><circle cx="1293" cy="211" r="2.9" opacity="0.4"/><circle cx="154" cy="422" r="1.4" opacity="0.7"/><circle cx="551" cy="633" r="2.4" opacity="0.4"/><circle cx="948" cy="144" r="3.4" opacity="0.7"/><circle cx="1345" cy="355" r="1.9" opacity="0.4"/><circle cx="206" cy="566" r="2.9" opacity="0.7"/><circle cx="603" cy="77" r="1.4" opacity="0.4"/><circle cx="1000" cy="288" r="2.4" opacity="0.7"/><circle cx="1397" cy="499" r="3.4" opacity="0.4"/><circle cx="258" cy="10" r="1.9" opacity="0.7"/><circle cx="655" cy="221" r="2.9" opacity="0.4"/><circle cx="1052" cy="432" r="1.4" opacity="0.7"/><circle cx="1449" cy="643" r="2.4" opacity="0.4"/><circle cx="310" cy="154" r="3.4" opacity="0.7"/><circle cx="707" cy="365" r="1.9" opacity="0.4"/><circle cx="1104" cy="576" r="2.9" opacity="0.7"/><circle cx="1501" cy="87" r="1.4" opacity="0.4"/><circle cx="362" cy="298" r="2.4" opacity="0.7"/><circle cx="759" cy="509" r="3.4" opacity="0.4"/><circle cx="1156" cy="20" r="1.9" opacity="0.7"/><circle cx="17" cy="231" r="2.9" opacity="0.4"/><circle cx="414" cy="442" r="1.4" opacity="0.7"/><circle cx="811" cy="653" r="2.4" opacity="0.4"/><circle cx="1208" cy="164" r="3.4" opacity="0.7"/><circle cx="69" cy="375" r="1.9" opacity="0.4"/><circle cx="466" cy="586" r="2.9" opacity="0.7"/><circle cx="863" cy="97" r="1.4" opacity="0.4"/><circle cx="1260" cy="308" r="2.4" opacity="0.7"/><circle cx="121" cy="519" r="3.4" opacity="0.4"/><circle cx="518" cy="30" r="1.9" opacity="0.7"/><circle cx="915" cy="241" r="2.9" opacity="0.4"/><circle cx="1312" cy="452" r="1.4" opacity="0.7"/><circle cx="173" cy="663" r="2.4" opacity="0.4"/><circle cx="570" cy="174" r="3.4" opacity="0.7"/><circle cx="967" cy="385" r="1.9" opacity="0.4"/><circle cx="1364" cy="596" r="2.9" opacity="0.7"/></g><path d="M0,900 Q360,830 760,892 T1536,868 V1024 H0Z" fill="#aebbe0"/><path d="M0,950 Q420,908 820,944 T1536,926 V1024 H0Z" fill="#dfe6f7"/></svg></div>
   <canvas id="fw"></canvas><div id="fwZahl"></div><div id="fwText"></div>
   <div id="fwEnde"><button class="bigbtn" id="fwNoch">🎆 Noch mal</button><button class="bigbtn light" id="fwZu">Zum Wichtelhaus</button></div>
-  <div id="svListe"></div>
+  <div id="svListe"></div><div id="svWahl"></div>
   <button type="button" class="svWechsel" onclick="location.href='kalender.html'">🎄 Meine 24 Bilder</button>
   <div id="testBanner"></div>
   <button id="fs" title="Vollbild">⛶</button>
@@ -743,11 +767,11 @@ const LS=TEST?'oleSilvester.test':'oleSilvester.v1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ================= Speicher ================= */
-function defState(){return{done:{},auftrag:{},bilder:{},settings:{sound:true,music:true,weather:true,catchUp:false,testDate:null,perDay:null},custom:{tage:{},nachrichten:{}}}}
+function defState(){return{done:{},auftrag:{},form:{},bilder:{},settings:{sound:true,music:true,weather:true,catchUp:false,testDate:null,perDay:null},custom:{tage:{},nachrichten:{}}}}
 function loadState(){
   const d=defState();
   try{const s=JSON.parse(localStorage.getItem(LS)||'null');
-    if(s){d.done=s.done||{};d.auftrag=s.auftrag||{};d.bilder=s.bilder||{};Object.assign(d.settings,s.settings||{});
+    if(s){d.done=s.done||{};d.auftrag=s.auftrag||{};d.form=s.form||{};d.bilder=s.bilder||{};Object.assign(d.settings,s.settings||{});
       d.custom.tage=(s.custom&&s.custom.tage)||{};d.custom.nachrichten=(s.custom&&s.custom.nachrichten)||{};}}catch(e){}
   return d;
 }
@@ -1977,7 +2001,7 @@ function openPaint(n){
     r.style.fill=paintColor==='#ffffff'?'':paintColor;
     const id=r.dataset.id;S.bilder[n]=S.bilder[n]||{};
     if(paintColor==='#ffffff')delete S.bilder[n][id];else S.bilder[n][id]=paintColor;save();tone([880],.05)});
-  ole('happy','Das wird bestimmt wunderschön, Laura!',1500);
+  malStand();ole('happy','Mal deine ganze Rakete an, Laura! Danach suchst du dein Feuerwerk aus.',1500);
 }
 
 /* ================= Hilfe-Grafiken ================= */
@@ -2344,7 +2368,7 @@ function initParent(){
   let clr=0;$('#pCustomClear').onclick=e=>{if(!clr){clr=1;e.target.textContent='Wirklich löschen?';setTimeout(()=>{clr=0;e.target.textContent='Eigene Aufgaben löschen'},3000);return}
     S.custom={tage:{},nachrichten:{}};save();clr=0;e.target.textContent='Eigene Aufgaben löschen';$('#importMsg').textContent='Eigene Aufgaben gelöscht.';openParent()};
   let rst=0;$('#pReset').onclick=e=>{if(!rst){rst=1;e.target.textContent='Wirklich zurücksetzen?';setTimeout(()=>{rst=0;e.target.textContent='Fortschritt und Bilder zurücksetzen'},3000);return}
-    S.done={};S.auftrag={};S.bilder={};save();rst=0;e.target.textContent='Fortschritt und Bilder zurücksetzen';renderParentInfo()};
+    S.done={};S.auftrag={};S.form={};S.bilder={};save();rst=0;e.target.textContent='Fortschritt und Bilder zurücksetzen';renderParentInfo()};
   $('#pCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(SAMPLE,null,2));$('#pCopyMsg').textContent='Kopiert.'}catch(e){$('#pCopyMsg').textContent='Kopieren nicht möglich – Text markieren und kopieren.'}};
 }
 
@@ -2355,7 +2379,7 @@ const TAGE=[26,27,28,29,30,31];
 const JAHR=(d=>d.getMonth()===0?d.getFullYear():d.getFullYear()+1)(nowDate());
 const PLAN={
  26:{kurz:'Station umbauen',haus:'Such mit Mama oder Papa einen Platz, von dem ihr den Himmel gut sehen könnt.',
-  msg:'Die Raketenstation ist fast fertig! Und deine erste Rakete ist auch schon da. Das wird das beste Silvester aller Zeiten!',
+  msg:'Die Raketenstation ist fast fertig! Jetzt mal deine erste Rakete an und such dir aus, wie sie explodiert. Das wird das beste Silvester aller Zeiten!',
   witz:['Was macht eine Rakete, wenn sie müde ist?','Sie macht eine kleine Startpause!'],
   auf:[
    {typ:'geschichte',rechnung:'plus',a:47,b:8,einheit:'Bretter',text:'Ole baut die Abschussrampen. Er hat {a} Bretter. Die Wichtel bringen noch {b} Bretter. Wie viele Bretter sind es jetzt?',antwort:'Jetzt sind es {x} Bretter.'},
@@ -2395,7 +2419,7 @@ const PLAN={
    {typ:'uhr',h:8,m:30,tageszeit:'abends',text:'Es ist abends. Der Raketentest ist fertig. Wie spät ist es?'},
    {typ:'geschichte',rechnung:'geteilt',a:42,b:6,einheit:'Sterne',text:'Ole klebt {a} Sterne gerecht auf {b} Raketen. Wie viele Sterne bekommt jede Rakete?',antwort:'Jede Rakete bekommt {x} Sterne.'}]},
  31:{kurz:'Silvester feiern!',haus:'Zählt um Mitternacht alle zusammen laut von 10 bis 0!',
-  msg:'Alle Raketen stehen bereit, Laura! Geh zurück zum Haus und drück auf den roten Knopf. Ich halte mir schon mal die Ohren zu!',
+  msg:'Nur noch die letzte Rakete anmalen, Laura! Danach drückst du auf den roten Knopf. Ich halte mir schon mal die Ohren zu!',
   witz:['Ole sagt um eine Minute vor Mitternacht: „Bis nächstes Jahr!“','Laura: „Das ist doch schon in einer Minute!“'],
   auf:[
    {typ:'text',frage:'Es ist 21 Uhr. Das neue Jahr beginnt um 24 Uhr. Wie viele Stunden dauert es noch?',antwort:3,einheit:'Stunden',hilfe:'Zähle von 21 weiter bis 24.'},
@@ -2427,10 +2451,12 @@ function homeText(){
   const a=advent(),offen=TAGE.filter(n=>canOpen(n)&&!S.done[n]);
   if(a.phase==='before')return `Achtung, Laura, Baustelle! Wir bauen mein Haus zur Raketenstation um. ${a.left===1?'Morgen':`In ${a.left} Tagen`} ist deine erste Rakete dran!`;
   if(a.phase==='after')return `Frohes neues Jahr, Laura! Willst du das Feuerwerk noch mal sehen?`;
+  const weiss=TAGE.find(n=>S.done[n]&&!raketeFertig(n));
+  if(weiss)return istBemalt(weiss)?`Wie soll Rakete ${weiss} explodieren? Tipp drauf und such es dir aus!`:`Rakete ${weiss} ist noch nicht ganz bunt, Laura. Tipp drauf und mal sie an!`;
   if(S.done[31]&&a.day===31)return 'Alles ist bereit, Laura! Drück auf den roten Knopf!';
   if(offen.includes(a.day))return a.day===31?'Heute ist Silvester, Laura! Mach die letzte Rakete startklar!':`Hallo Laura! Heute wollen wir: ${PLAN[a.day].kurz}. Tipp auf Rampe ${a.day}!`;
   if(offen.length)return `Rampe ${offen[0]} ist noch leer. Hilfst du mir?`;
-  return `Toll, Laura! Rampe ${a.day} ist fertig. Tipp auf eine Rakete, dann kannst du sie anmalen.`;
+  return `Toll, Laura! Rampe ${a.day} ist fertig. Tipp auf eine Rakete, wenn du sie ändern willst.`;
 }
 
 /* ---------- Raketen: jede ist zugleich Ausmalbild und steht danach auf ihrer Rampe ---------- */
@@ -2472,10 +2498,16 @@ function pictureSVG(n){
    RAKETE[n]().map(([k,s])=>p(k,`<g transform="translate(200 254) scale(1.04)">${s}</g>`,1)).join('')+
    p(7,gross('ole',76,284,1.1))+p(8,DAZU[n]())+'</svg>';
 }
-/* Rakete in Lauras Farben; nicht bemalte Flächen bekommen Oles Farbe */
+/* Welche Flächen gehören zur Rakete? Alle müssen bemalt sein. */
+const rkCache={};
+function rkFlaechen(n){if(!rkCache[n]){const h=document.createElement('div');h.innerHTML=pictureSVG(n);rkCache[n]=[...h.querySelectorAll('.r')].map((r,i)=>r.closest('.rk')?[i,r.dataset.f]:null).filter(Boolean)}return rkCache[n]}
+const fehlende=n=>rkFlaechen(n).filter(([i])=>!(S.bilder[n]&&S.bilder[n][i]));
+const istBemalt=n=>!fehlende(n).length;
+const raketeFertig=n=>!!S.done[n]&&istBemalt(n)&&!!S.form[n];
+/* Rakete in Lauras Farben; nicht bemalte Flächen bleiben weiß */
 function raketeBunt(n){
   const h=document.createElement('div');mountPicture(h,n,10,true);let s='';
-  h.querySelectorAll('.rk>g').forEach(g=>{g.querySelectorAll('.r').forEach(r=>{r.style.fill=r.style.fill||r.dataset.f;delete r.dataset.id});s+=g.innerHTML});
+  h.querySelectorAll('.rk>g').forEach(g=>{g.querySelectorAll('.r').forEach(r=>{r.style.fill=r.style.fill||'#fff';delete r.dataset.id});s+=g.innerHTML});
   return s;
 }
 
@@ -2536,6 +2568,7 @@ function rampeSVG(n,ist){
   <g class="rakete" transform="translate(85 272) scale(1.12)"><g>${ist?raketeBunt(n)+GLANZ:UMRISS}</g></g>
   ${q>.05?`<path d="M30,282 L10,344 h24 L56,282Z M140,282 L160,344 h-24 L114,282Z" fill="#7f92c9" ${st}/><path d="M10,268 H160 L152,290 H18Z" fill="#46558c" ${st}/>`:'<path d="M10,268 H160 L152,290 H18Z" fill="none" stroke="#5fd8f5" stroke-width="2.5" stroke-dasharray="8 7"/>'}
   ${q>=1?[30,57,85,113,140].map((x,i)=>`<circle class="licht" cx="${x}" cy="279" r="5" style="animation-delay:${i*.2}s"/>`).join(''):''}
+  ${ist&&!raketeFertig(n)?`<text class="pinsel" x="135" y="84" text-anchor="middle" font-size="44">${istBemalt(n)?'🎆':'🎨'}</text>`:''}
   <g fill="#e8eefc" opacity=".8"><circle class="dampf" cx="38" cy="262" r="15"/><circle class="dampf" cx="134" cy="262" r="15"/></g>
   <rect class="schild" x="44" y="299" width="82" height="42" rx="8" fill="#0d1436" stroke="#7f92c9" stroke-width="3.5"/><text x="85" y="331" text-anchor="middle" font-size="32" font-weight="700" font-family="Andika,sans-serif">${n}</text>
   <g class="wicht" transform="translate(${q<1?'146 346':'152 346'}) scale(.95)">${dachWichtel(['#2a6fdb','#8e44ad','#2e9d5b','#ff8c1a','#e5679b','#f2c14e'][n-26],'#c8302c',`<g class="hammer"><line x1="11" y1="-27" x2="24" y2="-38" ${ARM}/><line x1="22" y1="-36" x2="31" y2="-52" stroke="#6b4220" stroke-width="4"/><rect x="22" y="-60" width="20" height="9" rx="2" fill="#c3cbe0"/></g>`)}</g></svg>`;
@@ -2553,9 +2586,9 @@ function buildDoors(){
 function refreshDoors(){
   const a=advent();
   document.querySelectorAll('.rampe').forEach(b=>{const n=+b.dataset.n,ist=!!S.done[n];
-    b.className='rampe '+(ist?'fertig':canOpen(n)?'heute':'zu')+(rampeBau(n)<1&&rampeBau(n)>0?' bau':'');b.innerHTML=rampeSVG(n,ist)});
+    b.className='rampe '+(raketeFertig(n)?'fertig':ist?'malen':canOpen(n)?'heute':'zu')+(rampeBau(n)<1&&rampeBau(n)>0?' bau':'');b.innerHTML=rampeSVG(n,ist)});
   const up=umbauP(),balken=`<span id="svBalken"><i style="width:${up}%"></i><s>Umbau: ${up} %</s></span>`;hausZeigen();
-  $('#svPlan').innerHTML=a.phase==='before'?balken+`<span class="info">Hier entsteht Oles <strong style="color:#3fe0ff">Raketenstation</strong>.<br>Erste Rakete: <strong style="color:#ffd84d">26. Dezember</strong></span>`:(up<100?balken:'<b>Oles Silvester-Plan</b>')+TAGE.map(n=>`<span class="${S.done[n]?'ok':n===a.day?'jetzt':''}"><u>${S.done[n]?'✓':''}</u>${PLAN[n].kurz}${S.auftrag[n]?'<em>★</em>':''}</span>`).join('');
+  $('#svPlan').innerHTML=a.phase==='before'?balken+`<span class="info">Hier entsteht Oles <strong style="color:#3fe0ff">Raketenstation</strong>.<br>Erste Rakete: <strong style="color:#ffd84d">26. Dezember</strong></span>`:(up<100?balken:'<b>Oles Silvester-Plan</b>')+TAGE.map(n=>`<span class="${raketeFertig(n)?'ok':n===a.day?'jetzt':''}"><u>${raketeFertig(n)?'✓':''}</u>${PLAN[n].kurz}${S.auftrag[n]?'<em>★</em>':''}</span>`).join('');
   svDekoZeigen();uhrTick(true);
 }
 function svJetzt(){const n=new Date();if(!S.settings.testDate)return n;const d=nowDate();d.setHours(n.getHours(),n.getMinutes(),n.getSeconds());return d}
@@ -2565,14 +2598,14 @@ function uhrTick(neu){
   if(neu===true||d.getMinutes()!==uhrMin){uhrMin=d.getMinutes();$('#svZiffer').innerHTML=clockSVG(d.getHours(),uhrMin);
     $('#svDatum').textContent=d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'});
     const n=Math.round((new Date(JAHR,0,0)-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
-    const bereit=a.phase==='after'||a.day===31&&!!S.done[31];$('#svWand').classList.toggle('bereit',bereit);
+    const bereit=a.phase==='after'||a.day===31&&raketeFertig(31);$('#svWand').classList.toggle('bereit',bereit);
     $('#svGross').innerHTML=a.phase==='after'?`Frohes neues Jahr <b>${JAHR}</b>`:bereit?`Alles bereit für <b>${JAHR}</b>`:n<=0?'Heute ist <b>Silvester!</b>':`Noch <b>${n}</b> Mal schlafen`;
-    $('#svGross').style.fontSize='';const g=$('#svGross b');if(g&&n<=0&&!bereit)g.style.fontSize='4.2cqw';
+    $('#svGross').style.fontSize='';const g=$('#svGross b');if(g&&n<=0&&!bereit)g.style.fontSize='3.3cqw';
     $('#svStart').textContent=a.phase==='after'?'🎆 Feuerwerk ansehen':'🚀 Countdown starten'}
   [Math.floor(rest/86400),Math.floor(rest/3600)%24,Math.floor(rest/60)%60,rest%60].forEach((v,i)=>$('#svZeit').children[i].firstChild.textContent=v);
   /* echte Mitternacht: die letzten zehn Sekunden laufen von selbst, wenn die App offen ist */
   const vorher=letzterRest;letzterRest=rest; /* erst merken, dann starten: feuerwerk() ruft uhrTick wieder auf */
-  if(!S.settings.testDate&&rest<=11&&rest>0&&vorher>11&&!session&&!painting&&!fw.an)feuerwerk();
+  if(!S.settings.testDate&&rest<=11&&rest>0&&vorher>11&&!session&&!painting&&!fw.an&&!wahl.n)feuerwerk();
   /* App bleibt über Nacht offen: neuer Tag, neue Rampe */
   const tag=nowDate().toDateString();if(tag!==letzterTag&&!session&&!painting&&!fw.an){const neuerTag=letzterTag!=='';letzterTag=tag;if(neuerTag){refreshDoors();ole(null,homeText())}}
 }
@@ -2599,7 +2632,7 @@ function svDekoZeigen(){
 function doorClick(n,b){
   if(session||painting)return;
   if(fw.an){if(fw.frei&&b.classList.contains('dran'))starten(n);return}
-  if(S.done[n]){openPaint(n);return}
+  if(S.done[n]){if(istBemalt(n)&&!S.form[n])wahlZeigen(n);else openPaint(n);return}
   if(!canOpen(n)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
     ole('confused',advent().phase==='before'?(n===26?'Finger weg, hier wird noch geschraubt! Morgen ist Rampe 26 startklar.':`Rampe ${n} ist noch ein Bauplan. Erst kommt morgen Rampe 26!`):`Psst! Rampe ${n} ist erst am ${n}. Dezember dran.`);return}
   tone([660,880],.1);startDay(n,false);
@@ -2624,7 +2657,7 @@ document.addEventListener('click',e=>{
 const fw={an:false,frei:false,p:[],lauf:false,last:0,zeit:[],flug:0};
 const spaeter=(f,ms)=>fw.zeit.push(setTimeout(f,ms));
 const FARBEN={26:['#ffd84d','#fff3b0','#ff9d2e'],27:['#4dd2ff','#ff8cf0','#ffd84d','#7dff6a'],28:['#7dff6a','#c8ff9e'],29:['#ff5a6e','#ffb3c8'],30:['#ffd84d','#fff3b0'],31:['#ffd84d','#ff5a6e','#4dd2ff','#ffffff']};
-function form(n){ /* Punkte der Figur, etwa −1 … 1 */
+function form(n){ n={stern:26,spirale:27,klee:28,herz:29,smiley:30,ringe:31}[n]||n; /* Punkte der Figur, etwa −1 … 1 */
   const o=[],kreis=(k,r,cx=0,cy=0)=>{for(let i=0;i<k;i++){const a=i/k*6.283;o.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}};
   if(n===26){const p=[];for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,r=i%2?.45:1.05;p.push([r*Math.cos(a),r*Math.sin(a)])}
     p.forEach((q,i)=>{const z=p[(i+1)%10];for(let k=0;k<9;k++)o.push([q[0]+(z[0]-q[0])*k/9,q[1]+(z[1]-q[1])*k/9])})}
@@ -2633,29 +2666,34 @@ function form(n){ /* Punkte der Figur, etwa −1 … 1 */
   else if(n===29)[1,.62].forEach(k=>{for(let i=0;i<70*k;i++){const t=i/(70*k)*6.283;o.push([k*Math.pow(Math.sin(t),3),-k*.065*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))])}});
   else if(n===30){kreis(72,1);kreis(9,.1,-.36,-.28);kreis(9,.1,.36,-.28);for(let i=0;i<=22;i++){const a=.35+i/22*(Math.PI-.7);o.push([.6*Math.cos(a),.08+.55*Math.sin(a)])}}
   else if(n===31){kreis(60,1);kreis(40,.66);kreis(20,.33)}
+  else if(n==='blume'){kreis(16,.24);for(let i=0;i<110;i++){const a=i/110*6.283,q=.62+.42*Math.cos(6*a);o.push([q*Math.cos(a),q*Math.sin(a)])}}
+  else if(n==='schnee')for(let w=0;w<6;w++){const c=Math.cos(w*Math.PI/3),s=Math.sin(w*Math.PI/3),pt=(x,y)=>o.push([x*c-y*s,x*s+y*c]);for(let i=1;i<=14;i++)pt(i/14,0);[.45,.72].forEach(b=>{for(let i=1;i<5;i++){pt(b+i*.05,i*.06);pt(b+i*.05,-i*.06)}})}
+  else if(n==='falter'){for(let i=0;i<230;i++){const a=i/230*12*Math.PI,q=(Math.exp(Math.cos(a))-2*Math.cos(4*a)+Math.pow(Math.sin(a/12),5))/3.6;if(i%1===0)o.push([q*Math.sin(a),-q*Math.cos(a)+.2])}}
+  else if(n==='laura'){const c=document.createElement('canvas');c.width=270;c.height=70;const g=c.getContext('2d',{willReadFrequently:true});g.font='700 66px Andika,"Trebuchet MS",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Laura',135,36);
+    const d=g.getImageData(0,0,270,70).data;for(let y=0;y<70;y+=5)for(let x=0;x<270;x+=5)if(d[(y*270+x)*4+3]>120)o.push([(x-135)/80,(y-35)/80])}
   else if(n==='jahr'){const c=document.createElement('canvas');c.width=200;c.height=70;const g=c.getContext('2d',{willReadFrequently:true});g.font='700 74px Andika,"Trebuchet MS",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(JAHR,100,38);
     const d=g.getImageData(0,0,200,70).data;for(let y=0;y<70;y+=4)for(let x=0;x<200;x+=4)if(d[(y*200+x)*4+3]>120)o.push([(x-100)/60,(y-35)/60])}
   return o;
 }
-function knall(x,y,n,R,dauer){
-  const f=FARBEN[n]||FARBEN[31];
-  form(n).forEach((q,i)=>fw.p.push({x,y,dx:q[0]*R,dy:q[1]*R,t:0,d:dauer*(.85+Math.random()*.3),f:n==='jahr'?['#ffd84d','#ff5a6e','#4dd2ff','#7dff6a'][Math.max(0,Math.min(3,Math.floor((q[0]+1.45)/.725)))]:f[i%f.length],g:n==='jahr'?.0015:.03,r:n==='jahr'?.0042:.0034}));
-  for(let i=0;i<(n==='jahr'?0:36);i++){const a=Math.random()*6.283,v=R*(.3+Math.random()*1.1);fw.p.push({x,y,dx:v*Math.cos(a),dy:v*Math.sin(a),t:0,d:1+Math.random()*.6,f:'#fff',g:.07,r:.0018})}
-  if(!fw.lauf){fw.lauf=true;fw.last=0;requestAnimationFrame(fwBild)}
+function knall(x,y,n,R,dauer,farben,ziel=fw,k=1){
+  const f=farben||FARBEN[n]||FARBEN[31],stumm=ziel!==fw;
+  form(n).forEach((q,i)=>ziel.p.push({x,y,dx:q[0]*R,dy:q[1]*R,t:0,d:dauer*(.85+Math.random()*.3),f:n==='laura'?f[Math.floor((q[0]+1.7)*2)%f.length]:n==='jahr'?['#ffd84d','#ff5a6e','#4dd2ff','#7dff6a'][Math.max(0,Math.min(3,Math.floor((q[0]+1.45)/.725)))]:f[i%f.length],g:n==='jahr'?.0015:.03,r:(n==='jahr'?.0042:n==='laura'?.0036:.0034)*k}));
+  for(let i=0;i<(n==='jahr'?0:36);i++){const a=Math.random()*6.283,v=R*(.3+Math.random()*1.1);ziel.p.push({x,y,dx:v*Math.cos(a),dy:v*Math.sin(a),t:0,d:1+Math.random()*.6,f:'#fff',g:.07,r:.0018*k})}
+  if(!ziel.lauf){ziel.lauf=true;ziel.last=0;requestAnimationFrame(ts=>fwBild(ts,ziel))}
   if(S.settings.sound)try{const a=ac(),t=a.currentTime+.01,l=Math.floor(a.sampleRate*.9),b=a.createBuffer(1,l,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,3);
-    const s=a.createBufferSource(),q=a.createBiquadFilter(),g=a.createGain();s.buffer=b;q.type='lowpass';q.frequency.setValueAtTime(900,t);q.frequency.exponentialRampToValueAtTime(120,t+.7);g.gain.value=.5;s.connect(q);q.connect(g);g.connect(a.destination);s.start(t);
+    const s=a.createBufferSource(),q=a.createBiquadFilter(),g=a.createGain();s.buffer=b;q.type='lowpass';q.frequency.setValueAtTime(900,t);q.frequency.exponentialRampToValueAtTime(120,t+.7);g.gain.value=stumm?.25:.5;s.connect(q);q.connect(g);g.connect(a.destination);s.start(t);
     for(let i=0;i<9;i++)kratz(t+.35+Math.random()*.8,.03,.12)}catch(e){}
 }
-function fwBild(ts){
-  const c=$('#fw'),g=c.getContext('2d'),dt=Math.min(.05,(ts-(fw.last||ts))/1000);fw.last=ts;
-  const B=Math.min(1600,Math.round(c.clientWidth*Math.min(2,devicePixelRatio||1)));if(c.width!==B){c.width=B;c.height=Math.round(B*2/3)}
+function fwBild(ts,st){
+  st=st||fw;const c=$(st===fw?'#fw':'#wahlC'),g=c.getContext('2d'),dt=Math.min(.05,(ts-(st.last||ts))/1000);st.last=ts;
+  const B=Math.min(1600,Math.round(c.clientWidth*Math.min(2,devicePixelRatio||1)));if(c.width!==B){c.width=B;c.height=Math.round(B*c.clientHeight/Math.max(1,c.clientWidth))}
   const W=c.width;g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.2)';g.fillRect(0,0,W,c.height);
-  if(!fw.p.length){fw.leer=(fw.leer||0)+1;if(fw.leer>40){g.clearRect(0,0,W,c.height);fw.lauf=false;fw.leer=0;return}requestAnimationFrame(fwBild);return}
-  fw.leer=0;g.globalCompositeOperation='source-over';
-  fw.p=fw.p.filter(p=>(p.t+=dt)<p.d);
-  fw.p.forEach(p=>{const k=p.t/p.d,e=1-Math.pow(1-Math.min(1,p.t/.75),3),x=(p.x+p.dx*e)*W,y=(p.y+p.dy*e+p.g*p.t*p.t)*W,a=p.w?(1-k)*.14:k<.6?1:(1-k)/.4,z=!p.w&&k>.45&&Math.random()<.25?.3:1;
+  if(!st.p.length){st.leer=(st.leer||0)+1;if(st.leer>40){g.clearRect(0,0,W,c.height);st.lauf=false;st.leer=0;return}requestAnimationFrame(z=>fwBild(z,st));return}
+  st.leer=0;g.globalCompositeOperation='source-over';
+  st.p=st.p.filter(p=>(p.t+=dt)<p.d);
+  st.p.forEach(p=>{const k=p.t/p.d,e=1-Math.pow(1-Math.min(1,p.t/.75),3),x=(p.x+p.dx*e)*W,y=(p.y+p.dy*e+p.g*p.t*p.t)*W,a=p.w?(1-k)*.14:k<.6?1:(1-k)/.4,z=!p.w&&k>.45&&Math.random()<.25?.3:1;
     g.fillStyle=p.f;g.globalAlpha=a*z*.28;g.beginPath();g.arc(x,y,p.r*W*2.6,0,6.3);g.fill();g.globalAlpha=a*z;g.beginPath();g.arc(x,y,p.r*W,0,6.3);g.fill()});
-  g.globalAlpha=1;requestAnimationFrame(fwBild);
+  g.globalAlpha=1;requestAnimationFrame(z=>fwBild(z,st));
 }
 /* Start einer Rakete von ihrer Rampe */
 function starten(n){
@@ -2666,12 +2704,12 @@ function starten(n){
   v.innerHTML=`<g transform="translate(85 272) scale(1.12)"><g class="flamme"><path d="M-17,-4 Q-26,34 0,72 Q26,34 17,-4Z" fill="#ff8c1a"/><path d="M-9,-4 Q-13,22 0,46 Q13,22 9,-4Z" fill="#fff3b0"/></g>${raketeBunt(n)}${GLANZ}</g>`;
   $('#stage').appendChild(v);b.classList.add('leer');
   document.body.classList.remove('beben');void b.offsetWidth;document.body.classList.add('beben');
-  {const x=(r.left+r.width/2-st.left)/st.width,y=(r.top+r.height*.8-st.top)/st.height*2/3;for(let i=0;i<46;i++){const w=(Math.random()<.5?-1:1)*Math.random()*.085;fw.p.push({x,y,dx:w,dy:-Math.random()*.035+Math.abs(w)*.1,t:0,d:1.2+Math.random()*1.2,f:['#ffffff','#cfd6ea','#ffcf7a'][i%3],g:-.006,r:.006+Math.random()*.007,w:1})}if(!fw.lauf){fw.lauf=true;fw.last=0;requestAnimationFrame(fwBild)}}
+  {const x=(r.left+r.width/2-st.left)/st.width,y=(r.top+r.height*.8-st.top)/st.height*2/3;for(let i=0;i<46;i++){const w=(Math.random()<.5?-1:1)*Math.random()*.085;fw.p.push({x,y,dx:w,dy:-Math.random()*.035+Math.abs(w)*.1,t:0,d:1.2+Math.random()*1.2,f:['#ffffff','#cfd6ea','#ffcf7a'][i%3],g:-.006,r:.006+Math.random()*.007,w:1})}if(!fw.lauf){fw.lauf=true;fw.last=0;requestAnimationFrame(z=>fwBild(z))}}
   v.querySelector('.flamme').animate([{transform:'scaleY(1)'},{transform:'scaleY(.65)'},{transform:'scaleY(1.1)'}],{duration:160,iterations:Infinity});
-  const mx=(r.left+r.width/2-st.left)/st.width,zx=.5+(mx-.5)*1.2,zy=.17+(n%2)*.1,hoch=(r.top-st.top)/st.height*2/3+.1-zy;
+  const mx=(r.left+r.width/2-st.left)/st.width,zr=S.form[n]&&S.form[n].f==='laura'?.23:.16,zx=Math.min(1-zr,Math.max(zr,.5+(mx-.5)*1.2)),zy=.17+(n%2)*.1,hoch=(r.top-st.top)/st.height*2/3+.1-zy;
   if(S.settings.sound)try{const t=ac().currentTime+.01;slide(280,1900,t,1.15,.07,'sine',11);kratz(t,1.1,.16)}catch(e){}
   v.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate(0,-1.2cqw) scale(1)',offset:.15},{transform:`translate(${((zx-mx)*100).toFixed(1)}cqw,${(-hoch*100).toFixed(1)}cqw) scale(.4)`}],{duration:1250,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'});
-  spaeter(()=>{v.remove();knall(zx,zy,n,.115,2.6);spaeter(()=>funkenregen(zx,zy,n),1500);fw.flug--;weiter()},1240);
+  spaeter(()=>{v.remove();explosion(zx,zy,S.form[n]||{f:'stern',c:'bunt',e:'funken'},n,fw,1);fw.flug--;weiter()},1240);
 }
 function weiter(){
   const uebrig=[...document.querySelectorAll('.rampe.dran')];
@@ -2705,10 +2743,10 @@ $('#fwZu').onclick=()=>{fwStopp();ole(null,homeText());musicStart()};
 /* ---------- Entwurf: Tage durchschalten ---------- */
 function vorschau(t){
   $('#startScreen').classList.add('hide');$('#parent').classList.remove('show');
-  if(session||painting)closeTask();if(fw.an)fwStopp();
+  if(session||painting)closeTask();if(fw.an)fwStopp();wahl.n=0;$('#svWahl').classList.remove('show');
   const alle=t==='fertig'||t==='feuerwerk';
-  S.settings.testDate=`${JAHR-1}-12-${alle?31:t}`;S.done={};S.auftrag={};
-  TAGE.forEach(n=>{if(alle||n<t){S.done[n]={fehler:0,aufgaben:4,am:''};if(n<30&&n!==27)S.auftrag[n]=1}});
+  S.settings.testDate=`${JAHR-1}-12-${alle?31:t}`;S.done={};S.auftrag={};S.form={};S.bilder={};
+  TAGE.forEach(n=>{if(alle||n<t){S.done[n]={fehler:0,aufgaben:4,am:''};S.bilder[n]={};rkFlaechen(n).forEach(([i,f])=>S.bilder[n][i]=f==='#ffffff'?'#fdd835':f);S.form[n]={f:FIGUREN[[0,7,3,1,2,9][n-26]][0],c:['gold','rakete','rakete','pink','gold','bunt'][n-26],e:Object.keys(EXTRAS)[n%3]};if(n<30&&n!==27)S.auftrag[n]=1}});
   save();refreshDoors();ole(null,homeText());
   document.querySelectorAll('#vorschau button').forEach(b=>b.classList.toggle('an',b.dataset.v===String(t)));
   if(t==='feuerwerk')feuerwerk();
@@ -2718,8 +2756,59 @@ if(window.OLE_ENTWURF){
   document.querySelectorAll('#vorschau button').forEach(b=>b.onclick=()=>vorschau(+b.dataset.v||b.dataset.v));
 }
 
-function funkenregen(x,y,n){const f=FARBEN[n];for(let j=0;j<7;j++){const w=j/7*6.283,cx=x+.1*Math.cos(w),cy=y+.1*Math.sin(w);for(let i=0;i<13;i++){const a=i/13*6.283;fw.p.push({x:cx,y:cy,dx:.028*Math.cos(a),dy:.028*Math.sin(a),t:-j*.05,d:.8+Math.random()*.5,f:f[(i+j)%f.length],g:.05,r:.0018})}}
-  if(S.settings.sound)try{const t=ac().currentTime;for(let i=0;i<16;i++)kratz(t+Math.random()*.7,.025,.16)}catch(e){}}
+/* ---------- Laura entscheidet, wie ihre Rakete explodiert ---------- */
+const FIGUREN=[['stern','Stern'],['herz','Herz'],['smiley','Smiley'],['klee','Kleeblatt'],['falter','Falter'],['blume','Blume'],['schnee','Flocke'],['spirale','Spirale'],['ringe','Ringe'],['laura','Laura']];
+const TOENE={rakete:['Wie die Rakete'],bunt:['Regenbogen',['#ff5a6e','#ff9d2e','#ffd84d','#7dff6a','#4dd2ff','#c58bff']],gold:['Gold',['#ffd84d','#fff3b0','#ff9d2e']],pink:['Pink',['#ff5ccf','#ffb3ec','#ffffff']],eis:['Eisblau',['#4dd2ff','#c8f3ff','#ffffff']]};
+const EXTRAS={funken:'Knistersterne',regen:'Goldregen',doppelt:'Doppelknall'};
+function toene(n,c){if(c!=='rakete')return TOENE[c][1];const f=[...new Set(rkFlaechen(n).map(([i])=>S.bilder[n]&&S.bilder[n][i]).filter(Boolean))].map(x=>({'#333333':'#aab4d8','#1e5bb8':'#4f8dff','#2e7d32':'#4fd860','#8e24aa':'#c65be0','#8d5a2b':'#d9935a'}[x]||x));return f.length?f:TOENE.bunt[1]}
+function explosion(x,y,w,n,ziel,k){
+  const f=toene(n,w.c),R=(w.f==='laura'?.125:.115)*k,sp=ziel===fw?spaeter:(g,ms)=>{const z=wahl.runde;setTimeout(()=>{if(z===wahl.runde&&wahl.n)g()},ms)},kk=ziel===fw?1:2.1;
+  knall(x,y,w.f,R,2.6,f,ziel,kk);
+  if(w.e==='doppelt')sp(()=>knall(x,y,w.f,R*1.45,2.3,f.slice().reverse(),ziel,kk),850);
+  else if(w.e==='regen')sp(()=>{for(let i=0;i<130;i++){const a=Math.random()*6.283,q=R*(.2+Math.random()*.95);ziel.p.push({x:x+q*Math.cos(a)*.8,y:y+q*Math.sin(a)*.8,dx:.02*Math.cos(a),dy:.01,t:-Math.random()*.7,d:1.6+Math.random()*1.2,f:i%3?'#ffd84d':'#fff3b0',g:.05*k,r:.0019*kk})}
+    if(S.settings.sound)try{kratz(ac().currentTime,1.6,.1)}catch(e){}},900);
+  else sp(()=>{for(let j=0;j<8;j++){const a0=j/8*6.283,cx=x+R*.95*Math.cos(a0),cy=y+R*.95*Math.sin(a0);for(let i=0;i<13;i++){const a=i/13*6.283;ziel.p.push({x:cx,y:cy,dx:.027*k*Math.cos(a),dy:.027*k*Math.sin(a),t:-j*.05,d:.8+Math.random()*.5,f:f[(i+j)%f.length],g:.05,r:.0018*kk})}}
+    if(S.settings.sound)try{const t=ac().currentTime;for(let i=0;i<16;i++)kratz(t+Math.random()*.7,.025,.16)}catch(e){}},1300);
+}
+const wahl={n:0,w:null,runde:0,uhr:null},probe={p:[],lauf:false,last:0};
+function wahlZeigen(n){
+  wahl.n=n;wahl.w=Object.assign({f:'',c:'rakete',e:'funken'},S.form[n]||{});musicStop();
+  const pkt=f=>{const o=form(f),m=f==='laura'?1.75:1.15;return `<svg viewBox="${-m} ${-m} ${2*m} ${2*m}" fill="#ffd84d">${o.filter((_,i)=>o.length<120||i%2===0||f==='laura').map(([x,y])=>`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${m*.045}"/>`).join('')}</svg>`};
+  $('#svWahl').innerHTML=`<div class="bild"><canvas id="wahlC" aria-label="Probe-Feuerwerk"></canvas><button type="button" class="bigbtn light" data-probe>💥 Noch mal zünden</button></div>
+   <div class="wahl"><h2>Wie soll Rakete ${n} explodieren?</h2><h3>Figur</h3><div class="reihe" data-art="f">${FIGUREN.map(([k,t])=>`<button type="button" data-w="${k}">${pkt(k)}${t}</button>`).join('')}</div>
+   <h3>Farben</h3><div class="reihe" data-art="c">${Object.keys(TOENE).map(k=>`<button type="button" data-w="${k}"><span class="tupfen">${toene(n,k).slice(0,4).map(f=>`<i style="background:${f}"></i>`).join('')}</span>${TOENE[k][0]}</button>`).join('')}</div>
+   <h3>Und danach?</h3><div class="reihe drei" data-art="e">${Object.keys(EXTRAS).map(k=>`<button type="button" data-w="${k}">${EXTRAS[k]}</button>`).join('')}</div>
+   <button type="button" class="bigbtn green" data-nimm></button></div>`;
+  $('#svWahl').classList.add('show');wahlStand();if(wahl.w.f)probeZuenden();
+}
+function wahlStand(){
+  document.querySelectorAll('#svWahl [data-w]').forEach(b=>b.classList.toggle('an',wahl.w[b.parentNode.dataset.art]===b.dataset.w));
+  const k=$('#svWahl [data-nimm]');k.disabled=!wahl.w.f;k.textContent=wahl.w.f?'🚀 So soll sie knallen!':'Such dir eine Figur aus';
+}
+function probeZuenden(){if(!wahl.w.f)return;clearTimeout(wahl.uhr);wahl.runde++;probe.p=[];explosion(.5,.52,wahl.w,wahl.n,probe,wahl.w.f==='laura'?2.05:2.5)}
+$('#svWahl').onclick=e=>{
+  const b=e.target.closest('[data-w]');
+  if(b){wahl.w[b.parentNode.dataset.art]=b.dataset.w;wahlStand();probeZuenden();return}
+  if(e.target.closest('[data-probe],canvas')){if(wahl.w.f)probeZuenden();return}
+  if(e.target.closest('[data-nimm]')&&wahl.w.f){const n=wahl.n;S.form[n]=wahl.w;save();wahl.n=0;wahl.runde++;probe.p=[];$('#svWahl').classList.remove('show');refreshDoors();sndWin();konfetti();
+    ole('happy',n===31&&advent().day>=31?homeText():`Wow, Laura! Rakete ${n} ist startklar und wartet auf Silvester!`,2500);musicStart()}
+};
+
+/* Anmalen: fertig ist die Rakete erst, wenn jede Fläche Farbe hat */
+function malStand(){const n=painting,b=$('#paintDone');if(!n)return;const k=fehlende(n).length;b.classList.toggle('offen',k>0);b.textContent=k?`Noch ${k} ${k===1?'Fläche':'Flächen'}`:'Weiter: 🎆 Feuerwerk'}
+function malFertig(){
+  const n=painting;if(!n)return;const f=fehlende(n);
+  if(f.length){f.forEach(([i])=>{const r=$(`#paintPic [data-id="${i}"]`);if(r){r.classList.remove('fehlt');void r.getBoundingClientRect();r.classList.add('fehlt')}});
+    ole('confused','Da ist noch was weiß! Schau, wo es blinkt.');return}
+  closeTask();wahlZeigen(n);
+}
+/* kleine Flächen leichter treffen */
+$('#paintPic').addEventListener('click',e=>{
+  if(!e.isTrusted||!painting)return;const da=e.target.closest('.rk .r');if(da&&!da.style.fill)return;let best=null,ab=22;
+  document.querySelectorAll('#paintPic .rk .r').forEach(r=>{const q=r.getBoundingClientRect();if(Math.max(q.width,q.height)>38)return;const d=Math.hypot(q.left+q.width/2-e.clientX,q.top+q.height/2-e.clientY);if(e.clientX>q.left-5&&e.clientX<q.right+5&&e.clientY>q.top-5&&e.clientY<q.bottom+5&&d<ab){ab=d;best=r}});
+  if(best&&best!==e.target.closest('.r')){e.stopPropagation();best.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+},true);
+$('#paintPic').addEventListener('click',()=>setTimeout(()=>{const v=$('#paintDone').classList.contains('offen');malStand();if(v&&painting&&istBemalt(painting)){konfetti();sndJuhu();say('Fertig bemalt! Jetzt suchst du dein Feuerwerk aus.')}},0));
 /* Party statt Spieluhr: gleiche Lieder mit Schlagzeug und Synthesizer */
 SONGS[0].bpm=128;SONGS.forEach(s=>{if(s.name==='Auld Lang Syne')s.bpm=118});
 function playEv(e,t,spb){
@@ -2741,7 +2830,7 @@ $('#helpBtn').onclick=showHelp;
 $('#helpClose').onclick=()=>$('#helpBox').classList.remove('show');
 $('#jokeBtn').onclick=()=>{$('#jokeA').hidden=false;$('#jokeBtn').style.display='none';ole('happy','Hihi! Den finde ich am lustigsten!',1800);tone([660,880,660],.09)};
 $('#finishBtn').onclick=closeTask;
-$('#paintDone').onclick=closeTask;
+$('#paintDone').onclick=malFertig;
 /* ================= Ausmalbild als iPad-Hintergrund ================= */
 let wallFile=null;
 function bildAlsBild(n){
@@ -2825,8 +2914,8 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261225170909';
-  function beschaeftigt(){ try { return !!(session || painting || fw.an); } catch (e) { return false; } }
+  var BUILD = '20261225171859';
+  function beschaeftigt(){ try { return !!(session || painting || fw.an || wahl.n); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;
     fetch('version.json?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; })

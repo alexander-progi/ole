@@ -309,6 +309,30 @@ body.test #testBanner{display:none}
 #ipadTipp button{border:none;background:var(--green);color:#fff;border-radius:10px;padding:.4em .9em;font-size:16px;font-weight:700}
 .svWechsel{position:absolute;left:.8%;top:1.2%;z-index:29;border:.2cqw solid rgba(255,255,255,.75);border-radius:1.8cqw;background:rgba(20,29,76,.8);color:#fff;font:700 1.45cqw Andika,sans-serif;min-height:3.3cqw;padding:.2cqw 1.2cqw;cursor:pointer}
 #task.show~.svWechsel,body.fw .svWechsel,body.entwurf .svWechsel{display:none}
+
+/* ---------- Pflicht: ganz anmalen, dann Feuerwerk aussuchen ---------- */
+#finishBtn{display:none}
+#paintPic .fehlt{animation:fehlt .5s ease-in-out 4}
+@keyframes fehlt{50%{fill:#ffb3ec;stroke:#ff2fb3;stroke-width:4}}
+#paintDone.offen{background:#8d93ad;box-shadow:0 .35cqw 0 #646a85;font-size:1.8cqw}
+#paintDone:not(.offen){background:var(--green);box-shadow:0 .35cqw 0 #1d5233;font-size:1.9cqw}
+.rampe.malen .schild{fill:#3d3510}.rampe.malen svg>text{fill:#ffd84d}
+.rampe.malen .rakete{animation:weissglimm 1.4s ease-in-out infinite}@keyframes weissglimm{50%{opacity:.6}}
+.rampe .pinsel{animation:pinsel 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}@keyframes pinsel{50%{transform:rotate(18deg)}}
+#svWahl{position:absolute;inset:0;z-index:51;background:#0b1033;color:#fff;display:none;gap:2cqw;padding:2.2cqw 2.4cqw}
+#svWahl.show{display:flex}
+#svWahl .bild{flex:none;width:36cqw;display:flex;flex-direction:column;gap:1.2cqw}
+#svWahl canvas{width:36cqw;height:44cqw;border-radius:1.6cqw;background:linear-gradient(#060a26,#24347c);border:.35cqw solid #7f92c9;cursor:pointer}
+#svWahl .wahl{flex:1;display:flex;flex-direction:column;gap:.9cqw;justify-content:center}
+#svWahl h2{margin:0;font-size:2.6cqw;color:var(--gold);line-height:1.15}
+#svWahl h3{margin:.3cqw 0 0;font-size:1.7cqw}
+#svWahl .reihe{display:grid;grid-template-columns:repeat(5,1fr);gap:.7cqw}
+#svWahl .reihe.drei{grid-template-columns:repeat(3,1fr)}
+#svWahl .reihe button{border:.3cqw solid #46558c;border-radius:1.1cqw;background:#1b2660;color:#fff;font:700 1.35cqw Andika,sans-serif;padding:.45cqw .2cqw;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.2cqw;min-height:4.2cqw;justify-content:center}
+#svWahl .reihe button.an{border-color:var(--gold);background:#3a3a78;box-shadow:0 0 1cqw rgba(242,193,78,.6)}
+#svWahl .reihe svg{width:5.6cqw;height:5.6cqw}
+#svWahl .tupfen{display:flex;gap:.25cqw}#svWahl .tupfen i{width:1.3cqw;height:1.3cqw;border-radius:50%}
+#svWahl .bigbtn{align-self:stretch;font-size:2cqw;padding:.9cqw}#svWahl .bigbtn:disabled{background:#4a5170;box-shadow:none;color:#aab2d5}
 #fs{display:none!important}
 </style>
 </head>
@@ -2307,7 +2331,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261225170909';
+  var BUILD = '20261225171859';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

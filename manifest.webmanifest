@@ -1,12 +1,12 @@
 {
-  "name": "Oles Adventskalender",
-  "short_name": "Oles Adventskalender",
+  "name": "Oles Raketenstation",
+  "short_name": "Oles Raketenstation",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#bcd3ec",
-  "theme_color": "#bcd3ec",
+  "background_color": "#141d4c",
+  "theme_color": "#141d4c",
   "lang": "de",
   "icons": [
     {

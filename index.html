@@ -375,6 +375,8 @@ body.fw .rampe.dran .rakete>g{animation:wackel .35s ease-in-out infinite alterna
 #svListe .einladung{width:62%;gap:.7cqw;text-align:center;color:var(--ink);background:#fffdf4 radial-gradient(circle at 50% 0,#fff3c4,#fffdf4 60%)}
 #svListe .einladung p{margin:0;font-size:1.9cqw;line-height:1.35}#svListe .einladung .uhr{font-size:5cqw;font-weight:700;color:var(--red);line-height:1.05}
 #svGross{cursor:pointer}
+#einUhr{display:flex;gap:1cqw;justify-content:center}#einUhr span{background:#141d4c;color:#fff;border-radius:1cqw;padding:.3cqw .6cqw;width:9cqw;font-size:1.35cqw;line-height:1.2}#einUhr b{display:block;font-size:3cqw;color:var(--gold);font-variant-numeric:tabular-nums}
+#svWand.heute #svZeit span:first-child{display:none}#svWand.heute #svZeit span{width:8cqw}#svWand.heute #svZeit i{font-size:3.8cqw;line-height:1.1;color:var(--gold)}
 #svParty{position:absolute;inset:0;width:100%;height:100%;z-index:8;display:none;pointer-events:none}
 body.party #svParty{display:block}
 body.party #ole{left:47%;bottom:40.6%;width:8.6%}
@@ -2620,12 +2622,13 @@ function uhrTick(neu){
   if(neu===true||d.getMinutes()!==uhrMin){uhrMin=d.getMinutes();$('#svZiffer').innerHTML=clockSVG(d.getHours(),uhrMin);
     $('#svDatum').textContent=d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'});
     const n=Math.round((new Date(JAHR,0,0)-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
-    const party=partyOffen(),bereit=party||a.phase==='after'||a.day===31&&raketeFertig(31);$('#svWand').classList.toggle('bereit',bereit);
+    const party=partyOffen(),heute=a.phase==='advent'&&a.day===31&&partyNeu()&&!party,bereit=!heute&&(party||a.phase==='after'||a.day===31&&raketeFertig(31));$('#svWand').classList.toggle('heute',heute);$('#svWand').classList.toggle('bereit',bereit);
     $('#svGross').innerHTML=party?`Oles <b>Dachparty</b>`:a.phase==='after'?`Frohes neues Jahr <b>${JAHR}</b>`:a.day===31&&partyNeu()?`Dachparty um <b>${OLE_UHR} Uhr</b>`:bereit?`Alles bereit für <b>${JAHR}</b>`:n<=0?'Heute ist <b>Silvester!</b>':`Noch <b>${n}</b> Mal schlafen`;
     $('#svGross').style.fontSize='';const g=$('#svGross b');if(g&&n<=0&&!bereit)g.style.fontSize='3.3cqw';
     $('#svStart').textContent=party?'🎉 Aufs Dach zu Ole!':a.phase==='after'?'🎆 Feuerwerk ansehen':'🚀 Countdown starten'}
   const zr=a.day===31&&a.phase==='advent'&&partyNeu()&&partyRest()>0?partyRest():rest; /* heute zählt die Tafel bis zur Dachparty */
   [Math.floor(zr/86400),Math.floor(zr/3600)%24,Math.floor(zr/60)%60,zr%60].forEach((v,i)=>$('#svZeit').children[i].firstChild.textContent=v);
+  const eu=$('#einUhr');if(eu)eu.innerHTML=[[Math.floor(zr/3600),'Stunden'],[Math.floor(zr/60)%60,'Minuten'],[zr%60,'Sekunden']].map(([v,w])=>`<span><b>${v}</b>${w}</span>`).join('');
   partyTick();
   /* echte Mitternacht: die letzten zehn Sekunden laufen von selbst, wenn die App offen ist */
   const vorher=letzterRest;letzterRest=rest; /* erst merken, dann starten: feuerwerk() ruft uhrTick wieder auf */
@@ -2814,8 +2817,8 @@ function partyLos(){if(fw.zaehlt)return;fw.zaehlt=true;$('#ptBox').classList.rem
 /* Einladung: kommt am 31. beim ersten Öffnen, danach über die Tafel wieder lesbar */
 function einladungZeigen(){
   S.einladung=JAHR;save();
-  $('#svListe').innerHTML=`<div class="einladung"><h2>🎉 Einladung zur Dachparty 🎉</h2><p><b>Liebe Laura,</b></p><p>heute ist Silvester! Bei uns im Wichteldorf ist es immer eine Stunde später als bei dir. Wenn wir Mitternacht haben, ist es bei dir erst</p><p class="uhr">23 Uhr</p><p>Dann sitzen alle Wichtel auf dem Dach, und wir machen ein riesiges Feuerwerk. Du bist eingeladen! Komm heute Abend hierher und bring deine Raketen mit.</p>${TAGE.some(n=>!raketeFertig(n))?'<p><b>Mach vorher alle deine Raketen fertig, damit sie mitfliegen können!</b></p>':'<p><b>Deine Raketen sind schon alle startklar. Super!</b></p>'}<p>Dein Wichtel Ole 🧦</p><button class="bigbtn green" data-zu>Ich komme, Ole!</button></div>`.replace('23 Uhr',OLE_UHR+' Uhr');
-  $('#svListe').classList.add('show');sndJuhu();
+  $('#svListe').innerHTML=`<div class="einladung"><h2>🎉 Einladung zur Dachparty 🎉</h2><p><b>Liebe Laura,</b></p><p>heute ist Silvester! Bei uns im Wichteldorf ist es immer eine Stunde später als bei dir. Wenn wir Mitternacht haben, ist es bei dir erst</p><p class="uhr">23 Uhr</p><div id="einUhr"></div><p>Dann sitzen alle Wichtel auf dem Dach, und wir machen ein riesiges Feuerwerk. Du bist eingeladen! Komm heute Abend hierher und bring deine Raketen mit.</p>${TAGE.some(n=>!raketeFertig(n))?'<p><b>Mach vorher alle deine Raketen fertig, damit sie mitfliegen können!</b></p>':'<p><b>Deine Raketen sind schon alle startklar. Super!</b></p>'}<p>Dein Wichtel Ole 🧦</p><button class="bigbtn green" data-zu>Ich komme, Ole!</button></div>`.replace('23 Uhr',OLE_UHR+' Uhr');
+  $('#svListe').classList.add('show');uhrTick();sndJuhu();
 }
 document.addEventListener('click',e=>{if(e.target.closest('#svGross')&&advent().day===31&&partyNeu()&&partyRest()>0&&!fw.an)einladungZeigen()});
 function partyTick(){ /* jede Sekunde */
@@ -3032,7 +3035,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261231091100';
+  var BUILD = '20261231091155';
   function beschaeftigt(){ try { return !!(session || painting || fw.an || wahl.n); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

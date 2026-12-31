@@ -372,6 +372,9 @@ body.fw .rampe.dran .rakete>g{animation:wackel .35s ease-in-out infinite alterna
 .flug .r{stroke:#3b2a1a;stroke-width:2.2;stroke-linejoin:round}.flug .ln{fill:none;stroke:#3b2a1a;stroke-width:2.2}.flug .dk{fill:#3b2a1a}
 
 /* ---------- Dachparty im Wichteldorf ---------- */
+#svListe .einladung{width:62%;gap:.7cqw;text-align:center;color:var(--ink);background:#fffdf4 radial-gradient(circle at 50% 0,#fff3c4,#fffdf4 60%)}
+#svListe .einladung p{margin:0;font-size:1.9cqw;line-height:1.35}#svListe .einladung .uhr{font-size:5cqw;font-weight:700;color:var(--red);line-height:1.05}
+#svGross{cursor:pointer}
 #svParty{position:absolute;inset:0;width:100%;height:100%;z-index:8;display:none;pointer-events:none}
 body.party #svParty{display:block}
 body.party #ole{left:47%;bottom:40.6%;width:8.6%}
@@ -788,7 +791,7 @@ function defState(){return{done:{},auftrag:{},form:{},bilder:{},settings:{sound:
 function loadState(){
   const d=defState();
   try{const s=JSON.parse(localStorage.getItem(LS)||'null');
-    if(s){d.done=s.done||{};d.auftrag=s.auftrag||{};d.form=s.form||{};d.party=s.party||0;d.bilder=s.bilder||{};Object.assign(d.settings,s.settings||{});
+    if(s){d.done=s.done||{};d.auftrag=s.auftrag||{};d.form=s.form||{};d.party=s.party||0;d.einladung=s.einladung||0;d.bilder=s.bilder||{};Object.assign(d.settings,s.settings||{});
       d.custom.tage=(s.custom&&s.custom.tage)||{};d.custom.nachrichten=(s.custom&&s.custom.nachrichten)||{};}}catch(e){}
   return d;
 }
@@ -2385,7 +2388,7 @@ function initParent(){
   let clr=0;$('#pCustomClear').onclick=e=>{if(!clr){clr=1;e.target.textContent='Wirklich löschen?';setTimeout(()=>{clr=0;e.target.textContent='Eigene Aufgaben löschen'},3000);return}
     S.custom={tage:{},nachrichten:{}};save();clr=0;e.target.textContent='Eigene Aufgaben löschen';$('#importMsg').textContent='Eigene Aufgaben gelöscht.';openParent()};
   let rst=0;$('#pReset').onclick=e=>{if(!rst){rst=1;e.target.textContent='Wirklich zurücksetzen?';setTimeout(()=>{rst=0;e.target.textContent='Fortschritt und Bilder zurücksetzen'},3000);return}
-    S.done={};S.auftrag={};S.form={};S.bilder={};S.party=0;save();rst=0;e.target.textContent='Fortschritt und Bilder zurücksetzen';renderParentInfo()};
+    S.done={};S.auftrag={};S.form={};S.bilder={};S.party=0;S.einladung=0;save();rst=0;e.target.textContent='Fortschritt und Bilder zurücksetzen';renderParentInfo()};
   $('#pCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(SAMPLE,null,2));$('#pCopyMsg').textContent='Kopiert.'}catch(e){$('#pCopyMsg').textContent='Kopieren nicht möglich – Text markieren und kopieren.'}};
 }
 
@@ -2618,10 +2621,11 @@ function uhrTick(neu){
     $('#svDatum').textContent=d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'});
     const n=Math.round((new Date(JAHR,0,0)-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
     const party=partyOffen(),bereit=party||a.phase==='after'||a.day===31&&raketeFertig(31);$('#svWand').classList.toggle('bereit',bereit);
-    $('#svGross').innerHTML=party?`Oles <b>Dachparty</b>`:a.phase==='after'?`Frohes neues Jahr <b>${JAHR}</b>`:bereit&&partyNeu()?`Dachparty um <b>${OLE_UHR} Uhr</b>`:bereit?`Alles bereit für <b>${JAHR}</b>`:n<=0?'Heute ist <b>Silvester!</b>':`Noch <b>${n}</b> Mal schlafen`;
+    $('#svGross').innerHTML=party?`Oles <b>Dachparty</b>`:a.phase==='after'?`Frohes neues Jahr <b>${JAHR}</b>`:a.day===31&&partyNeu()?`Dachparty um <b>${OLE_UHR} Uhr</b>`:bereit?`Alles bereit für <b>${JAHR}</b>`:n<=0?'Heute ist <b>Silvester!</b>':`Noch <b>${n}</b> Mal schlafen`;
     $('#svGross').style.fontSize='';const g=$('#svGross b');if(g&&n<=0&&!bereit)g.style.fontSize='3.3cqw';
     $('#svStart').textContent=party?'🎉 Aufs Dach zu Ole!':a.phase==='after'?'🎆 Feuerwerk ansehen':'🚀 Countdown starten'}
-  [Math.floor(rest/86400),Math.floor(rest/3600)%24,Math.floor(rest/60)%60,rest%60].forEach((v,i)=>$('#svZeit').children[i].firstChild.textContent=v);
+  const zr=a.day===31&&a.phase==='advent'&&partyNeu()&&partyRest()>0?partyRest():rest; /* heute zählt die Tafel bis zur Dachparty */
+  [Math.floor(zr/86400),Math.floor(zr/3600)%24,Math.floor(zr/60)%60,zr%60].forEach((v,i)=>$('#svZeit').children[i].firstChild.textContent=v);
   partyTick();
   /* echte Mitternacht: die letzten zehn Sekunden laufen von selbst, wenn die App offen ist */
   const vorher=letzterRest;letzterRest=rest; /* erst merken, dann starten: feuerwerk() ruft uhrTick wieder auf */
@@ -2670,7 +2674,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');
   if(b){const n=+b.dataset.a;if(S.auftrag[n])delete S.auftrag[n];else{S.auftrag[n]=1;konfetti();sndOk()}save();
     if($('#svListe').classList.contains('show'))planZeigen();else auftragZeigen(n);return}
-  if(e.target.closest('[data-zu]')||e.target.id==='svListe'){$('#svListe').classList.remove('show');refreshDoors()}
+  if(e.target.closest('[data-zu]')||e.target.id==='svListe'){{const ein=$('#svListe .einladung');$('#svListe').classList.remove('show');refreshDoors();if(ein)ole('happy',homeText(),2500)}}
 });
 
 /* ================= Feuerwerk ================= */
@@ -2807,7 +2811,15 @@ $('#ptBox').onclick=e=>{
   else if(e.target.closest('[data-erst]')){fwStopp();ole('happy','Mach sie in Ruhe fertig, Laura. Wir warten auf dem Dach auf dich!',2000);musicStart()}
 };
 function partyLos(){if(fw.zaehlt)return;fw.zaehlt=true;$('#ptBox').classList.remove('show');zaehlen()}
+/* Einladung: kommt am 31. beim ersten Öffnen, danach über die Tafel wieder lesbar */
+function einladungZeigen(){
+  S.einladung=JAHR;save();
+  $('#svListe').innerHTML=`<div class="einladung"><h2>🎉 Einladung zur Dachparty 🎉</h2><p><b>Liebe Laura,</b></p><p>heute ist Silvester! Bei uns im Wichteldorf ist es immer eine Stunde später als bei dir. Wenn wir Mitternacht haben, ist es bei dir erst</p><p class="uhr">23 Uhr</p><p>Dann sitzen alle Wichtel auf dem Dach, und wir machen ein riesiges Feuerwerk. Du bist eingeladen! Komm heute Abend hierher und bring deine Raketen mit.</p>${TAGE.some(n=>!raketeFertig(n))?'<p><b>Mach vorher alle deine Raketen fertig, damit sie mitfliegen können!</b></p>':'<p><b>Deine Raketen sind schon alle startklar. Super!</b></p>'}<p>Dein Wichtel Ole 🧦</p><button class="bigbtn green" data-zu>Ich komme, Ole!</button></div>`.replace('23 Uhr',OLE_UHR+' Uhr');
+  $('#svListe').classList.add('show');sndJuhu();
+}
+document.addEventListener('click',e=>{if(e.target.closest('#svGross')&&advent().day===31&&partyNeu()&&partyRest()>0&&!fw.an)einladungZeigen()});
 function partyTick(){ /* jede Sekunde */
+  if(S.einladung!==JAHR&&partyNeu()&&advent().phase==='advent'&&advent().day===31&&partyRest()>60&&frei())einladungZeigen();
   if(!partyOffen()&&!fw.party)return;
   const r=partyRest();
   if(fw.party){if(fw.zaehlt)return;const u=$('#ptUhr');if(r>0&&u)u.innerHTML=`Noch <b>${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}</b>`;
@@ -3020,7 +3032,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261231090624';
+  var BUILD = '20261231091100';
   function beschaeftigt(){ try { return !!(session || painting || fw.an || wahl.n); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

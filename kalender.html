@@ -308,6 +308,7 @@ body.test #testBanner{display:none}
   display:flex;gap:.8em;align-items:center;max-width:92vw}
 #ipadTipp button{border:none;background:var(--green);color:#fff;border-radius:10px;padding:.4em .9em;font-size:16px;font-weight:700}
 .svWechsel{position:absolute;left:.8%;top:1.2%;z-index:29;border:.2cqw solid rgba(255,255,255,.75);border-radius:1.8cqw;background:rgba(20,29,76,.8);color:#fff;font:700 1.45cqw Andika,sans-serif;min-height:3.3cqw;padding:.2cqw 1.2cqw;cursor:pointer}
+body.party #gear,body.party #musicBtn{z-index:7}
 #task.show~.svWechsel,body.fw .svWechsel,body.entwurf .svWechsel{display:none}
 
 /* ---------- Pflicht: ganz anmalen, dann Feuerwerk aussuchen ---------- */
@@ -2331,7 +2332,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261225171859';
+  var BUILD = '20261231090624';
   function beschaeftigt(){ try { return !!(session || painting); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

@@ -371,6 +371,21 @@ body.fw .rampe.dran .rakete>g{animation:wackel .35s ease-in-out infinite alterna
 .flug{position:absolute;z-index:23;pointer-events:none;overflow:visible}
 .flug .r{stroke:#3b2a1a;stroke-width:2.2;stroke-linejoin:round}.flug .ln{fill:none;stroke:#3b2a1a;stroke-width:2.2}.flug .dk{fill:#3b2a1a}
 
+/* ---------- Dachparty im Wichteldorf ---------- */
+#svParty{position:absolute;inset:0;width:100%;height:100%;z-index:8;display:none;pointer-events:none}
+body.party #svParty{display:block}
+body.party #ole{left:47%;bottom:40.6%;width:8.6%}
+body.party #bubble{left:56%;bottom:57%;width:25%;font-size:1.7cqw!important}body.party #bubble::after{left:-.3cqw}
+body.party #fwZahl{font-size:20cqw;top:3%}body.party #fwEnde{top:78%}
+#ptBox{position:absolute;left:4%;top:9%;width:46%;z-index:27;display:none;flex-direction:column;align-items:center;gap:1.1cqw;color:#fff}
+#ptBox.show{display:flex}#ptBox h2{margin:0;font-size:3cqw;color:var(--gold);text-align:center;text-shadow:0 .2cqw 1cqw #060a26}
+#ptUhr{font-size:2.4cqw;font-weight:700}#ptUhr:empty{display:none}#ptUhr b{font-size:5cqw;color:#fff;font-variant-numeric:tabular-nums}
+#svParty .lampe{animation:funkel 1.8s ease-in-out infinite}#svParty .wk{animation:funkel .3s linear infinite}
+#svParty .arme{display:none}body.jubel #svParty .arme{display:inline}
+#svParty .bein{animation:hops .9s ease-in-out infinite alternate}
+body.jubel #svParty .wi{animation:jubel .42s ease-in-out infinite alternate}@keyframes jubel{to{transform:translateY(-13px)}}
+@media (prefers-reduced-motion:reduce){#svParty *{animation:none!important}}
+
 /* ---------- nur im Entwurf: Vorschauleiste ---------- */
 #vorschau{display:none}
 body.entwurf{flex-direction:column;gap:10px;background:#141d4c}
@@ -424,6 +439,7 @@ body.beben #stage{animation:beben .5s linear}@keyframes beben{20%,60%{transform:
 @media (prefers-reduced-motion:reduce){#svHaus *,#svStrahl i,body.beben #stage{animation:none!important}}
 
 .svWechsel{position:absolute;left:.8%;top:1.2%;z-index:29;border:.2cqw solid rgba(255,255,255,.75);border-radius:1.8cqw;background:rgba(20,29,76,.8);color:#fff;font:700 1.45cqw Andika,sans-serif;min-height:3.3cqw;padding:.2cqw 1.2cqw;cursor:pointer}
+body.party #gear,body.party #musicBtn{z-index:7}
 #task.show~.svWechsel,body.fw .svWechsel,body.entwurf .svWechsel{display:none}
 
 /* ---------- Pflicht: ganz anmalen, dann Feuerwerk aussuchen ---------- */
@@ -706,6 +722,7 @@ html,body{background:#141d4c}#fs{display:none!important}
 <svg id="fassadenSchild" viewBox="0 0 1536 1024" preserveAspectRatio="none"><path d="M520,206 V240 M1000,206 V240" stroke="#7f92c9" stroke-width="7"/><rect x="446" y="228" width="628" height="88" rx="18" fill="#0d1436" stroke="#7f92c9" stroke-width="6"/><rect class="neon" x="458" y="240" width="604" height="64" rx="12" fill="none" stroke="#ff5ccf" stroke-width="4" style="color:#ff5ccf"/><text class="neon" x="760" y="288" text-anchor="middle" font-size="44" font-weight="700" letter-spacing="1" font-family="Andika,sans-serif" fill="#d9f8ff" style="color:#3fe0ff">Oles Raketenstation</text></svg>
   <svg id="svDeko" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true"></svg>
   <div id="fwHimmel"><svg viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff"><circle cx="83" cy="37" r="1.4" opacity="0.4"/><circle cx="480" cy="248" r="2.4" opacity="0.7"/><circle cx="877" cy="459" r="3.4" opacity="0.4"/><circle cx="1274" cy="670" r="1.9" opacity="0.7"/><circle cx="135" cy="181" r="2.9" opacity="0.4"/><circle cx="532" cy="392" r="1.4" opacity="0.7"/><circle cx="929" cy="603" r="2.4" opacity="0.4"/><circle cx="1326" cy="114" r="3.4" opacity="0.7"/><circle cx="187" cy="325" r="1.9" opacity="0.4"/><circle cx="584" cy="536" r="2.9" opacity="0.7"/><circle cx="981" cy="47" r="1.4" opacity="0.4"/><circle cx="1378" cy="258" r="2.4" opacity="0.7"/><circle cx="239" cy="469" r="3.4" opacity="0.4"/><circle cx="636" cy="680" r="1.9" opacity="0.7"/><circle cx="1033" cy="191" r="2.9" opacity="0.4"/><circle cx="1430" cy="402" r="1.4" opacity="0.7"/><circle cx="291" cy="613" r="2.4" opacity="0.4"/><circle cx="688" cy="124" r="3.4" opacity="0.7"/><circle cx="1085" cy="335" r="1.9" opacity="0.4"/><circle cx="1482" cy="546" r="2.9" opacity="0.7"/><circle cx="343" cy="57" r="1.4" opacity="0.4"/><circle cx="740" cy="268" r="2.4" opacity="0.7"/><circle cx="1137" cy="479" r="3.4" opacity="0.4"/><circle cx="1534" cy="690" r="1.9" opacity="0.7"/><circle cx="395" cy="201" r="2.9" opacity="0.4"/><circle cx="792" cy="412" r="1.4" opacity="0.7"/><circle cx="1189" cy="623" r="2.4" opacity="0.4"/><circle cx="50" cy="134" r="3.4" opacity="0.7"/><circle cx="447" cy="345" r="1.9" opacity="0.4"/><circle cx="844" cy="556" r="2.9" opacity="0.7"/><circle cx="1241" cy="67" r="1.4" opacity="0.4"/><circle cx="102" cy="278" r="2.4" opacity="0.7"/><circle cx="499" cy="489" r="3.4" opacity="0.4"/><circle cx="896" cy="0" r="1.9" opacity="0.7"/><circle cx="1293" cy="211" r="2.9" opacity="0.4"/><circle cx="154" cy="422" r="1.4" opacity="0.7"/><circle cx="551" cy="633" r="2.4" opacity="0.4"/><circle cx="948" cy="144" r="3.4" opacity="0.7"/><circle cx="1345" cy="355" r="1.9" opacity="0.4"/><circle cx="206" cy="566" r="2.9" opacity="0.7"/><circle cx="603" cy="77" r="1.4" opacity="0.4"/><circle cx="1000" cy="288" r="2.4" opacity="0.7"/><circle cx="1397" cy="499" r="3.4" opacity="0.4"/><circle cx="258" cy="10" r="1.9" opacity="0.7"/><circle cx="655" cy="221" r="2.9" opacity="0.4"/><circle cx="1052" cy="432" r="1.4" opacity="0.7"/><circle cx="1449" cy="643" r="2.4" opacity="0.4"/><circle cx="310" cy="154" r="3.4" opacity="0.7"/><circle cx="707" cy="365" r="1.9" opacity="0.4"/><circle cx="1104" cy="576" r="2.9" opacity="0.7"/><circle cx="1501" cy="87" r="1.4" opacity="0.4"/><circle cx="362" cy="298" r="2.4" opacity="0.7"/><circle cx="759" cy="509" r="3.4" opacity="0.4"/><circle cx="1156" cy="20" r="1.9" opacity="0.7"/><circle cx="17" cy="231" r="2.9" opacity="0.4"/><circle cx="414" cy="442" r="1.4" opacity="0.7"/><circle cx="811" cy="653" r="2.4" opacity="0.4"/><circle cx="1208" cy="164" r="3.4" opacity="0.7"/><circle cx="69" cy="375" r="1.9" opacity="0.4"/><circle cx="466" cy="586" r="2.9" opacity="0.7"/><circle cx="863" cy="97" r="1.4" opacity="0.4"/><circle cx="1260" cy="308" r="2.4" opacity="0.7"/><circle cx="121" cy="519" r="3.4" opacity="0.4"/><circle cx="518" cy="30" r="1.9" opacity="0.7"/><circle cx="915" cy="241" r="2.9" opacity="0.4"/><circle cx="1312" cy="452" r="1.4" opacity="0.7"/><circle cx="173" cy="663" r="2.4" opacity="0.4"/><circle cx="570" cy="174" r="3.4" opacity="0.7"/><circle cx="967" cy="385" r="1.9" opacity="0.4"/><circle cx="1364" cy="596" r="2.9" opacity="0.7"/></g><path d="M0,900 Q360,830 760,892 T1536,868 V1024 H0Z" fill="#aebbe0"/><path d="M0,950 Q420,908 820,944 T1536,926 V1024 H0Z" fill="#dfe6f7"/></svg></div>
+  <svg id="svParty" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true"></svg><div id="ptBox"></div>
   <canvas id="fw"></canvas><div id="fwZahl"></div><div id="fwText"></div>
   <div id="fwEnde"><button class="bigbtn" id="fwNoch">🎆 Noch mal</button><button class="bigbtn light" id="fwZu">Zum Wichtelhaus</button></div>
   <div id="svListe"></div><div id="svWahl"></div>
@@ -717,7 +734,7 @@ html,body{background:#141d4c}#fs{display:none!important}
 </div>
 
 <div id="vorschau"><p class="dreh">Handy quer halten, dann ist alles größer.</p>
-<button data-v="25">25.</button><button data-v="26">26.</button><button data-v="27">27.</button><button data-v="28">28.</button><button data-v="29">29.</button><button data-v="30">30.</button><button data-v="31">31.</button><button data-v="fertig">Alles fertig</button><button data-v="feuerwerk">Feuerwerk</button>
+<button data-v="25">25.</button><button data-v="26">26.</button><button data-v="27">27.</button><button data-v="28">28.</button><button data-v="29">29.</button><button data-v="30">30.</button><button data-v="31">31.</button><button data-v="fertig">Alles fertig</button><button data-v="feuerwerk">Feuerwerk</button><button data-v="party">Dachparty</button><button data-v="spaet">Laura kommt zu spät</button>
 <p>Entwurf: Tippe auf einen Tag, um ihn anzusehen. Diese Leiste sieht Laura nicht.</p></div>
 <!-- Elternbereich -->
 <div id="parent"><div class="panel">
@@ -771,7 +788,7 @@ function defState(){return{done:{},auftrag:{},form:{},bilder:{},settings:{sound:
 function loadState(){
   const d=defState();
   try{const s=JSON.parse(localStorage.getItem(LS)||'null');
-    if(s){d.done=s.done||{};d.auftrag=s.auftrag||{};d.form=s.form||{};d.bilder=s.bilder||{};Object.assign(d.settings,s.settings||{});
+    if(s){d.done=s.done||{};d.auftrag=s.auftrag||{};d.form=s.form||{};d.party=s.party||0;d.bilder=s.bilder||{};Object.assign(d.settings,s.settings||{});
       d.custom.tage=(s.custom&&s.custom.tage)||{};d.custom.nachrichten=(s.custom&&s.custom.nachrichten)||{};}}catch(e){}
   return d;
 }
@@ -2368,7 +2385,7 @@ function initParent(){
   let clr=0;$('#pCustomClear').onclick=e=>{if(!clr){clr=1;e.target.textContent='Wirklich löschen?';setTimeout(()=>{clr=0;e.target.textContent='Eigene Aufgaben löschen'},3000);return}
     S.custom={tage:{},nachrichten:{}};save();clr=0;e.target.textContent='Eigene Aufgaben löschen';$('#importMsg').textContent='Eigene Aufgaben gelöscht.';openParent()};
   let rst=0;$('#pReset').onclick=e=>{if(!rst){rst=1;e.target.textContent='Wirklich zurücksetzen?';setTimeout(()=>{rst=0;e.target.textContent='Fortschritt und Bilder zurücksetzen'},3000);return}
-    S.done={};S.auftrag={};S.form={};S.bilder={};save();rst=0;e.target.textContent='Fortschritt und Bilder zurücksetzen';renderParentInfo()};
+    S.done={};S.auftrag={};S.form={};S.bilder={};S.party=0;save();rst=0;e.target.textContent='Fortschritt und Bilder zurücksetzen';renderParentInfo()};
   $('#pCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(SAMPLE,null,2));$('#pCopyMsg').textContent='Kopiert.'}catch(e){$('#pCopyMsg').textContent='Kopieren nicht möglich – Text markieren und kopieren.'}};
 }
 
@@ -2450,11 +2467,12 @@ function generateDay(n){return PLAN[n].auf.map(buildTask).filter(Boolean)}
 function homeText(){
   const a=advent(),offen=TAGE.filter(n=>canOpen(n)&&!S.done[n]);
   if(a.phase==='before')return `Achtung, Laura, Baustelle! Wir bauen mein Haus zur Raketenstation um. ${a.left===1?'Morgen':`In ${a.left} Tagen`} ist deine erste Rakete dran!`;
-  if(a.phase==='after')return `Frohes neues Jahr, Laura! Willst du das Feuerwerk noch mal sehen?`;
+  if(a.phase==='after'&&!partyOffen())return `Frohes neues Jahr, Laura! Willst du das Feuerwerk noch mal sehen?`;
   const weiss=TAGE.find(n=>S.done[n]&&!raketeFertig(n));
   if(weiss)return istBemalt(weiss)?`Wie soll Rakete ${weiss} explodieren? Tipp drauf und such es dir aus!`:`Rakete ${weiss} ist noch nicht ganz bunt, Laura. Tipp drauf und mal sie an!`;
-  if(S.done[31]&&a.day===31)return 'Alles ist bereit, Laura! Drück auf den roten Knopf!';
-  if(offen.includes(a.day))return a.day===31?'Heute ist Silvester, Laura! Mach die letzte Rakete startklar!':`Hallo Laura! Heute wollen wir: ${PLAN[a.day].kurz}. Tipp auf Rampe ${a.day}!`;
+  if(partyOffen())return partyRest()>60?`Komm schnell, Laura! Um ${OLE_UHR} Uhr geht unsere Dachparty los!`:'Laura, wir warten auf dem Dach auf dich!';
+  if(S.done[31]&&a.day===31)return partyNeu()?`Alles bereit, Laura! Um ${OLE_UHR} Uhr ist bei uns im Wichteldorf schon Mitternacht. Dann feiern wir auf dem Dach!`:'Alles ist bereit, Laura! Drück auf den roten Knopf!';
+  if(offen.includes(a.day))return a.day===31?'Heute ist Silvester, Laura! Mach die letzte Rakete startklar! Um '+OLE_UHR+' Uhr feiern wir auf dem Dach.':`Hallo Laura! Heute wollen wir: ${PLAN[a.day].kurz}. Tipp auf Rampe ${a.day}!`;
   if(offen.length)return `Rampe ${offen[0]} ist noch leer. Hilfst du mir?`;
   return `Toll, Laura! Rampe ${a.day} ist fertig. Tipp auf eine Rakete, wenn du sie ändern willst.`;
 }
@@ -2580,7 +2598,7 @@ function buildDoors(){
    <button id="svPlan" type="button" aria-label="Oles Silvester-Plan öffnen"></button></div>`+
    TAGE.map((n,i)=>`<button type="button" class="rampe" data-n="${n}" aria-label="Rampe ${n}" style="left:${(16.4+i*11.2).toFixed(1)}%"></button>`).join('');
   document.querySelectorAll('.rampe').forEach(b=>b.onclick=()=>doorClick(+b.dataset.n,b));
-  $('#svPlan').onclick=planZeigen;$('#svStart').onclick=()=>feuerwerk();
+  $('#svPlan').onclick=planZeigen;$('#svStart').onclick=()=>partyOffen()?partyZeigen():feuerwerk();
   refreshDoors();
 }
 function refreshDoors(){
@@ -2591,21 +2609,23 @@ function refreshDoors(){
   $('#svPlan').innerHTML=a.phase==='before'?balken+`<span class="info">Hier entsteht Oles <strong style="color:#3fe0ff">Raketenstation</strong>.<br>Erste Rakete: <strong style="color:#ffd84d">26. Dezember</strong></span>`:(up<100?balken:'<b>Oles Silvester-Plan</b>')+TAGE.map(n=>`<span class="${raketeFertig(n)?'ok':n===a.day?'jetzt':''}"><u>${raketeFertig(n)?'✓':''}</u>${PLAN[n].kurz}${S.auftrag[n]?'<em>★</em>':''}</span>`).join('');
   svDekoZeigen();uhrTick(true);
 }
-function svJetzt(){const n=new Date();if(!S.settings.testDate)return n;const d=nowDate();d.setHours(n.getHours(),n.getMinutes(),n.getSeconds());return d}
+let testUhr=0; /* nur Entwurf: Versatz in ms */
+function svJetzt(){const n=new Date(Date.now()+testUhr);if(!S.settings.testDate)return n;const d=nowDate();d.setHours(n.getHours(),n.getMinutes(),n.getSeconds());return d}
 let uhrMin=-1,letzterRest=null,letzterTag='';
 function uhrTick(neu){
   const d=svJetzt(),a=advent(),rest=Math.max(0,Math.floor((new Date(JAHR,0,1)-d)/1000));
   if(neu===true||d.getMinutes()!==uhrMin){uhrMin=d.getMinutes();$('#svZiffer').innerHTML=clockSVG(d.getHours(),uhrMin);
     $('#svDatum').textContent=d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'});
     const n=Math.round((new Date(JAHR,0,0)-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
-    const bereit=a.phase==='after'||a.day===31&&raketeFertig(31);$('#svWand').classList.toggle('bereit',bereit);
-    $('#svGross').innerHTML=a.phase==='after'?`Frohes neues Jahr <b>${JAHR}</b>`:bereit?`Alles bereit für <b>${JAHR}</b>`:n<=0?'Heute ist <b>Silvester!</b>':`Noch <b>${n}</b> Mal schlafen`;
+    const party=partyOffen(),bereit=party||a.phase==='after'||a.day===31&&raketeFertig(31);$('#svWand').classList.toggle('bereit',bereit);
+    $('#svGross').innerHTML=party?`Oles <b>Dachparty</b>`:a.phase==='after'?`Frohes neues Jahr <b>${JAHR}</b>`:bereit&&partyNeu()?`Dachparty um <b>${OLE_UHR} Uhr</b>`:bereit?`Alles bereit für <b>${JAHR}</b>`:n<=0?'Heute ist <b>Silvester!</b>':`Noch <b>${n}</b> Mal schlafen`;
     $('#svGross').style.fontSize='';const g=$('#svGross b');if(g&&n<=0&&!bereit)g.style.fontSize='3.3cqw';
-    $('#svStart').textContent=a.phase==='after'?'🎆 Feuerwerk ansehen':'🚀 Countdown starten'}
+    $('#svStart').textContent=party?'🎉 Aufs Dach zu Ole!':a.phase==='after'?'🎆 Feuerwerk ansehen':'🚀 Countdown starten'}
   [Math.floor(rest/86400),Math.floor(rest/3600)%24,Math.floor(rest/60)%60,rest%60].forEach((v,i)=>$('#svZeit').children[i].firstChild.textContent=v);
+  partyTick();
   /* echte Mitternacht: die letzten zehn Sekunden laufen von selbst, wenn die App offen ist */
   const vorher=letzterRest;letzterRest=rest; /* erst merken, dann starten: feuerwerk() ruft uhrTick wieder auf */
-  if(!S.settings.testDate&&rest<=11&&rest>0&&vorher>11&&!session&&!painting&&!fw.an&&!wahl.n)feuerwerk();
+  if(!S.settings.testDate&&rest<=11&&rest>0&&vorher>11&&!session&&!painting&&(!fw.an||fw.party&&!fw.zaehlt)&&!wahl.n){partyAuto=false;feuerwerk()}
   /* App bleibt über Nacht offen: neuer Tag, neue Rampe */
   const tag=nowDate().toDateString();if(tag!==letzterTag&&!session&&!painting&&!fw.an){const neuerTag=letzterTag!=='';letzterTag=tag;if(neuerTag){refreshDoors();ole(null,homeText())}}
 }
@@ -2698,7 +2718,7 @@ function fwBild(ts,st){
 /* Start einer Rakete von ihrer Rampe */
 function starten(n){
   const b=document.querySelector(`.rampe[data-n="${n}"]`);if(!b||b.classList.contains('leer'))return;
-  clearTimeout(fw.auto);b.classList.remove('dran');fw.flug++;
+  clearTimeout(fw.auto);b.classList.remove('dran');fw.flug++;if(fw.party)say('');
   const st=$('#stage').getBoundingClientRect(),r=b.getBoundingClientRect(),v=document.createElementNS('http://www.w3.org/2000/svg','svg');
   v.setAttribute('viewBox','0 0 170 350');v.classList.add('flug');v.style.cssText=`left:${(r.left-st.left)/st.width*100}%;top:${(r.top-st.top)/st.height*100}%;width:10.8%;height:33.4%`;
   v.innerHTML=`<g transform="translate(85 272) scale(1.12)"><g class="flamme"><path d="M-17,-4 Q-26,34 0,72 Q26,34 17,-4Z" fill="#ff8c1a"/><path d="M-9,-4 Q-13,22 0,46 Q13,22 9,-4Z" fill="#fff3b0"/></g>${raketeBunt(n)}${GLANZ}</g>`;
@@ -2706,7 +2726,7 @@ function starten(n){
   document.body.classList.remove('beben');void b.offsetWidth;document.body.classList.add('beben');
   {const x=(r.left+r.width/2-st.left)/st.width,y=(r.top+r.height*.8-st.top)/st.height*2/3;for(let i=0;i<46;i++){const w=(Math.random()<.5?-1:1)*Math.random()*.085;fw.p.push({x,y,dx:w,dy:-Math.random()*.035+Math.abs(w)*.1,t:0,d:1.2+Math.random()*1.2,f:['#ffffff','#cfd6ea','#ffcf7a'][i%3],g:-.006,r:.006+Math.random()*.007,w:1})}if(!fw.lauf){fw.lauf=true;fw.last=0;requestAnimationFrame(z=>fwBild(z))}}
   v.querySelector('.flamme').animate([{transform:'scaleY(1)'},{transform:'scaleY(.65)'},{transform:'scaleY(1.1)'}],{duration:160,iterations:Infinity});
-  const mx=(r.left+r.width/2-st.left)/st.width,zr=S.form[n]&&S.form[n].f==='laura'?.23:.16,zx=Math.min(1-zr,Math.max(zr,.5+(mx-.5)*1.2)),zy=.17+(n%2)*.1,hoch=(r.top-st.top)/st.height*2/3+.1-zy;
+  const mx=(r.left+r.width/2-st.left)/st.width,zr=S.form[n]&&S.form[n].f==='laura'?.23:.16,zx=Math.min(1-zr,Math.max(zr,.5+(mx-.5)*1.2)),zy=fw.party?.15+(n%2)*.06:.17+(n%2)*.1,hoch=(r.top-st.top)/st.height*2/3+.1-zy;
   if(S.settings.sound)try{const t=ac().currentTime+.01;slide(280,1900,t,1.15,.07,'sine',11);kratz(t,1.1,.16)}catch(e){}
   v.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate(0,-1.2cqw) scale(1)',offset:.15},{transform:`translate(${((zx-mx)*100).toFixed(1)}cqw,${(-hoch*100).toFixed(1)}cqw) scale(.4)`}],{duration:1250,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'});
   spaeter(()=>{v.remove();explosion(zx,zy,S.form[n]||{f:'stern',c:'bunt',e:'funken'},n,fw,1);fw.flug--;weiter()},1240);
@@ -2715,6 +2735,7 @@ function weiter(){
   const uebrig=[...document.querySelectorAll('.rampe.dran')];
   if(uebrig.length){clearTimeout(fw.auto);fw.auto=setTimeout(()=>{if(fw.an)starten(+uebrig[0].dataset.n)},7000);return}
   if(fw.flug||!fw.frei)return;fw.frei=false;$('#fwText').textContent='';
+  if(fw.party){spaeter(partyFinale,1500);return}
   spaeter(()=>{ /* großes Finale */
     [[.2,.2,26],[.8,.18,29],[.35,.12,31],[.66,.14,27],[.5,.2,31]].forEach(([x,y,n],i)=>spaeter(()=>knall(x,y,n,.1,2),i*420));
     spaeter(()=>{knall(.5,.21,'jahr',.17,6.5);sndWin();ole('happy',`Frohes neues Jahr, Laura!`,4000)},2700);
@@ -2724,27 +2745,112 @@ function weiter(){
 function feuerwerk(){
   if(session||painting)return;
   fwStopp();fw.an=true;window.SV_NACHT=true;himmel();musicStop();document.body.classList.add('fw');$('#svListe').classList.remove('show');
+  zaehlen();
+}
+function zaehlen(){
   ole('happy','Zähl mit mir rückwärts, Laura!',1500);
   let z=10;const el=$('#fwZahl');
   const tick=()=>{el.textContent=z;el.classList.remove('plopp');void el.offsetWidth;el.classList.add('plopp');tone([z?520:1040],z?.14:.5);
     if(z--)spaeter(tick,1000);else spaeter(()=>{el.textContent='';fw.frei=true;
       document.querySelectorAll('.rampe.fertig').forEach(b=>b.classList.add('dran'));
-      $('#fwText').textContent=document.querySelector('.rampe.dran')?'Tipp auf deine Raketen!':'';ole('happy','Jetzt! Tipp auf eine Rakete!',1500);weiter()},900)};
+      if(fw.party)partyJubel();
+      $('#fwText').textContent=document.querySelector('.rampe.dran')?'Tipp auf deine Raketen!':'';ole('happy',document.querySelector('.rampe.dran')?'Jetzt! Tipp auf eine Rakete!':'Juhuuu!',1500);weiter()},900)};
   spaeter(tick,1300);
 }
 function fwStopp(){
-  fw.zeit.forEach(clearTimeout);clearTimeout(fw.auto);fw.zeit=[];fw.p=[];fw.flug=0;fw.frei=false;fw.an=false;
+  fw.zeit.forEach(clearTimeout);clearTimeout(fw.auto);fw.zeit=[];fw.p=[];fw.flug=0;fw.frei=false;fw.an=false;partyWeg();
   document.querySelectorAll('.flug').forEach(x=>x.remove());$('#fwZahl').textContent='';$('#fwText').textContent='';$('#fwEnde').classList.remove('show');
   document.body.classList.remove('fw');window.SV_NACHT=false;himmel();refreshDoors();
 }
-$('#fwNoch').onclick=()=>feuerwerk();
+$('#fwNoch').onclick=()=>fw.party?partyZeigen(true):feuerwerk();
 $('#fwZu').onclick=()=>{fwStopp();ole(null,homeText());musicStart()};
+
+/* ================= Dachparty im Wichteldorf =================
+   Bei den Wichteln ist es eine Stunde später: Um OLE_UHR unserer Zeit ist dort Mitternacht.
+   Kommt Laura später, warten alle auf sie. */
+const OLE_UHR=23;
+let partyAuto=true;
+const partyRest=()=>Math.ceil((new Date(JAHR-1,11,31,OLE_UHR)-svJetzt())/1000);
+const partyNeu=()=>S.party!==JAHR;
+const partyOffen=()=>partyNeu()&&partyRest()<=900&&partyRest()>-2*86400; /* ab 15 Minuten vorher, bis 2. Januar abends */
+const frei=()=>!session&&!painting&&!wahl.n&&!fw.an&&!document.hidden&&$('#startScreen').classList.contains('hide')&&!$('#parent').classList.contains('show')&&!$('#svListe').classList.contains('show');
+const DORF=[[175,'#2a6fdb','#e5679b'],[275,'#8e44ad','#f2a516'],[375,'#2e9d5b','#c8302c'],[475,'#ff8c1a','#1e5bb8'],[575,'#e5679b','#2e9d5b'],[930,'#f2c14e','#8e44ad'],[1040,'#c8302c','#2e9d5b'],[1145,'#2a6fdb','#ff8c1a'],[1250,'#2e9d5b','#e5679b'],[1355,'#8e44ad','#2a6fdb']];
+function dorfSVG(){
+  const haus=(x,y,k,f)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-60" y="-70" width="120" height="80" fill="${f}"/><path d="M-80,-64 L0,-140 L80,-64Z" fill="#eef3ff"/><rect x="-38" y="-48" width="28" height="30" rx="4" fill="#ffd97a"/><rect x="12" y="-48" width="28" height="30" rx="4" fill="#ffd97a"/></g>`;
+  let s=haus(70,560,.95,'#5b3f63')+haus(1470,560,.95,'#3f5470')+haus(240,520,.55,'#4b4470')+haus(1320,518,.55,'#5b3f63')+haus(690,515,.5,'#3f5470')+haus(980,515,.5,'#4b4470');
+  /* Schornstein, Wichtel, dann das Dach davor, zuletzt die baumelnden Beine */
+  s+='<rect x="640" y="500" width="46" height="110" fill="#7a4438" stroke="#3b2a1a" stroke-width="3"/><rect x="632" y="488" width="62" height="20" rx="6" fill="#fff"/>';
+  DORF.forEach(([x,m,j],i)=>{const w=i%3===1;s+=`<g class="wi" style="animation-delay:${-(i*37%100)/100}s"><g transform="translate(${x} 608) scale(1.35)">${dachWichtel(m,j,`<g class="arme"><path d="M-11,-30 L-25,-52 M11,-30 L25,-52" ${ARM}/>${w?'<path d="M25,-52 L31,-76" stroke="#cfd6ea" stroke-width="2.5"/><g class="wk"><path d="M31,-90 V-66 M19,-78 H43 M23,-86 L39,-70 M39,-86 L23,-70" stroke="#fff3b0" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="-78" r="4" fill="#fff"/></g>':i%3===2?'<path d="M-32,-64 h13 l-2,14 h-9Z" fill="#e53935" stroke="#3b2a1a" stroke-width="1.5"/>':''}</g>`)}</g></g>`});
+  s+='<path d="M96,598 H1440 L1536,730 H0Z" fill="#a8412f"/><path d="M60,650 H1476 M28,692 H1508" stroke="#7c2c20" stroke-width="5"/><path d="M84,612 Q92,584 130,586 H1406 Q1444,584 1452,612 Q1420,640 1380,618 Q1320,646 1260,620 Q1180,644 1110,620 Q1030,646 950,620 Q860,644 770,622 Q680,646 600,620 Q510,644 430,620 Q340,646 270,620 Q200,644 150,620 Q110,638 84,612Z" fill="#f7faff"/><rect x="40" y="730" width="1456" height="200" fill="#6d4a35"/><path d="M0,724 H1536 V742 H0Z" fill="#f7faff"/>';
+  for(let x=95;x<1480;x+=172)s+=`<rect x="${x-27}" y="770" width="64" height="80" rx="8" fill="#ffd97a" stroke="#3b2a1a" stroke-width="5"/><path d="M${x+5},770 v80 M${x-27},810 h64" stroke="#3b2a1a" stroke-width="4"/>`;
+  s+='<path d="M0,930 Q400,905 800,926 T1536,915 V1024 H0Z" fill="#dfe6f7"/>';
+  const f=['#ff6b6b','#ffd84d','#5ad1ff','#8dff7a'];for(let i=0;i<29;i++)s+=`<circle class="lampe" cx="${46+i*52}" cy="${748+(i%2)*5}" r="6.5" fill="${f[i%4]}" style="animation-delay:${i%5*.35}s"/>`;
+  DORF.forEach(([x],i)=>{s+=`<g class="bein" style="animation-delay:${-(i*53%100)/100}s"><path d="M${x-9},600 L${x-11},620 M${x+9},600 L${x+11},620" stroke="#5a3b22" stroke-width="10" stroke-linecap="round"/><ellipse cx="${x-13}" cy="625" rx="11" ry="6" fill="#2b1a10"/><ellipse cx="${x+13}" cy="625" rx="11" ry="6" fill="#2b1a10"/></g>`});
+  return s;
+}
+function partyZeigen(sofort){
+  if(session||painting||wahl.n)return;
+  fwStopp();partyAuto=false;fw.an=true;fw.party=true;fw.zaehlt=false;window.SV_NACHT=true;himmel();musicStop();
+  $('#svParty').innerHTML=dorfSVG();document.body.classList.add('fw','party');$('#svListe').classList.remove('show');
+  if(sofort===true){partyLos();return}
+  const r=partyRest(),spaet=r<-60,rest=TAGE.filter(n=>canOpen(n)&&!raketeFertig(n));
+  $('#ptBox').innerHTML=`<h2>${r>0?'Dachparty im Wichteldorf':spaet?'Da bist du ja, Laura!':'Es ist Mitternacht im Wichteldorf!'}</h2><div id="ptUhr"></div>`+
+   (r>0?'':`<button class="bigbtn" data-los>🎆 ${spaet?'Ja, jetzt geht es los!':'Los geht’s!'}</button>`)+
+   (rest.length?`<button class="bigbtn light" data-erst>🎨 Erst meine Raketen fertig machen</button>`:'');
+  $('#ptBox').classList.add('show');
+  ole('happy',spaet?'Laura! Wir haben schon auf dich gewartet. Gut, dass du doch noch kommst! Dann können wir endlich anfangen!'
+   :r>0?'Schön, dass du da bist, Laura! Bei uns ist gleich Mitternacht. Die Wichtel sitzen schon auf dem Dach.':'Du kommst genau richtig, Laura! Bei uns ist jetzt Mitternacht!',2500);
+  partyTick();
+}
+$('#ptBox').onclick=e=>{
+  if(e.target.closest('[data-los]'))partyLos();
+  else if(e.target.closest('[data-erst]')){fwStopp();ole('happy','Mach sie in Ruhe fertig, Laura. Wir warten auf dem Dach auf dich!',2000);musicStart()}
+};
+function partyLos(){if(fw.zaehlt)return;fw.zaehlt=true;$('#ptBox').classList.remove('show');zaehlen()}
+function partyTick(){ /* jede Sekunde */
+  if(!partyOffen()&&!fw.party)return;
+  const r=partyRest();
+  if(fw.party){if(fw.zaehlt)return;const u=$('#ptUhr');if(r>0&&u)u.innerHTML=`Noch <b>${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}</b>`;
+    if(r<=11&&r>0)partyLos();else if(r<=0&&!$('#ptBox [data-los]'))partyZeigen();return}
+  if(partyAuto&&r<=11&&frei()){partyAuto=false;partyZeigen()} /* erst merken, dann zeigen: fwStopp() ruft uhrTick wieder auf */
+}
+function partyWeg(){fw.party=fw.zaehlt=false;clearInterval(fw.neben);document.body.classList.remove('party','jubel');$('#ptBox').classList.remove('show');$('#svParty').innerHTML=''}
+/* Wichtel jubeln und schießen nebenbei eigene kleine Raketen */
+const FIG=['stern','herz','blume','smiley','schnee','klee','falter','ringe','spirale'],BUNT=['bunt','gold','pink','eis'];
+const los=a=>a[Math.floor(Math.random()*a.length)];
+function wichtelRakete(x,y,figur,R=.085,regen){
+  if(fw.p.length>1500)return;const f=TOENE[los(BUNT)][1],y0=.385;
+  for(let i=0;i<9;i++)spaeter(()=>{fw.p.push({x:x+(Math.random()-.5)*.004,y:y0+(y-y0)*(i/9),dx:0,dy:.012,t:0,d:.45,f:i%2?'#ffd84d':'#fff3b0',g:.03,r:.0026});if(!fw.lauf){fw.lauf=true;fw.last=0;requestAnimationFrame(z=>fwBild(z))}},i*60);
+  if(S.settings.sound)try{slide(420,1700,ac().currentTime+.01,.55,.025,'sine',9)}catch(e){}
+  spaeter(()=>{knall(x,y,figur||los(FIG),R,2.1,f);
+    if(regen)spaeter(()=>{for(let i=0;i<70;i++){const a=Math.random()*6.283,q=R*Math.random();fw.p.push({x:x+q*Math.cos(a),y:y+q*Math.sin(a),dx:.02*Math.cos(a),dy:.01,t:0,d:1.2+Math.random()*1.3,f:i%3?'#ffd84d':'#fff3b0',g:.05,r:.0019})}},700)},560);
+}
+function partyJubel(){
+  document.body.classList.add('jubel');clearInterval(fw.neben);
+  fw.neben=setInterval(()=>{if(fw.frei&&!document.hidden)wichtelRakete(los([.09,.18,.82,.91]),.08+Math.random()*.1,null,.06)},2400);
+}
+function partyFinale(){
+  clearInterval(fw.neben);$('#fwText').textContent='';ole('happy','Und jetzt kommen unsere Raketen! Alle auf einmal!',2500);
+  let t=1200;const R=(ab,x,y,f,r,g)=>spaeter(()=>wichtelRakete(x,y,f,r,g),ab);
+  [.12,.3,.48,.66,.84].forEach((x,i)=>R(t+=600,x,.13+(i%2)*.06,FIG[i],.09));                       /* der Reihe nach */
+  t+=900;for(let i=0;i<4;i++){t+=950;R(t,.14+i*.09,.12+(i%2)*.07,FIG[i+3],.09);R(t+120,.86-i*.09,.12+(i%2)*.07,FIG[i+3],.09)} /* Paare von außen nach innen */
+  spaeter(()=>say('Ohhh! Aaaah!'),t);
+  t+=900;[.2,.5,.8].forEach((x,i)=>R(t+=750,x,.15,'ringe',.13,true));                               /* Goldregen */
+  t+=1500;spaeter(()=>{say('Haltet eure Mützen fest!');document.body.classList.remove('beben');void document.body.offsetWidth;document.body.classList.add('beben')},t);
+  for(let i=0;i<22;i++)R(t+=250,.08+((i*.382)%1)*.84,.07+((i*.618)%1)*.15,null,.07);                /* Schlussfeuer */
+  t+=1900;spaeter(()=>{say('');knall(.5,.2,'laura',.15,3.4,TOENE.bunt[1])},t);
+  t+=3600;spaeter(()=>{fw.p=[];knall(.5,.2,'jahr',.17,7);sndWin();konfetti();S.party=JAHR;save();ole('happy','',4000)},t);
+  spaeter(()=>{ /* erst reden, wenn die große Zahl verglüht ist */
+    ole('happy',partyRest()>-3600?'Frohes neues Jahr, Laura! Bei uns ist es schon da, bei euch erst um Mitternacht. Dann starten wir deine Raketen noch mal!':'Frohes neues Jahr, Laura! So schön war Silvester noch nie!',4000)},t+6800);
+  spaeter(()=>{$('#fwText').textContent='Frohes neues Jahr, Laura!';$('#fwEnde').classList.add('show')},t+1500);
+}
 
 /* ---------- Entwurf: Tage durchschalten ---------- */
 function vorschau(t){
+  const pt={party:[OLE_UHR-1,59,30],spaet:[OLE_UHR,20,0]}[t];testUhr=0;partyAuto=true;if(pt){const n=new Date();testUhr=new Date(n.getFullYear(),n.getMonth(),n.getDate(),...pt)-n}S.party=0;
   $('#startScreen').classList.add('hide');$('#parent').classList.remove('show');
   if(session||painting)closeTask();if(fw.an)fwStopp();wahl.n=0;$('#svWahl').classList.remove('show');
-  const alle=t==='fertig'||t==='feuerwerk';
+  const alle=t==='fertig'||t==='feuerwerk'||!!pt;
   S.settings.testDate=`${JAHR-1}-12-${alle?31:t}`;S.done={};S.auftrag={};S.form={};S.bilder={};
   TAGE.forEach(n=>{if(alle||n<t){S.done[n]={fehler:0,aufgaben:4,am:''};S.bilder[n]={};rkFlaechen(n).forEach(([i,f])=>S.bilder[n][i]=f==='#ffffff'?'#fdd835':f);S.form[n]={f:FIGUREN[[0,7,3,1,2,9][n-26]][0],c:['gold','rakete','rakete','pink','gold','bunt'][n-26],e:Object.keys(EXTRAS)[n%3]};if(n<30&&n!==27)S.auftrag[n]=1}});
   save();refreshDoors();ole(null,homeText());
@@ -2914,7 +3020,7 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261225171859';
+  var BUILD = '20261231090624';
   function beschaeftigt(){ try { return !!(session || painting || fw.an || wahl.n); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;

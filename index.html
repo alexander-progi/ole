@@ -471,6 +471,39 @@ body.party #gear,body.party #musicBtn{z-index:7}
 #svWahl .tupfen{display:flex;gap:.25cqw}#svWahl .tupfen i{width:1.3cqw;height:1.3cqw;border-radius:50%}
 #svWahl .bigbtn{align-self:stretch;font-size:2cqw;padding:.9cqw}#svWahl .bigbtn:disabled{background:#4a5170;box-shadow:none;color:#aab2d5}
 
+/* ================= Ruhetag am 1. Januar ================= */
+#neujahr{position:absolute;inset:0;z-index:40;display:none;background:#f2f5fd;user-select:none;-webkit-user-select:none}
+body.ruhetag #neujahr{display:block}
+body.ruhetag #ipadTipp{display:none!important}
+#njBild{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-touch-callout:none}
+#njBild text{pointer-events:none}
+#njSprich{position:absolute;left:25%;top:4%;width:39%;min-height:15.6cqw;box-sizing:border-box;background:#fff;border:.35cqw solid #6b4220;border-radius:2cqw;padding:1.1cqw 1.6cqw;font-size:2.15cqw;line-height:1.35;color:#3b2a1a;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#njSprich::after{content:"";position:absolute;left:68%;bottom:-1.5cqw;width:2.4cqw;height:2.4cqw;background:#fff;border:solid #6b4220;border-width:0 .35cqw .35cqw 0;transform:rotate(45deg)}
+#njZahl{position:absolute;right:2.2%;top:61%;background:#234a2b;color:#fff;border-radius:1.4cqw;padding:.3cqw 1.2cqw;font-size:2cqw;font-weight:700;pointer-events:none}#njZahl b{color:#ffe08a;font-size:2.8cqw}
+#njWeg{position:absolute;left:1.2%;top:2%;border:.2cqw solid #fff;border-radius:1.8cqw;background:rgba(20,29,76,.8);color:#fff;font:700 1.5cqw Andika,sans-serif;min-height:3.6cqw;padding:.3cqw 1.3cqw;cursor:pointer}
+#njEnde{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62%;box-sizing:border-box;background:#fffdf4;border:.5cqw solid #6b4220;border-radius:2cqw;padding:2cqw 2.4cqw;display:none;flex-direction:column;align-items:center;gap:1.3cqw;text-align:center;color:#3b2a1a;font-size:2.1cqw;line-height:1.35;box-shadow:0 1cqw 3cqw rgba(30,30,80,.35)}
+#njEnde.show{display:flex}#njEnde h2{margin:0;color:#c8302c;font-size:3.2cqw}#njEnde p{margin:0}#njEnde .acht{background:#ffe9c9;border-radius:1.2cqw;padding:.8cqw 1.3cqw}
+#njEnde div{display:flex;gap:1.2cqw}
+#njHand{position:absolute;left:36%;top:91%;font-size:6cqw;line-height:1;display:none;pointer-events:none}#njHand.show{display:block;animation:njHand 3.4s ease-in-out infinite}
+@keyframes njHand{0%,12%{transform:none;opacity:1}75%{transform:translate(52cqw,-9cqw);opacity:1}88%,100%{transform:translate(52cqw,-9cqw);opacity:0}}
+#njAuf{display:none;position:absolute;left:.8%;top:7.5%;z-index:29;border:.2cqw solid rgba(255,255,255,.75);border-radius:1.8cqw;background:rgba(20,29,76,.8);color:#fff;font:700 1.45cqw Andika,sans-serif;min-height:3.3cqw;padding:.2cqw 1.2cqw;cursor:pointer}
+body.neujahr #njAuf{display:block}body.fw #njAuf,#task.show~#njAuf{display:none}
+#njBild .teil{cursor:grab}#njBild .teil .in{transition:transform .15s}#njBild .zieht .in{transform:scale(1.25)}
+#njBild .kf{transition:opacity .6s}#njBild .kf.weg{opacity:0}
+#njBild .zz text{animation:njz 3.6s ease-in-out infinite;animation-delay:var(--d)}@keyframes njz{0%,100%{opacity:.25}50%{opacity:1}}
+#njBild .zz text:nth-child(2){animation-delay:calc(var(--d) + .5s)}#njBild .zz text:nth-child(3){animation-delay:calc(var(--d) + 1s)}
+#njBild .atmet,#njBild .blase,#njBild .weht,#njBild .strampelt,#njTonne,#njTonne .deckel,#njTonne .mund,#njTonne .auge{transform-box:fill-box}
+#njBild .atmet{transform-origin:50% 100%;animation:njatmet 3.6s ease-in-out infinite}@keyframes njatmet{50%{transform:scaleY(1.07)}}
+#njBild .blase{transform-origin:100% 0;animation:njblase 3.6s ease-in-out infinite}@keyframes njblase{0%,100%{transform:scale(.25)}55%{transform:scale(1.15)}}
+#njBild .weht{transform-origin:50% 0;animation:njweht 2.8s ease-in-out infinite alternate}@keyframes njweht{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+#njBild .strampelt{transform-origin:50% 100%;animation:njstr 4s ease-in-out infinite}@keyframes njstr{0%,60%,100%{transform:none}66%,78%{transform:rotate(-7deg)}72%,84%{transform:rotate(7deg)}}
+#njTonne{transform-origin:50% 100%}#njTonne .deckel{transform-origin:100% 100%;transition:transform .18s}#njTonne.auf .deckel{transform:rotate(38deg)}
+#njTonne .mund{transform-origin:50% 0}#njTonne.auf .mund{transform:scaleY(1.35)}
+#njTonne .auge{transform-origin:50% 50%;animation:njauge 5s infinite}@keyframes njauge{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+#njTonne.kaut{animation:njkaut .55s ease-in-out}@keyframes njkaut{25%{transform:scale(1.08,.9)}55%{transform:scale(.95,1.07)}80%{transform:scale(1.04,.97)}}
+#njTonne.spuckt{animation:njspuck .4s linear 2}@keyframes njspuck{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){#njBild *,#njHand{animation:none!important}}
+
 /* ---------- iPad ---------- */
 @supports (height:100dvh){html,body{height:100dvh}#stage{width:min(100vw,150dvh)}}
 #ipadDreh{display:none;position:fixed;inset:0;z-index:9999;background:#fdf3d0;color:var(--ink);
@@ -731,6 +764,9 @@ html,body{background:#141d4c}#fs{display:none!important}
   <canvas id="fw"></canvas><div id="fwZahl"></div><div id="fwText"></div>
   <div id="fwEnde"><button class="bigbtn" id="fwNoch">🎆 Noch mal</button><button class="bigbtn light" id="fwZu">Zum Wichtelhaus</button></div>
   <div id="svListe"></div><div id="svWahl"></div>
+  <button type="button" id="njAuf">😴 Ruhetag</button>
+  <div id="neujahr"><svg id="njBild" viewBox="0 0 1536 1024" preserveAspectRatio="none"></svg><div id="njSprich"><span id="njText"></span></div><div id="njZahl"></div><div id="njHand">👆</div><button type="button" id="njWeg"></button>
+  <div id="njEnde"><h2>Alles sauber, Laura!</h2><p>Die Wichtel schlafen weiter. Mach es dir heute auch gemütlich!</p><p class="acht"><b>Wichtig:</b> Echte Raketen und Böller draußen fasst du nicht an. Das machen nur Erwachsene!</p><div><button class="bigbtn" id="njNoch">🧹 Noch mal</button><button class="bigbtn light" id="njZu">Zur Raketenstation</button></div></div></div>
   <button type="button" class="svWechsel" onclick="location.href='kalender.html'">🎄 Meine 24 Bilder</button>
   <div id="testBanner"></div>
   <button id="fs" title="Vollbild">⛶</button>
@@ -739,7 +775,7 @@ html,body{background:#141d4c}#fs{display:none!important}
 </div>
 
 <div id="vorschau"><p class="dreh">Handy quer halten, dann ist alles größer.</p>
-<button data-v="25">25.</button><button data-v="26">26.</button><button data-v="27">27.</button><button data-v="28">28.</button><button data-v="29">29.</button><button data-v="30">30.</button><button data-v="31">31.</button><button data-v="fertig">Alles fertig</button><button data-v="feuerwerk">Feuerwerk</button><button data-v="party">Dachparty</button><button data-v="spaet">Laura kommt zu spät</button>
+<button data-v="25">25.</button><button data-v="26">26.</button><button data-v="27">27.</button><button data-v="28">28.</button><button data-v="29">29.</button><button data-v="30">30.</button><button data-v="31">31.</button><button data-v="fertig">Alles fertig</button><button data-v="feuerwerk">Feuerwerk</button><button data-v="party">Dachparty</button><button data-v="spaet">Laura kommt zu spät</button><button data-v="neujahr">1. Januar</button>
 <p>Entwurf: Tippe auf einen Tag, um ihn anzusehen. Diese Leiste sieht Laura nicht.</p></div>
 <!-- Elternbereich -->
 <div id="parent"><div class="panel">
@@ -789,11 +825,11 @@ const LS=TEST?'oleSilvester.test':'oleSilvester.v1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ================= Speicher ================= */
-function defState(){return{done:{},auftrag:{},form:{},bilder:{},settings:{sound:true,music:true,weather:true,catchUp:false,testDate:null,perDay:null},custom:{tage:{},nachrichten:{}}}}
+function defState(){return{done:{},auftrag:{},form:{},muell:{},bilder:{},settings:{sound:true,music:true,weather:true,catchUp:false,testDate:null,perDay:null},custom:{tage:{},nachrichten:{}}}}
 function loadState(){
   const d=defState();
   try{const s=JSON.parse(localStorage.getItem(LS)||'null');
-    if(s){d.done=s.done||{};d.auftrag=s.auftrag||{};d.form=s.form||{};d.party=s.party||0;d.einladung=s.einladung||0;d.bilder=s.bilder||{};Object.assign(d.settings,s.settings||{});
+    if(s){d.done=s.done||{};d.auftrag=s.auftrag||{};d.form=s.form||{};d.muell=s.muell||{};d.party=s.party||0;d.einladung=s.einladung||0;d.bilder=s.bilder||{};Object.assign(d.settings,s.settings||{});
       d.custom.tage=(s.custom&&s.custom.tage)||{};d.custom.nachrichten=(s.custom&&s.custom.nachrichten)||{};}}catch(e){}
   return d;
 }
@@ -1004,7 +1040,7 @@ function musicTick(){
     music.i++;
   }
 }
-function musicStart(){
+function musicStart(){if(window.SV_RUHE)return; /* am Ruhetag schlafen alle */
   try{dachTonStart()}catch(e){}
   if(typeof bauPhase!=='undefined'&&bauPhase){bauStart();return}
   if(music.on||!S.settings.music||session)return;
@@ -2390,7 +2426,7 @@ function initParent(){
   let clr=0;$('#pCustomClear').onclick=e=>{if(!clr){clr=1;e.target.textContent='Wirklich löschen?';setTimeout(()=>{clr=0;e.target.textContent='Eigene Aufgaben löschen'},3000);return}
     S.custom={tage:{},nachrichten:{}};save();clr=0;e.target.textContent='Eigene Aufgaben löschen';$('#importMsg').textContent='Eigene Aufgaben gelöscht.';openParent()};
   let rst=0;$('#pReset').onclick=e=>{if(!rst){rst=1;e.target.textContent='Wirklich zurücksetzen?';setTimeout(()=>{rst=0;e.target.textContent='Fortschritt und Bilder zurücksetzen'},3000);return}
-    S.done={};S.auftrag={};S.form={};S.bilder={};S.party=0;S.einladung=0;save();rst=0;e.target.textContent='Fortschritt und Bilder zurücksetzen';renderParentInfo()};
+    S.done={};S.auftrag={};S.form={};S.muell={};S.bilder={};S.party=0;S.einladung=0;save();rst=0;e.target.textContent='Fortschritt und Bilder zurücksetzen';renderParentInfo()};
   $('#pCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(SAMPLE,null,2));$('#pCopyMsg').textContent='Kopiert.'}catch(e){$('#pCopyMsg').textContent='Kopieren nicht möglich – Text markieren und kopieren.'}};
 }
 
@@ -2780,7 +2816,7 @@ let partyAuto=true;
 const partyRest=()=>Math.ceil((new Date(JAHR-1,11,31,OLE_UHR)-svJetzt())/1000);
 const partyNeu=()=>S.party!==JAHR;
 const partyOffen=()=>partyNeu()&&partyRest()<=900&&partyRest()>-2*86400; /* ab 15 Minuten vorher, bis 2. Januar abends */
-const frei=()=>!session&&!painting&&!wahl.n&&!fw.an&&!document.hidden&&$('#startScreen').classList.contains('hide')&&!$('#parent').classList.contains('show')&&!$('#svListe').classList.contains('show');
+const frei=()=>!nj.an&&!session&&!painting&&!wahl.n&&!fw.an&&!document.hidden&&$('#startScreen').classList.contains('hide')&&!$('#parent').classList.contains('show')&&!$('#svListe').classList.contains('show');
 const DORF=[[175,'#2a6fdb','#e5679b'],[275,'#8e44ad','#f2a516'],[375,'#2e9d5b','#c8302c'],[475,'#ff8c1a','#1e5bb8'],[575,'#e5679b','#2e9d5b'],[930,'#f2c14e','#8e44ad'],[1040,'#c8302c','#2e9d5b'],[1145,'#2a6fdb','#ff8c1a'],[1250,'#2e9d5b','#e5679b'],[1355,'#8e44ad','#2a6fdb']];
 function dorfSVG(){
   const haus=(x,y,k,f)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-60" y="-70" width="120" height="80" fill="${f}"/><path d="M-80,-64 L0,-140 L80,-64Z" fill="#eef3ff"/><rect x="-38" y="-48" width="28" height="30" rx="4" fill="#ffd97a"/><rect x="12" y="-48" width="28" height="30" rx="4" fill="#ffd97a"/></g>`;
@@ -2865,12 +2901,14 @@ function vorschau(t){
   const pt={party:[OLE_UHR-1,59,30],spaet:[OLE_UHR,20,0]}[t];testUhr=0;partyAuto=true;if(pt){const n=new Date();testUhr=new Date(n.getFullYear(),n.getMonth(),n.getDate(),...pt)-n}S.party=0;
   $('#startScreen').classList.add('hide');$('#parent').classList.remove('show');
   if(session||painting)closeTask();if(fw.an)fwStopp();wahl.n=0;$('#svWahl').classList.remove('show');
-  const alle=t==='fertig'||t==='feuerwerk'||!!pt;
-  S.settings.testDate=`${JAHR-1}-12-${alle?31:t}`;S.done={};S.auftrag={};S.form={};S.bilder={};
+  if(nj.an)ruhetagWeg();musicStop();
+  const alle=t==='neujahr'||t==='fertig'||t==='feuerwerk'||!!pt;
+  S.settings.testDate=t==='neujahr'?`${JAHR}-01-01`:`${JAHR-1}-12-${alle?31:t}`;S.muell={};if(t==='neujahr')S.party=JAHR;S.done={};S.auftrag={};S.form={};S.bilder={};
   TAGE.forEach(n=>{if(alle||n<t){S.done[n]={fehler:0,aufgaben:4,am:''};S.bilder[n]={};rkFlaechen(n).forEach(([i,f])=>S.bilder[n][i]=f==='#ffffff'?'#fdd835':f);S.form[n]={f:FIGUREN[[0,7,3,1,2,9][n-26]][0],c:['gold','rakete','rakete','pink','gold','bunt'][n-26],e:Object.keys(EXTRAS)[n%3]};if(n<30&&n!==27)S.auftrag[n]=1}});
   save();refreshDoors();ole(null,homeText());
   document.querySelectorAll('#vorschau button').forEach(b=>b.classList.toggle('an',b.dataset.v===String(t)));
   if(t==='feuerwerk')feuerwerk();
+  ruhetagPruefen();if(t==='neujahr')ruhetagZeigen();
 }
 if(window.OLE_ENTWURF){
   document.body.classList.add('entwurf','eltern');
@@ -2944,6 +2982,165 @@ function playEv(e,t,spb){
   }
 }
 setInterval(()=>{if(umbauP()!==uebergabe&&!session&&!painting&&!fw.an&&uebergabe>=0)refreshDoors()},30e3);
+/* ================= Ruhetag am 1. Januar =================
+   Alle Wichtel schlafen nach der Dachparty. Laura zieht den Müll in die Tonne.
+   Fortschritt steht in S.muell, die Seite kommt nur am 1. Januar. */
+function ruhetagSVG(){
+ const st='stroke="#3b2a1a" stroke-width="3" stroke-linejoin="round"';
+ const S=(m,j,extra='')=>dachWichtel(m,j,extra)
+   .replace('<circle cx="-4" cy="-53" r="1.6" fill="#2b1a0c"/><circle cx="4" cy="-53" r="1.6" fill="#2b1a0c"/>','<path d="M-7.5,-53.5 Q-4.6,-50.5 -1.8,-53.5 M1.8,-53.5 Q4.6,-50.5 7.5,-53.5" fill="none" stroke="#2b1a0c" stroke-width="1.5" stroke-linecap="round"/><circle cx="-7.5" cy="-48.5" r="2.3" fill="#f0a9a0"/><circle cx="7.5" cy="-48.5" r="2.3" fill="#f0a9a0"/>');
+ const ohneBeine=s=>s.replace(/<rect x="-10" y="-8".*?<ellipse cx="8" cy="3"[^>]*>/,'');
+ const zzz=(x,y,k=1,f='#3d5a9e')=>`<g transform="translate(${x} ${y}) scale(${k})" font-family="Andika,Inter,sans-serif" font-weight="700" fill="${f}" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round" class="zz" style="--d:${-(x%7)*.45}s"><text font-size="24">z</text><text x="16" y="-22" font-size="33">z</text><text x="38" y="-50" font-size="44">Z</text></g>`;
+ const haus=(x,y,k,f)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-60" y="-70" width="120" height="80" fill="${f}"/><path d="M-80,-64 L0,-140 L80,-64Z" fill="#fff"/><rect x="-38" y="-48" width="28" height="30" rx="4" fill="#5d6a94"/><rect x="12" y="-48" width="28" height="30" rx="4" fill="#5d6a94"/></g>`;
+ const baum=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0,-130 L38,-70 H-38Z M0,-95 L50,-28 H-50Z M0,-55 L60,15 H-60Z" fill="#6f9a92"/><path d="M0,-130 L20,-98 Q8,-90 0,-98 Q-8,-90 -20,-98Z" fill="#fff"/></g>`;
+ let s=`<defs><linearGradient id="njH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb4e3"/><stop offset=".3" stop-color="#c9cdf0"/><stop offset=".48" stop-color="#ffd3c4"/><stop offset=".6" stop-color="#ffe9bd"/></linearGradient><radialGradient id="njG"><stop offset="0" stop-color="#fff3c2"/><stop offset="1" stop-color="#fff3c2" stop-opacity="0"/></radialGradient><pattern id="njK" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#4f86d9"/><rect width="22" height="22" fill="#79a8ec"/><rect x="22" y="22" width="22" height="22" fill="#79a8ec"/></pattern><pattern id="njS" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#e5679b"/><rect width="20" height="40" fill="#f7a8c6"/></pattern><pattern id="njP" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#46a06a"/><circle cx="15" cy="15" r="5" fill="#d8f5d0"/></pattern></defs><rect width="1536" height="1024" fill="url(#njH)"/>`;
+ // verschlafene Sonne
+ s+='<circle cx="1190" cy="330" r="250" fill="url(#njG)"/><circle cx="1190" cy="350" r="92" fill="#ffd766" stroke="#f2b03c" stroke-width="5"/><path d="M1146,338 q16,14 32,0 M1202,338 q16,14 32,0" fill="none" stroke="#9a5a10" stroke-width="5" stroke-linecap="round"/><ellipse cx="1190" cy="376" rx="9" ry="11" fill="#b5661a"/><circle cx="1140" cy="364" r="12" fill="#ffad7a"/><circle cx="1240" cy="364" r="12" fill="#ffad7a"/>';
+ s+='<path d="M1104,312 Q1130,210 1214,214 Q1290,220 1322,300 Q1290,272 1256,272 L1276,314 Q1190,286 1104,312Z" fill="#6f7fd8" stroke="#3b2a1a" stroke-width="4" stroke-linejoin="round"/><path d="M1100,318 Q1190,286 1280,318" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><circle cx="1324" cy="308" r="15" fill="#fff"/><circle cx="1180" cy="246" r="7" fill="#ffe08a"/><circle cx="1226" cy="262" r="7" fill="#ffe08a"/>';
+ const wolke=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M-90,20 Q-100,-16 -60,-18 Q-46,-56 -4,-42 Q30,-66 56,-28 Q100,-28 94,20Z" fill="#fff" opacity=".85"/>`;
+ s+=wolke(1320,190,.8)+wolke(960,120,.65);
+ s+='<path d="M0,470 Q260,380 560,455 T1110,430 T1536,440 V700 H0Z" fill="#dfe5f6"/><path d="M0,520 Q400,470 800,510 T1536,500 V1024 H0Z" fill="#f2f5fd"/>';
+ s+=baum(160,500,.8)+baum(390,490,.6)+baum(1100,490,.65)+baum(1410,500,.8);
+ s+=haus(70,560,.95,'#8a6a92')+haus(1470,560,.95,'#6d86a6')+haus(280,530,.55,'#7a73a3')+haus(1250,525,.55,'#8a6a92')+haus(560,520,.5,'#6d86a6')+haus(1010,520,.5,'#7a73a3');
+ // Schornstein mit Wichtel drin
+ s+=`<g transform="translate(590 540) scale(1.45)">${S('#ff8c1a','#1e5bb8')}</g><rect x="540" y="520" width="100" height="100" fill="#a35c4c" ${st}/><path d="M540,552 h100 M540,584 h100 M574,520 v32 M610,552 v32 M570,584 v30" stroke="#7a4438" stroke-width="3"/><rect x="528" y="502" width="124" height="26" rx="11" fill="#fff" stroke="#c9d3ea" stroke-width="2"/><path d="M556,500 v20 M624,500 v20" stroke="#1e5bb8" stroke-width="17" stroke-linecap="round"/><circle cx="556" cy="527" r="9" fill="#f3c9a6"/><circle cx="624" cy="527" r="9" fill="#f3c9a6"/>`+zzz(630,430,.85);
+ // Dach
+ s+='<path d="M96,598 H1440 L1536,730 H0Z" fill="#c4523d"/><path d="M60,650 H1476 M28,692 H1508" stroke="#96382a" stroke-width="5"/><path d="M84,612 Q92,584 130,586 H1406 Q1444,584 1452,612 Q1420,640 1380,618 Q1320,646 1260,620 Q1180,644 1110,620 Q1030,646 950,620 Q860,644 770,622 Q680,646 600,620 Q510,644 430,620 Q340,646 270,620 Q200,644 150,620 Q110,638 84,612Z" fill="#fff" stroke="#d5def2" stroke-width="2"/><rect x="40" y="730" width="1456" height="200" fill="#8a5f45"/><path d="M0,724 H1536 V744 H0Z" fill="#fff"/>';
+ // Fenster mit zugezogenen Vorhängen
+ for(let x=95;x<1480;x+=172){if(x>600&&x<990||x>1250)continue;const f=['#e98a8a','#8fb4e3','#f2c14e','#9fd08a'][Math.round(x/172)%4];
+  s+=`<rect x="${x-27}" y="770" width="64" height="80" rx="8" fill="${f}" ${st}/><path d="M${x+5},770 v80 M${x-14},776 v68 M${x-4},776 v68 M${x+14},776 v68 M${x+25},776 v68" stroke="#3b2a1a" stroke-opacity=".35" stroke-width="2.5"/><rect x="${x-33}" y="846" width="76" height="12" rx="5" fill="#fff"/>`}
+ // 1: liegt zugedeckt auf dem Kissen
+ s+=`<rect x="120" y="558" width="86" height="42" rx="18" fill="#fff" stroke="#b9c6e6" stroke-width="3"/><g transform="translate(262 588) rotate(-84) scale(1.4)">${S('#2a6fdb','#e5679b')}</g><path d="M206,604 Q200,546 236,552 Q268,530 312,556 Q338,566 338,606 Q270,616 206,604Z" class="atmet" fill="url(#njS)" ${st}/>`+zzz(142,520,.9);
+ // 2+3: aneinandergelehnt
+ const sitz=(x,w,m,j,e)=>`<g transform="translate(${x} 608) rotate(${w}) scale(1.45)">${S(m,j,e)}</g>`;
+ s+=sitz(404,13,'#8e44ad','#f2a516')+sitz(464,-13,'#2e9d5b','#c8302c');
+ s+=`<path d="M368,606 Q364,562 402,566 Q434,574 466,566 Q504,562 502,606 Q436,618 368,606Z" class="atmet" fill="url(#njP)" ${st}/>`+zzz(446,462,.8);
+ // Ole in der Mitte
+ const ole=document.querySelector('#ole g.all').cloneNode(true);
+ ole.querySelectorAll('.eyesHappy,.mouthWavy,[class*=Confus]').forEach(e=>e.remove());
+ const en=ole.querySelector('.eyesNormal');if(en)en.innerHTML='<path d="M-23,-43 Q-17,-36 -11,-43 M11,-43 Q17,-36 23,-43" fill="none" stroke="#2b1a0c" stroke-width="3.2" stroke-linecap="round"/>';
+ ole.querySelectorAll('g[stroke="#1a2350"]').forEach(e=>{const n=e.nextElementSibling;if(n&&n.tagName==='path'&&(n.getAttribute('stroke')==='#3fe0ff'))n.remove();e.remove()});
+ const x=new XMLSerializer().serializeToString(ole);
+ s+=`<g transform="translate(675 318) rotate(-7 100 290)">${x}</g><path d="M690,612 Q676,540 728,528 Q776,514 832,530 Q876,544 872,612 Q780,630 690,612Z" class="atmet" fill="url(#njK)" ${st}/><path d="M704,540 Q776,514 858,540" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>`+zzz(850,380,1.35);
+ s+='<circle class="blase" cx="736" cy="503" r="17" fill="#bfe6ff" fill-opacity=".75" stroke="#6fb3dd" stroke-width="2.5"/>';
+ // Kakao
+ s+=`<path d="M900,574 h34 l-4,34 h-26Z" fill="#e53935" ${st}/><path d="M934,580 q16,2 10,16 q-4,6 -12,5" fill="none" stroke="#3b2a1a" stroke-width="4"/><path d="M910,562 q-6,-9 0,-18 M924,562 q-6,-9 0,-18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+ // 4-6: gemeinsame Decke auf der Dachschräge
+ [[1030,'#c8302c','#2e9d5b',-7],[1110,'#f2c14e','#8e44ad',5],[1190,'#2a6fdb','#ff8c1a',-4]].forEach(([a,m,j,w])=>{s+=`<rect x="${a-38}" y="566" width="76" height="46" rx="17" fill="#fff" stroke="#b9c6e6" stroke-width="3"/><g transform="translate(${a} 668) rotate(${w}) scale(1.5)">${ohneBeine(S(m,j))}</g>`});
+ s+=`<path d="M980,616 Q1030,604 1070,616 T1150,616 T1240,614 L1262,712 Q1110,730 960,712Z" fill="#8e5bc0" ${st}/><path d="M980,616 Q1030,604 1070,616 T1150,616 T1240,614 L1244,632 Q1110,644 976,634Z" fill="#fff" ${st}/>`;
+ [[1020,660],[1080,690],[1130,660],[1190,692],[1224,656]].forEach(([a,b])=>s+=`<polygon points="${starPts(a,b,12,5)}" fill="#ffd84d"/>`);
+ [1015,1045,1096,1126,1178,1208].forEach(a=>s+=`<ellipse cx="${a}" cy="724" rx="11" ry="16" fill="#f3c9a6" ${st}/>`);
+ s+=zzz(1210,520,.8);
+ // 7: im Sitzen eingenickt, mit Tröte und Partyhut
+ s+=`<g transform="translate(1368 608) rotate(15) scale(1.45)">${S('#e5679b','#2a6fdb',`<path d="M4,-43 L26,-39" stroke="#fdd835" stroke-width="5" stroke-linecap="round"/><path d="M25,-45 l11,-1 -3,14 -10,-5Z" fill="#e53935"/>`)}</g>`+zzz(1420,490,.75);
+ // Boden
+ s+='<path d="M0,930 Q400,900 800,922 T1536,910 V1024 H0Z" fill="#f4f7ff"/>';
+ // Schild
+ s+=`<g id="njSchild"><path d="M655,742 L640,772 M881,742 L896,772" stroke="#6b4220" stroke-width="5"/><rect x="590" y="770" width="356" height="112" rx="16" fill="#fffdf4" stroke="#6b4220" stroke-width="7"/><text x="768" y="808" text-anchor="middle" font-family="Andika,Inter,sans-serif" font-weight="700" font-size="30" fill="#3b2a1a">Heute ist</text><text x="768" y="862" text-anchor="middle" font-family="Andika,Inter,sans-serif" font-weight="700" font-size="54" fill="#c8302c">Ruhetag</text></g>`;
+ // Unterhose und Ringelsocken an der Wäscheleine
+ s+=`<path d="M470,746 Q530,790 590,780" fill="none" stroke="#3b2a1a" stroke-width="3"/><g class="weht"><path d="M494,764 L566,784 L558,836 L530,828 L524,806 L514,824 L484,812Z" fill="#fff" ${st}/><circle cx="508" cy="784" r="5" fill="#e53935"/><circle cx="532" cy="796" r="5" fill="#e53935"/><circle cx="550" cy="812" r="5" fill="#e53935"/><circle cx="500" cy="804" r="5" fill="#e53935"/></g>`;
+ // 8: schläft auf dem Schlitten, umarmt eine Rakete
+ s+=`<path d="M200,990 H424 Q452,988 448,960" fill="none" stroke="#6b4220" stroke-width="8" stroke-linecap="round"/><path d="M240,966 v22 M390,966 v22" stroke="#6b4220" stroke-width="8"/><rect x="200" y="954" width="226" height="14" rx="6" fill="#c98a4a" ${st}/><g transform="translate(392 936) rotate(-88) scale(1.6)">${S('#f2c14e','#2e9d5b')}</g><g transform="translate(372 934) rotate(80) scale(.42)"><path d="M-32,-78 Q-58,-52 -58,-4 L-32,-24Z M32,-78 Q58,-52 58,-4 L32,-24Z" fill="#1e5bb8" ${st}/><rect x="-32" y="-150" width="64" height="130" rx="9" fill="#e53935" ${st}/><path d="M-35,-144 Q-27,-194 0,-214 Q27,-194 35,-144Z" fill="#fdd835" ${st}/></g><path d="M330,918 Q345,940 372,940" fill="none" stroke="#2e9d5b" stroke-width="13" stroke-linecap="round"/>`+zzz(280,892,.75);
+ // schlafendes Glücksschwein
+ s+=`<g transform="translate(1180 966)"><path d="M70,-18 q22,-8 14,-24 q-10,-8 -12,6" fill="none" stroke="#d9708f" stroke-width="5"/><ellipse cx="0" cy="-14" rx="76" ry="42" fill="#f7a8bd" ${st}/><ellipse cx="-62" cy="-4" rx="36" ry="31" fill="#f7a8bd" ${st}/><path d="M-82,-30 l-6,-24 24,14Z M-50,-34 l10,-22 12,24Z" fill="#ee86a3" ${st}/><ellipse cx="-74" cy="6" rx="15" ry="11" fill="#ee86a3" ${st}/><circle cx="-79" cy="6" r="2.5" fill="#3b2a1a"/><circle cx="-69" cy="6" r="2.5" fill="#3b2a1a"/><path d="M-88,-12 q6,6 12,0 M-58,-12 q6,6 12,0" fill="none" stroke="#3b2a1a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="-20" cy="28" rx="16" ry="8" fill="#ee86a3" ${st}/><ellipse cx="38" cy="26" rx="16" ry="8" fill="#ee86a3" ${st}/></g>`+zzz(1090,900,.7);
+ // kopfüber im Schnee, nur die Beine schauen heraus
+ s+=`<g class="strampelt"><path d="M1014,972 L1002,906 M1044,972 L1058,910" stroke="#2a6fdb" stroke-width="21" stroke-linecap="round"/><path d="M1002,930 l1,-8 M1054,932 l1,-8" stroke="#fff" stroke-width="21"/><ellipse cx="992" cy="892" rx="23" ry="12" fill="#3b2a1a" transform="rotate(-18 992 892)"/><ellipse cx="1068" cy="896" rx="23" ry="12" fill="#3b2a1a" transform="rotate(18 1068 896)"/></g><path d="M962,990 Q980,944 1030,950 Q1084,944 1100,990Z" fill="#fff" stroke="#c9d3ea" stroke-width="3"/>`;
+ // Konfetti: verschwindet Stück für Stück mit jedem Müllteil
+ const f=['#e53935','#fdd835','#2a6fdb','#7cb342','#8e24aa','#fb8c00','#ff5ccf'];
+ for(let i=0;i<126;i++){const a=(i*397+60)%1290+13,b=i%3?944+(i*53)%70:(i%2?592+(i*17)%22:728+(i*7)%12);if(b<620&&a<140)continue;s+=`<rect class="kf" data-k="${i%MUELL.length}" x="${a}" y="${b}" width="10" height="7" rx="1.5" fill="${f[i%7]}" transform="rotate(${i*47%180} ${a} ${b})"/>`}
+ s+=`<g transform="translate(838 984) rotate(-86) scale(1.5)">${S('#2e9d5b','#e5679b')}</g><path d="M778,1000 Q770,942 806,946 Q838,926 880,950 Q908,960 906,1000 Q840,1012 778,1000Z" class="atmet" fill="#fb9a3c" ${st}/><path d="M800,950 q12,26 2,52 M836,940 q12,32 2,66 M872,946 q12,26 2,56" fill="none" stroke="#ffd08a" stroke-width="8"/>`+zzz(740,930,.65);
+ // Mülltonne mit Gesicht
+ s+=`<g id="njTonne"><ellipse cx="1400" cy="990" rx="112" ry="16" fill="#b9c6e6"/><path d="M1312,806 H1488 L1472,984 Q1400,1002 1328,984Z" fill="#4f9d5d" stroke="#234a2b" stroke-width="5" stroke-linejoin="round"/><path d="M1344,826 l7,140 M1456,826 l-7,140" stroke="#3b7d48" stroke-width="7" stroke-linecap="round"/><circle cx="1352" cy="990" r="15" fill="#2a3350"/><circle cx="1448" cy="990" r="15" fill="#2a3350"/><g class="auge"><circle cx="1374" cy="860" r="21" fill="#fff" stroke="#234a2b" stroke-width="4"/><circle cx="1426" cy="860" r="21" fill="#fff" stroke="#234a2b" stroke-width="4"/><g id="njPup"><circle cx="1374" cy="862" r="9" fill="#1b2a1e"/><circle cx="1426" cy="862" r="9" fill="#1b2a1e"/></g></g><path class="mund" d="M1362,906 Q1400,950 1438,906Z" fill="#7a1f2b" stroke="#234a2b" stroke-width="4" stroke-linejoin="round"/><path class="zunge" d="M1384,920 Q1400,944 1418,920 Q1400,912 1384,920Z" fill="#ff8fa3"/><path class="loch" d="M1318,808 H1482 L1470,784 H1330Z" fill="#1c3321"/><g class="deckel"><path d="M1302,808 Q1304,772 1340,768 H1460 Q1496,772 1498,808Z" fill="#5fb56e" stroke="#234a2b" stroke-width="5" stroke-linejoin="round"/><rect x="1374" y="752" width="52" height="18" rx="8" fill="#5fb56e" stroke="#234a2b" stroke-width="5"/></g></g><g id="njMuell"></g>`;
+ return s}
+
+const RKT=(f,g)=>`<path d="M0,34 V76" stroke="#a9784a" stroke-width="6" stroke-linecap="round"/><rect x="-14" y="-28" width="28" height="66" rx="5" fill="${f}" stroke="#3b2a1a" stroke-width="3"/><path d="M-14,2 H14 M-14,20 H14" stroke="${g}" stroke-width="7"/><path d="M-14,-10 q7,-12 14,-2 q7,-10 14,0 V-24 Q14,-30 8,-30 H-8 Q-14,-30 -14,-24Z" fill="#3a3040"/><path class="rauch" d="M0,-36 q-10,-11 0,-22 t0,-22" fill="none" stroke="#9aa0b8" stroke-width="5" stroke-linecap="round"/>`;
+const NS='stroke="#3b2a1a" stroke-width="3" stroke-linejoin="round"';
+/* [x, y, Drehung, Zeichnung, was die Tonne sagt] */
+const MUELL=[
+ [560,958,-24,RKT('#8e44ad','#f2c14e'),'Mjam! Rakete!'],
+ [650,975,100,RKT('#2a6fdb','#fff'),'Knusprig!'],
+ [1255,955,16,RKT('#c8302c','#fdd835'),'Schmeckt nach Rauch!'],
+ [90,965,-78,RKT('#2e9d5b','#f2c14e'),'Hihi, das kitzelt!'],
+ [915,690,64,RKT('#fb8c00','#fff'),'Noch eine!'],
+ [330,672,-60,RKT('#e5679b','#8e24aa'),'Lecker!'],
+ [780,352,8,'<path d="M0,-10 Q-34,-6 -42,26 Q-20,22 -6,6 Q-8,30 4,44 Q14,26 10,4 Q24,20 42,18 Q34,-8 8,-12 L4,-26 H-3Z" fill="#fdd835" stroke="#3b2a1a" stroke-width="3" stroke-linejoin="round"/>','Banane! Die lag ja auf Oles Mütze!'],
+ [170,668,10,'<path d="M-38,-22 L40,-16 L0,46Z" fill="#ffd76a" stroke="#3b2a1a" stroke-width="3" stroke-linejoin="round"/><path d="M-40,-24 Q0,-38 42,-18 L40,-8 Q0,-26 -36,-14Z" fill="#c98a4a" stroke="#3b2a1a" stroke-width="3"/><circle cx="-10" cy="-2" r="7" fill="#d8402f"/><circle cx="14" cy="2" r="7" fill="#d8402f"/><circle cx="1" cy="21" r="6" fill="#d8402f"/>','Pizza zum Frühstück!'],
+ [600,682,-16,`<path d="M-22,-26 H22 L15,30 H-15Z" fill="#4fc3f7" ${NS}/><path d="M-19,-6 H19" stroke="#fff" stroke-width="8"/><path d="M6,-26 L16,-54 L28,-58" fill="none" stroke="#e53935" stroke-width="5"/>`,'Schlürf!'],
+ [470,690,24,`<path d="M0,-40 L26,26 Q0,38 -26,26Z" fill="#ff5ccf" ${NS}/><circle cy="-42" r="9" fill="#fdd835" stroke="#3b2a1a" stroke-width="2.5"/><circle cx="-6" cy="8" r="5" fill="#fff"/><circle cx="8" cy="-8" r="5" fill="#fff"/><circle cx="9" cy="18" r="5" fill="#fff"/>`,'Steht mir der Hut?'],
+ [1160,985,0,'<path d="M-52,0 q13,-26 26,0 t26,0 t26,0 t26,0" fill="none" stroke="#ff5ccf" stroke-width="9" stroke-linecap="round"/>','Spaghetti!'],
+ [1290,690,0,'<path d="M0,-34 q26,12 0,26 t0,26 t0,26" fill="none" stroke="#2a6fdb" stroke-width="9" stroke-linecap="round"/>','Blaue Nudeln!'],
+ [668,498,-8,`<path d="M-26,8 Q-34,-16 -8,-18 Q20,-26 28,0 Q30,18 8,18 Q-16,24 -26,8Z" fill="#e53935" ${NS}/><path d="M26,6 q16,6 12,24 t8,18" fill="none" stroke="#3b2a1a" stroke-width="3"/>`,'Pffff! Ein platter Ballon!'],
+ [455,985,-10,`<path d="M-44,-18 L36,-26 L44,16 L-38,26Z" fill="#c98a4a" ${NS}/><path d="M-44,-18 L36,-26 L24,-46 L-34,-38Z" fill="#dba566" ${NS}/><text x="0" y="8" text-anchor="middle" font-size="19" font-weight="700" fill="#3b2a1a" transform="rotate(-5)">KEKSE</text>`,'Schade, leer!']];
+/* kein Müll: Oles Ringelsocke, die Tonne spuckt sie wieder aus */
+const SOCKE=[960,905,0,`<path d="M-16,-36 H14 V4 Q36,10 34,24 Q32,36 12,34 Q-16,34 -16,10Z" fill="#fff" ${NS}/><path d="M-15,-24 H13 M-15,-8 H13 M-15,8 H13" stroke="#e53935" stroke-width="8"/><circle cx="26" cy="24" r="6" fill="#f3c9a6" stroke="#3b2a1a" stroke-width="2"/><path d="M-26,-50 q-8,-8 0,-16 t0,-14 M0,-52 q-8,-8 0,-16 t0,-14 M24,-48 q-8,-8 0,-16 t0,-14" fill="none" stroke="#8fae3c" stroke-width="4" stroke-linecap="round"/>`];
+/* Antippen: [x, y, Radius, Gemurmel] */
+const SCHLAEFER=[[190,580,90,'Nur noch fünf Minuten …'],[435,560,75,'Nein, DU schnarchst!'],[590,480,70,'Hier drin ist es schön warm.'],[1030,600,48,'Du hast mir die Decke geklaut!'],[1110,600,48,'Wer hat da gepupst?'],[1190,600,48,'Ich war das nicht!'],[1375,560,70,'Tröööt … chrrr …'],[300,940,95,'Meine Rakete! Die gebe ich nicht her!'],[830,975,80,'Ich bin eine Raupe … chrrr …'],[1030,930,70,'Hmpf! Hmpf! Gute Nacht!'],[1170,945,80,'Oink … chrrr … oink …'],[1190,340,95,'Ich gehe heute später auf.']];
+const nj={an:false,zieht:null,tipp:0};
+const njTag=()=>advent().phase==='after'&&nowDate().getDate()===1;
+const njRest=()=>MUELL.filter((_,i)=>!S.muell[i]).length;
+const njSag=t=>{$('#njText').innerHTML=t};
+const schnarch=()=>{if(S.settings.sound)try{const t=ac().currentTime+.02;slide(70,105,t,.7,.16,'sawtooth',22);slide(520,300,t+.85,.55,.05,'sine',6)}catch(e){}};
+const ruelps=()=>{if(S.settings.sound)try{slide(150,62,ac().currentTime+.02,.5,.22,'sawtooth',30)}catch(e){}};
+function ruhetagZeigen(){
+  if(session||painting||wahl.n)return;if(fw.an)fwStopp();
+  nj.an=true;nj.zieht=null;window.SV_RUHE=true;musicStop();document.body.classList.add('ruhetag');$('#svListe').classList.remove('show');$('#njEnde').classList.remove('show');$('#njBild').innerHTML=ruhetagSVG();
+  MUELL.forEach((m,i)=>{if(!S.muell[i])njTeil(i,m)});njTeil('s',SOCKE);njStand();
+  const r=njRest();
+  if(!r)njFertig(true);
+  else njSag(r===MUELL.length?'<b>Gäääähn …</b> Heute ist Ruhetag, Laura! Wir sind sooo müde. Räumst du für uns auf? <b>Zieh den Müll in die Tonne!</b>':'<b>Chrrr …</b> Ach, Laura! Da liegt noch Müll. <b>Zieh ihn in die Tonne!</b>');
+  $('#njHand').classList.toggle('show',r===MUELL.length);
+}
+function ruhetagWeg(){nj.an=false;window.SV_RUHE=false;nj.zieht=null;document.body.classList.remove('ruhetag');$('#njEnde').classList.remove('show');$('#njBild').innerHTML='';refreshDoors();musicStart();ole('happy',homeText(),3000)}
+function njTeil(i,[x,y,w,svg]){
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','teil');g.dataset.i=i;
+  g.innerHTML=`<g class="in"><g transform="rotate(${w})">${svg}</g></g>`;njSetz(g,x,y);$('#njMuell').appendChild(g);
+}
+function njSetz(g,x,y){g.px=x;g.py=y;g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`)}
+function njStand(){
+  const r=njRest();$('#njZahl').innerHTML=r?`Noch <b>${r}</b>`:'<b>Sauber!</b>';
+  document.querySelectorAll('#njBild .kf').forEach(k=>k.classList.toggle('weg',!!S.muell[k.dataset.k]));
+  $('#njWeg').textContent=partyOffen()?'🎉 Zur Dachparty':'🚀 Zur Raketenstation';
+}
+const njOrt=e=>{const q=$('#njBild').getBoundingClientRect();return[(e.clientX-q.left)/q.width*1536,(e.clientY-q.top)/q.height*1024]};
+const njUeber=(x,y)=>x>1275&&y>690;
+function njFlug(g,x,y,ms,fertig){const a=g.px,b=g.py,t0=performance.now();(function f(z){const q=Math.min(1,Math.max(0,(z-t0)/ms));njSetz(g,a+(x-a)*q,b+(y-b)*q-Math.sin(q*Math.PI)*90);q<1?requestAnimationFrame(f):fertig&&fertig()})(t0)}
+function njTonne(k){const t=$('#njTonne');t.classList.remove('kaut','spuckt');void t.getBoundingClientRect();t.classList.add(k)}
+function njRein(g){
+  const i=g.dataset.i;g.classList.add('fest');
+  if(i==='s'){njFlug(g,1400,800,260,()=>{njTonne('spuckt');ruelps();njSag('<b>Tonne:</b> Bäh! Eine Stinkesocke! <b>Ole:</b> Halt, das ist meine Lieblingssocke!');setTimeout(()=>{$('#njTonne').classList.remove('auf');njFlug(g,SOCKE[0],SOCKE[1],650,()=>g.classList.remove('fest'))},250)});return}
+  S.muell[i]=1;save();
+  njFlug(g,1400,800,260,()=>{g.remove();$('#njTonne').classList.remove('auf');njTonne('kaut');njStand();const r=njRest();
+    if(r%4===1)ruelps();else sndOk();
+    njSag('<b>Tonne:</b> '+(r%4===1&&r>1?'Rüüülps! Tschuldigung!':MUELL[i][4]));if(!r)setTimeout(()=>{if(nj.an)njFertig()},1300)});
+}
+function njFertig(still){
+  $('#njHand').classList.remove('show');
+  njSag('<b>Danke, Laura!</b> Alles ist sauber! Und jetzt schlafe ich weiter. Chrrr …');
+  if(!still){konfetti();sndJuhu();setTimeout(()=>{if(!nj.an||njRest())return;document.querySelectorAll('#njBild .kf').forEach(k=>{if(k.dataset.k%5===0)k.classList.remove('weg')});njSag('<b>Ups!</b> Das war ja wieder Konfetti! Egal, heute ist Ruhetag. Das bleibt liegen. <b>Chrrr …</b>')},3600)}
+  setTimeout(()=>{if(nj.an&&!njRest())$('#njEnde').classList.add('show')},still?0:8000);
+}
+{const B=$('#njBild');
+B.addEventListener('pointerdown',e=>{
+  if(!nj.an||nj.zieht)return;const[x,y]=njOrt(e);let best=null,ab=62;
+  document.querySelectorAll('#njMuell .teil:not(.fest)').forEach(g=>{const d=Math.hypot(g.px-x,g.py-y);if(d<ab){ab=d;best=g}});
+  if(best){e.preventDefault();try{B.setPointerCapture(e.pointerId)}catch(_){}
+    nj.zieht={g:best,id:e.pointerId,dx:best.px-x,dy:best.py-y};best.parentNode.appendChild(best);best.classList.add('zieht');$('#njHand').classList.remove('show');tone([520],.06);return}
+  if(njUeber(x,y)){njTonne('kaut');ruelps();njSag('<b>Tonne:</b> Hunger! Hast du Müll für mich?');return}
+  const s=SCHLAEFER.find(([a,b,r])=>Math.hypot(a-x,b-y)<r);
+  if(s){schnarch();njSag(`<i>${s[3]}</i>`)}
+  else if(Math.hypot(780-x,500-y)<125){schnarch();njSag(nj.tipp++%2?'<b>Ole:</b> Noch ein Berliner, bitte … chrrr …':'<b>Ole:</b> Zehn … neun … acht … chrrr …')}
+});
+B.addEventListener('pointermove',e=>{const z=nj.zieht;if(!z||z.id!==e.pointerId)return;const[x,y]=njOrt(e);
+  njSetz(z.g,Math.max(30,Math.min(1506,x+z.dx)),Math.max(40,Math.min(990,y+z.dy)));$('#njTonne').classList.toggle('auf',njUeber(z.g.px,z.g.py)||njUeber(x,y))});
+const los=e=>{const z=nj.zieht;if(!z||z.id!==e.pointerId)return;nj.zieht=null;z.g.classList.remove('zieht');const[x,y]=njOrt(e);
+  if(e.type==='pointerup'&&(njUeber(z.g.px,z.g.py)||njUeber(x,y)))njRein(z.g);else $('#njTonne').classList.remove('auf')};
+B.addEventListener('pointerup',los);B.addEventListener('pointercancel',los);
+}
+$('#njWeg').onclick=$('#njZu').onclick=ruhetagWeg;
+$('#njNoch').onclick=()=>{S.muell={};save();$('#njEnde').classList.remove('show');ruhetagZeigen()};
+$('#njAuf').onclick=ruhetagZeigen;
+function ruhetagPruefen(){const ja=njTag();document.body.classList.toggle('neujahr',ja);if(!ja&&nj.an&&!nj.zieht)ruhetagWeg()}
+setInterval(ruhetagPruefen,5000);
 
 /* ================= Start ================= */
 $('#closeTask').onclick=closeTask;
@@ -3018,7 +3215,7 @@ if(document.body.classList.contains('bau')){$('#startScreen').classList.add('hid
 $('#startScreen').onclick=()=>{$('#startScreen').classList.add('hide');audioUnlock();setTimeout(()=>ole(bauPhase?'confused':'happy',bauPhase?homeText():dachThema()?dachText():homeText(),dachThema()?5000:2600),150)};
 $('#musicBtn').onclick=e=>{e.stopPropagation();setMusic(!S.settings.music)};$('#musicBtn').classList.toggle('off',!S.settings.music);$('#musicBtn').textContent=S.settings.music?'🎵':'🔇';
 ole(null,homeText());
-if(window.OLE_ENTWURF)vorschau(25);
+if(window.OLE_ENTWURF)vorschau('neujahr');else{ruhetagPruefen();if(njTag())ruhetagZeigen()}
 setTimeout(()=>ole('happy',null),600);
 try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.tage){fileData=j;}}).catch(()=>{})}catch(e){}
 </script>
@@ -3035,8 +3232,8 @@ try{fetch('aufgaben.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j
   /* Offline-Kopie */
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   /* Automatische Updates: neue Version laden, sobald Laura nicht gerade rechnet oder malt */
-  var BUILD = '20261231091155';
-  function beschaeftigt(){ try { return !!(session || painting || fw.an || wahl.n); } catch (e) { return false; } }
+  var BUILD = '20270101084052';
+  function beschaeftigt(){ try { return !!(session || painting || fw.an || wahl.n || nj.zieht); } catch (e) { return false; } }
   function pruefen(){
     if (document.hidden) return;
     fetch('version.json?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
